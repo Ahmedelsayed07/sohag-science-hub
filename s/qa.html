@@ -1,0 +1,1031 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qualitative Analysis</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+/* Qualitative Analysis — a lab-manual page: slab serif, bench-grey ground, and the real colours of the precipitates you will see. */
+:root{
+ --bg:#f2f4f3; --surface:#ffffff; --surface2:#e7ebe9; --ink:#17201c; --muted:#56635d; --line:#d2dad6;
+ --acc:#0b6e69; --acc2:#b26b00; --warn:#b4530a; --ok:#1b7a45; --bad:#bf2a2a; --onacc:#ffffff;
+ --fd:"Bitter",Georgia,"Times New Roman",serif; --fdw:800; --fda:"Noto Naskh Arabic","Amiri",serif; --fdaw:700;
+ --p-white:#f7f7f2; --p-pale:#f4ea9e; --p-yellow:#f2c81f; --p-black:#1d1d1d; --p-grey:#8a8f8c; --p-blue:#2457c5; --p-brown:#5b3517; --p-orange:#e3842b; --p-sol:#dcecf2; --glass:#9fb3ad;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0f1412; --surface:#161d1a; --surface2:#1e2723; --ink:#e6eeea; --muted:#9cada6; --line:#2a3631;
+ --acc:#3cc2b9; --acc2:#f0a43a; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7a; --onacc:#0f1412;
+ --p-sol:#1f3640; --glass:#5d6f69; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0f1412; --surface:#161d1a; --surface2:#1e2723; --ink:#e6eeea; --muted:#9cada6; --line:#2a3631;
+ --acc:#3cc2b9; --acc2:#f0a43a; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7a; --onacc:#0f1412;
+ --p-sol:#1f3640; --glass:#5d6f69; color-scheme:dark}
+.ppt{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-inline-end:5px}
+.chem{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>/* helpers: F() formats a chemical formula; S() a number in scientific notation */
+const F=s=>'<span class="chem">'+s.replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+\-−])/g,(m,d,sg)=>'<sup>'+d+(sg==='+'?'+':'−')+'</sup>').replace(/->/g,'→').replace(/<=>/g,'⇌')+'</span>';
+const S=(a,b)=>`<span class="chem">${a} × 10<sup>${String(b).replace('-','−')}</sup></span>`;
+const P=c=>`<span class="ppt" style="background:var(--p-${c})"></span>`;
+const M_=s=>`<span class="m">${s}</span>`;
+window.COURSE={
+id:'qa',code:'QUALITATIVE ANALYSIS',
+kicker:['Analytical Chemistry · Theoretical foundations of qualitative analysis · Faculty of Science, Sohag University','الكيمياء التحليلية · الأسس النظرية للتحليل الوصفي · كلية العلوم، جامعة سوهاج'],
+title:['Qualitative Analysis','التحليل الكيفي (الوصفي)'],
+lede:['Which ions are in this unknown salt? Qualitative analysis answers that question, not how much of each. The whole method rests on one idea, the solubility product, so this course starts there and then follows it into the anion tests and the separation of cations into groups.',
+      'إيه الأيونات اللي في الملح المجهول ده؟ التحليل الوصفي بيجاوب على السؤال ده، مش على كميتها. والطريقة كلها قايمة على فكرة واحدة هي حاصل الإذابة، عشان كده بنبدأ بيها وبعدين نمشي معاها في كشف الشقوق الحامضية وفصل الشقوق القاعدية لمجموعات.'],
+meta:[['<b>3</b> chapters, <b>9</b> sections','<b>3</b> فصول، <b>9</b> أجزاء'],['<b>7</b> interactive tools, from a K<sub>sp</sub> calculator to the Group I separation scheme','<b>7</b> أدوات تفاعلية، من حاسبة K<sub>sp</sub> لحد مخطط فصل المجموعة الأولى'],['<b>9</b> worked examples, <b>22</b> quiz questions','<b>9</b> أمثلة محلولة، <b>22</b> سؤال']],
+howto:['Formulas stay in English, as in the lab and the exam. Each worked example follows the handout; where the handout’s arithmetic or a formula is wrong, a red-labelled correction box tells you. The coloured squares show the real colour of each precipitate.','الصيغ الكيميائية سايبينها بالإنجليزي زي المعمل والامتحان. كل مثال محلول ماشي على المذكرة، ولو فيه حساب أو صيغة غلط في المذكرة هتلاقي مربع تصحيح. والمربعات الملونة بتوضح اللون الحقيقي لكل راسب.'],
+footer:['Based on the handout “Theoretical foundations of qualitative analysis” (Chapter 1: theory; Chapter 2: anions; cations Groups I and II). Calculations were re-checked; corrections are marked.','مبني على مذكرة «الأسس النظرية للتحليل الوصفي» (الفصل الأول: النظرية؛ الفصل الثاني: الأنيونات؛ الكاتيونات المجموعتين الأولى والثانية). الحسابات اتراجعت والتصحيحات متعلّم عليها.'],
+sections:[
+/* 01 */
+{id:'intro',num:'01',short:['Basis','الأساس'],title:['What qualitative analysis does','التحليل الوصفي بيعمل إيه؟'],
+ intro:['Chemical analysis has two branches: <b>qualitative</b> (which ions are present) and <b>quantitative</b> (how much). Qualitative analysis identifies the cations and anions in an unknown substance using special reagents.',
+        'التحليل الكيميائي ليه فرعين: <b>وصفي (كيفي)</b> بيحدد الأيونات الموجودة، و<b>كمي</b> بيحدد كميتها. التحليل الوصفي بيتعرف على الكاتيونات والأنيونات في مادة مجهولة باستخدام كواشف خاصة.'],
+ blocks:[
+  {t:'p',x:['The problem: one reagent often reacts with several ions, so ions interfere with each other. The solution: first <b>separate</b> the ions into groups, where each group reacts with the same <b>group reagent</b>, then identify the ions inside each group.','المشكلة: الكاشف الواحد غالبًا بيتفاعل مع أكتر من أيون، فالأيونات بتتداخل مع بعض. والحل: نـ<b>فصل</b> الأيونات الأول لمجموعات، كل مجموعة بتتفاعل مع نفس <b>كاشف المجموعة</b>، وبعدين نكشف على الأيونات جوه كل مجموعة.']},
+  {t:'flow',steps:[['Unknown solution','المحلول المجهول'],['Group reagent precipitates one group','كاشف المجموعة يرسّب مجموعة'],['Filter: precipitate + filtrate','ترشيح: راسب + راشح'],['Identify ions in the precipitate','كشف أيونات الراسب'],['Next group reagent on the filtrate','كاشف المجموعة التالية على الراشح']]},
+  {t:'defs',items:[
+    {term:['Le Chatelier’s principle','مبدأ لوشاتيليه'],text:['A system at equilibrium shifts to oppose any change imposed on it.','النظام المتزن بيزيح نفسه عشان يقاوم أي تغيير بيتعمل عليه.']},
+    {term:['Law of mass action','قانون فعل الكتلة'],text:['The equilibrium constant expression for a reaction.','تعبير ثابت الاتزان للتفاعل.']},
+    {term:['Solubility product','حاصل الإذابة'],text:['The constant that decides whether a precipitate forms.','الثابت اللي بيحدد هل الراسب هيتكون ولا لأ.']},
+    {term:['Common ion effect','تأثير الأيون المشترك'],text:['Adding an ion already in the equilibrium lowers the solubility of the salt.','إضافة أيون موجود أصلًا في الاتزان بتقلل ذوبانية الملح.']}]}
+ ]},
+/* 02 */
+{id:'ksp',num:'02',short:['Ksp','حاصل الإذابة'],title:['The solubility product constant, K<sub>sp</sub>','ثابت حاصل الإذابة K<sub>sp</sub>'],
+ intro:['A precipitate is the clearest sign that a reaction happened, and its look identifies the ion. A sparingly soluble electrolyte dissolves until its solution is <b>saturated</b>: the solid keeps dissolving and crystallizing at the same time, at equal rates (shown with radioactive tracers).',
+        'تكوّن راسب أوضح علامة إن تفاعل حصل، وشكله بيحدد الأيون. الإلكتروليت شحيح الذوبان بيدوب لحد ما محلوله يبقى <b>مشبع</b>: الصلب بيفضل يدوب ويتبلور في نفس الوقت وبنفس المعدل (ده اتثبت بالمقتفيات المشعة).'],
+ blocks:[
+  {t:'formula',eq:F('AgCl(s) <=> Ag^+ + Cl^-')+'<br>'+F('K')+'<sub>sp</sub> = [Ag<sup>+</sup>][Cl<sup>−</sup>]',x:['The concentration of the solid is constant, so it is folded into the constant: K<sub>c</sub>[AgCl] = K<sub>sp</sub>.','تركيز الصلب ثابت، فبيدخل جوه الثابت: K<sub>c</sub>[AgCl] = K<sub>sp</sub>.']},
+  {t:'p',x:['In a saturated solution of a sparingly soluble electrolyte, the product of the molar ion concentrations is constant at constant temperature. When a formula holds more than one ion of a kind, that ion’s concentration is raised to the matching power.','في المحلول المشبع لإلكتروليت شحيح الذوبان، حاصل ضرب التركيزات المولارية للأيونات ثابت عند ثبوت درجة الحرارة. ولو الصيغة فيها أكتر من أيون من نفس النوع، تركيزه بيترفع للأُس المناسب.']},
+  {t:'table',head:[['Salt','الملح'],['Dissociation','التفكك'],['K<sub>sp</sub> expression','تعبير K<sub>sp</sub>']],rows:[
+    [F('Ca3(PO4)2'),F('Ca3(PO4)2 <=> 3Ca^2+ + 2PO4^3-'),'[Ca<sup>2+</sup>]<sup>3</sup>[PO<sub>4</sub><sup>3−</sup>]<sup>2</sup>'],
+    [F('MgNH4PO4'),F('MgNH4PO4 <=> Mg^2+ + NH4^+ + PO4^3-'),'[Mg<sup>2+</sup>][NH<sub>4</sub><sup>+</sup>][PO<sub>4</sub><sup>3−</sup>]'],
+    [F('Ag2CrO4'),F('Ag2CrO4 <=> 2Ag^+ + CrO4^2-'),'[Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2−</sup>]'],
+    [F('Fe(OH)3'),F('Fe(OH)3 <=> Fe^3+ + 3OH^-'),'[Fe<sup>3+</sup>][OH<sup>−</sup>]<sup>3</sup>']]},
+  {t:'note',kind:'fix',x:['The handout writes calcium phosphate as Ca<sub>3</sub>(PO<sub>4</sub>)<sub>3</sub> and the ammonium salt as “MgNH<sub>4</sub>PO<sub>4</sub><sup>3−</sup>”. The correct formulas are <b>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></b> (3 Ca<sup>2+</sup> balance 2 PO<sub>4</sub><sup>3−</sup>) and neutral <b>MgNH<sub>4</sub>PO<sub>4</sub></b>.','المذكرة كاتبة فوسفات الكالسيوم Ca<sub>3</sub>(PO<sub>4</sub>)<sub>3</sub> وملح الأمونيوم «MgNH<sub>4</sub>PO<sub>4</sub><sup>3−</sup>». الصيغ الصحيحة <b>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub></b> (3 كالسيوم بيعادلوا 2 فوسفات) و<b>MgNH<sub>4</sub>PO<sub>4</sub></b> متعادل.']},
+  {t:'note',kind:'key',x:['K<sub>sp</sub> applies only to <b>sparingly soluble</b> electrolytes. It is not used for moderately soluble salts such as sodium chloride or potassium chlorate.','K<sub>sp</sub> بيطبق بس على الإلكتروليتات <b>شحيحة الذوبان</b>. مابيستخدمش مع الأملاح متوسطة الذوبان زي كلوريد الصوديوم أو كلورات البوتاسيوم.']},
+  {t:'h',x:['From solubility to K<sub>sp</sub>','من الذوبانية لـ K<sub>sp</sub>']},
+  {t:'example',tag:['Example 1','مثال 1'],title:['Barium sulfate','كبريتات الباريوم'],q:['The solubility of BaSO<sub>4</sub> is 2.42 × 10<sup>−3</sup> g/L. Find K<sub>sp</sub> (M.wt = 233.4 g/mol).','ذوبانية BaSO<sub>4</sub> هي 2.42 × 10<sup>−3</sup> جم/لتر. احسب K<sub>sp</sub> (الوزن الجزيئي = 233.4 جم/مول).'],
+   steps:[['Convert to molar solubility: '+M_('s = 2.42×10⁻³ / 233.4 = 1.038×10⁻⁵ mol/L'),'حوّل للذوبانية المولارية: '+M_('s = 2.42×10⁻³ / 233.4 = 1.038×10⁻⁵ mol/L')],
+          ['BaSO<sub>4</sub> gives equal amounts of each ion: '+M_('[Ba²⁺] = [SO₄²⁻] = 1.038×10⁻⁵'),'BaSO<sub>4</sub> بيدّي كميات متساوية من الأيونين: '+M_('[Ba²⁺] = [SO₄²⁻] = 1.038×10⁻⁵')],
+          [M_('Ksp = (1.038×10⁻⁵)² = 1.08×10⁻¹⁰'),M_('Ksp = (1.038×10⁻⁵)² = 1.08×10⁻¹⁰')]],ans:['K<sub>sp</sub>(BaSO<sub>4</sub>) = 1.08 × 10<sup>−10</sup>','K<sub>sp</sub>(BaSO<sub>4</sub>) = 1.08 × 10<sup>−10</sup>']},
+  {t:'example',tag:['Example 2','مثال 2'],title:['Silver chromate','كرومات الفضة'],q:['The molar solubility of Ag<sub>2</sub>CrO<sub>4</sub> is 1.3 × 10<sup>−4</sup> mol/L. Find K<sub>sp</sub>.','الذوبانية المولارية لـ Ag<sub>2</sub>CrO<sub>4</sub> هي 1.3 × 10<sup>−4</sup> مول/لتر. احسب K<sub>sp</sub>.'],
+   steps:[[F('Ag2CrO4 <=> 2Ag^+ + CrO4^2-')+': silver is <b>twice</b> the solubility.',F('Ag2CrO4 <=> 2Ag^+ + CrO4^2-')+': الفضة <b>ضعف</b> الذوبانية.'],
+          [M_('[Ag⁺] = 2 × 1.3×10⁻⁴ = 2.6×10⁻⁴')+'; '+M_('[CrO₄²⁻] = 1.3×10⁻⁴'),M_('[Ag⁺] = 2 × 1.3×10⁻⁴ = 2.6×10⁻⁴')+'؛ '+M_('[CrO₄²⁻] = 1.3×10⁻⁴')],
+          [M_('Ksp = (2.6×10⁻⁴)² × (1.3×10⁻⁴) = 8.8×10⁻¹²'),M_('Ksp = (2.6×10⁻⁴)² × (1.3×10⁻⁴) = 8.8×10⁻¹²')]],ans:['K<sub>sp</sub> ≈ 9 × 10<sup>−12</sup>, the same value used later in Example 5.','K<sub>sp</sub> ≈ 9 × 10<sup>−12</sup>، وهي نفس القيمة المستخدمة بعدين في مثال 5.']},
+  {t:'note',kind:'fix',x:['The handout squares 1.3 × 10<sup>−4</sup> instead of 2 × 1.3 × 10<sup>−4</sup>, and gets 9 × 10<sup>−14</sup>. The [Ag<sup>+</sup>] term must be (2s)<sup>2</sup>, which gives 4s<sup>3</sup> = 8.8 × 10<sup>−12</sup>. The handout itself uses 9 × 10<sup>−12</sup> in Example 5.','المذكرة ربّعت 1.3 × 10<sup>−4</sup> بدل 2 × 1.3 × 10<sup>−4</sup>، وطلّعت 9 × 10<sup>−14</sup>. حد الفضة لازم يبقى (2s)<sup>2</sup>، فالنتيجة 4s<sup>3</sup> = 8.8 × 10<sup>−12</sup>. والمذكرة نفسها بتستخدم 9 × 10<sup>−12</sup> في مثال 5.']},
+  {t:'h',x:['From K<sub>sp</sub> back to solubility','من K<sub>sp</sub> للذوبانية']},
+  {t:'example',tag:['Example 3','مثال 3'],title:['Silver chloride','كلوريد الفضة'],q:['K<sub>sp</sub>(AgCl) = 1.2 × 10<sup>−10</sup>. Find its molar solubility.','K<sub>sp</sub>(AgCl) = 1.2 × 10<sup>−10</sup>. احسب ذوبانيته المولارية.'],
+   steps:[['Let x = solubility; '+M_('[Ag⁺] = [Cl⁻] = x'),'نفرض x = الذوبانية؛ '+M_('[Ag⁺] = [Cl⁻] = x')],[M_('x² = 1.2×10⁻¹⁰ → x = √(1.2×10⁻¹⁰)'),M_('x² = 1.2×10⁻¹⁰ → x = √(1.2×10⁻¹⁰)')]],ans:['x = 1.1 × 10<sup>−5</sup> mol/L','x = 1.1 × 10<sup>−5</sup> مول/لتر']},
+  {t:'example',tag:['Example 4','مثال 4'],title:['Ferric hydroxide','هيدروكسيد الحديديك'],q:['K<sub>sp</sub>(Fe(OH)<sub>3</sub>) = 1.1 × 10<sup>−36</sup>. Find its molar solubility.','K<sub>sp</sub>(Fe(OH)<sub>3</sub>) = 1.1 × 10<sup>−36</sup>. احسب ذوبانيته المولارية.'],
+   steps:[[F('Fe(OH)3 <=> Fe^3+ + 3OH^-')+': '+M_('[Fe³⁺] = x, [OH⁻] = 3x'),F('Fe(OH)3 <=> Fe^3+ + 3OH^-')+': '+M_('[Fe³⁺] = x, [OH⁻] = 3x')],
+          [M_('Ksp = x(3x)³ = 27x⁴ = 1.1×10⁻³⁶'),M_('Ksp = x(3x)³ = 27x⁴ = 1.1×10⁻³⁶')],[M_('x⁴ = 4.07×10⁻³⁸ → x = 4.5×10⁻¹⁰'),M_('x⁴ = 4.07×10⁻³⁸ → x = 4.5×10⁻¹⁰')]],ans:['x = 4.5 × 10<sup>−10</sup> mol/L','x = 4.5 × 10<sup>−10</sup> مول/لتر']},
+  {t:'widget',w:'kspcalc'}
+ ]},
+/* 03 */
+{id:'ppt',num:'03',short:['Precipitation','الترسيب'],title:['Will a precipitate form?','هل هيتكون راسب؟'],
+ intro:['Multiply the actual ion concentrations, each raised to its power: this is the <b>ionic product</b> (Q). Compare it with K<sub>sp</sub>.','اضرب تركيزات الأيونات الفعلية، كل واحد مرفوع لأُسه: ده <b>الحاصل الأيوني</b> (Q). وقارنه بـ K<sub>sp</sub>.'],
+ blocks:[
+  {t:'table',head:[['Condition','الشرط'],['Solution is','المحلول'],['Result','النتيجة']],rows:[
+    [{m:'Q < Ksp'},['Unsaturated','غير مشبع'],['No precipitate; more solid could dissolve','مفيش راسب؛ ممكن يدوب صلب أكتر']],
+    [{m:'Q = Ksp'},['Saturated','مشبع'],['Equilibrium','اتزان']],
+    [{m:'Q > Ksp'},['Supersaturated','فوق المشبع'],['Precipitate forms until Q falls to K<sub>sp</sub>','الراسب بيتكون لحد ما Q تنزل لـ K<sub>sp</sub>']]]},
+  {t:'widget',w:'predict'},
+  {t:'example',title:['Mixing equal volumes','خلط حجوم متساوية'],q:['Equal volumes of 2 × 10<sup>−4</sup> M AgNO<sub>3</sub> and 2 × 10<sup>−4</sup> M NaCl are mixed. Does AgCl precipitate?','اتخلط حجوم متساوية من AgNO<sub>3</sub> تركيزه 2 × 10<sup>−4</sup> مولار و NaCl تركيزه 2 × 10<sup>−4</sup> مولار. هل AgCl هيترسب؟'],
+   steps:[['Mixing doubles the volume, so each concentration halves: '+M_('[Ag⁺] = [Cl⁻] = 1×10⁻⁴'),'الخلط بيضاعف الحجم، فكل تركيز بيتقسم على 2: '+M_('[Ag⁺] = [Cl⁻] = 1×10⁻⁴')],[M_('Q = (1×10⁻⁴)(1×10⁻⁴) = 1×10⁻⁸'),M_('Q = (1×10⁻⁴)(1×10⁻⁴) = 1×10⁻⁸')],['Compare: '+M_('1×10⁻⁸ > Ksp = 1.2×10⁻¹⁰'),'قارن: '+M_('1×10⁻⁸ > Ksp = 1.2×10⁻¹⁰')]],
+   ans:['Yes. AgCl precipitates until [Ag<sup>+</sup>][Cl<sup>−</sup>] = 1.2 × 10<sup>−10</sup>.','أيوه. AgCl بيترسب لحد ما [Ag<sup>+</sup>][Cl<sup>−</sup>] = 1.2 × 10<sup>−10</sup>.']},
+  {t:'note',kind:'fix',x:['In this example the handout writes “solubility product = [Ag<sup>+</sup>][Cl<sup>−</sup>] = 2 × 10<sup>−4</sup>”. That line is wrong: the <b>ionic product</b> is (1 × 10<sup>−4</sup>)<sup>2</sup> = 1 × 10<sup>−8</sup>, and K<sub>sp</sub> stays 1.2 × 10<sup>−10</sup>.','في المثال ده المذكرة كاتبة «حاصل الإذابة = [Ag<sup>+</sup>][Cl<sup>−</sup>] = 2 × 10<sup>−4</sup>». السطر ده غلط: <b>الحاصل الأيوني</b> = (1 × 10<sup>−4</sup>)<sup>2</sup> = 1 × 10<sup>−8</sup>، و K<sub>sp</sub> بيفضل 1.2 × 10<sup>−10</sup>.']},
+  {t:'example',tag:['Example 5','مثال 5'],title:['Silver needed to start precipitating chromate','الفضة اللازمة لبدء ترسيب الكرومات'],q:['A solution has [CrO<sub>4</sub><sup>2−</sup>] = 0.001 M. What [Ag<sup>+</sup>] must be exceeded before Ag<sub>2</sub>CrO<sub>4</sub> starts to precipitate? K<sub>sp</sub> = 9 × 10<sup>−12</sup>.','محلول فيه [CrO<sub>4</sub><sup>2−</sup>] = 0.001 مولار. إيه تركيز الفضة اللي لازم نعدّيه عشان Ag<sub>2</sub>CrO<sub>4</sub> يبدأ يترسب؟ K<sub>sp</sub> = 9 × 10<sup>−12</sup>.'],
+   steps:[[M_('[Ag⁺]² × 0.001 = 9×10⁻¹²'),M_('[Ag⁺]² × 0.001 = 9×10⁻¹²')],[M_('[Ag⁺] = √(9×10⁻⁹) = 9.5×10⁻⁵ M'),M_('[Ag⁺] = √(9×10⁻⁹) = 9.5×10⁻⁵ M')]],ans:['[Ag<sup>+</sup>] must exceed 9.5 × 10<sup>−5</sup> mol/L.','لازم [Ag<sup>+</sup>] تعدّي 9.5 × 10<sup>−5</sup> مول/لتر.']},
+  {t:'example',tag:['Example 6','مثال 6'],title:['Silver left after precipitation','الفضة المتبقية بعد الترسيب'],q:['Enough HCl is added to AgNO<sub>3</sub> solution that 0.1 M Cl<sup>−</sup> remains. How much Ag<sup>+</sup> is left in solution?','اتضاف HCl لمحلول AgNO<sub>3</sub> بكمية كفاية لحد ما فضل 0.1 مولار كلوريد. قد إيه الفضة اللي فاضلة في المحلول؟'],
+   steps:[[M_('[Ag⁺] × 0.1 = 1.2×10⁻¹⁰'),M_('[Ag⁺] × 0.1 = 1.2×10⁻¹⁰')],[M_('[Ag⁺] = 1.2×10⁻¹⁰ / 0.1 = 1.2×10⁻⁹ M'),M_('[Ag⁺] = 1.2×10⁻¹⁰ / 0.1 = 1.2×10⁻⁹ M')]],ans:['1.2 × 10<sup>−9</sup> mol/L of Ag<sup>+</sup> remains: precipitation is practically complete.','بيفضل 1.2 × 10<sup>−9</sup> مول/لتر فضة: يعني الترسيب كامل عمليًا.']},
+  {t:'h',x:['Supersaturation','فوق التشبع']},
+  {t:'p',x:['Sometimes Q exceeds K<sub>sp</sub> and still no precipitate appears: a <b>supersaturated</b> solution forms. Or precipitation starts but is incomplete. So the mixture must be left to stand before filtering, until precipitation is complete.','أحيانًا Q بتعدّي K<sub>sp</sub> ومع ذلك مفيش راسب بيظهر: بيتكون محلول <b>فوق مشبع</b>. أو الترسيب بيبدأ بس مش بيكمل. عشان كده لازم نسيب الخليط شوية قبل الترشيح لحد ما الترسيب يكمل.']}
+ ]},
+/* 04 */
+{id:'common',num:'04',short:['Common ion','الأيون المشترك'],title:['The common ion effect','تأثير الأيون المشترك'],
+ intro:['Add HCl to a saturated AgCl solution and it turns cloudy: AgCl precipitates. The extra Cl<sup>−</sup> raises the ionic product above K<sub>sp</sub>, so some Ag<sup>+</sup> and Cl<sup>−</sup> combine and drop out until the product equals K<sub>sp</sub> again. Adding AgNO<sub>3</sub> does the same.',
+        'لو ضفت HCl لمحلول AgCl مشبع، بيعكّر: AgCl بيترسب. الكلوريد الزيادة بيرفع الحاصل الأيوني فوق K<sub>sp</sub>، فجزء من الفضة والكلوريد بيتحدوا ويترسبوا لحد ما الحاصل يرجع يساوي K<sub>sp</sub>. وإضافة AgNO<sub>3</sub> بتعمل نفس الحاجة.'],
+ blocks:[
+  {t:'widget',w:'commonion'},
+  {t:'list',items:[
+    ['The more Cl<sup>−</sup>, the less Ag<sup>+</sup> stays dissolved, but [Ag<sup>+</sup>] never reaches zero, because the product must always equal K<sub>sp</sub>.','كل ما الكلوريد يزيد، الفضة الذايبة بتقل، لكن عمرها ما توصل صفر، لأن الحاصل لازم دايمًا يساوي K<sub>sp</sub>.'],
+    ['<b>Pure NaCl</b>: saturate a solution with the salt and pass HCl gas through it; pure NaCl precipitates.','<b>كلوريد صوديوم نقي</b>: اعمل محلول مشبع من الملح وعدّي فيه غاز HCl؛ الملح النقي بيترسب.'],
+    ['<b>Use in analysis 1</b>: add an excess of precipitant to get as much precipitate as possible.','<b>استخدام في التحليل 1</b>: نضيف زيادة من الكاشف المرسّب عشان ناخد أكبر كمية راسب.'],
+    ['<b>Use in analysis 2</b>: wash a precipitate with a dilute solution containing a common ion, not pure water, to lose as little as possible: AgCl with very dilute HCl; BaSO<sub>4</sub> with very dilute H<sub>2</sub>SO<sub>4</sub>.','<b>استخدام في التحليل 2</b>: نغسل الراسب بمحلول مخفف فيه أيون مشترك، مش بماء نقي، عشان نخسر أقل كمية: AgCl بـ HCl مخفف جدًا؛ و BaSO<sub>4</sub> بـ H<sub>2</sub>SO<sub>4</sub> مخفف جدًا.']]},
+  {t:'note',kind:'remember',x:['Do not overdo it. A large excess of Cl<sup>−</sup> dissolves AgCl and PbCl<sub>2</sub> again as soluble complexes: '+F('AgCl + Cl^- -> [AgCl2]^-')+', '+F('PbCl2 + 2Cl^- -> [PbCl4]^2-')+'.','ماتزوّدهاش. زيادة كبيرة من الكلوريد بتدوّب AgCl و PbCl<sub>2</sub> تاني على هيئة متراكبات ذائبة: '+F('AgCl + Cl^- -> [AgCl2]^-')+'، '+F('PbCl2 + 2Cl^- -> [PbCl4]^2-')+'.']}
+ ]},
+/* 05 */
+{id:'frac',num:'05',short:['Fractional','التجزيئي'],title:['Fractional precipitation','الترسيب التجزيئي'],
+ intro:['When two ions form insoluble salts with the same reagent, the <b>less soluble</b> salt precipitates first. Add AgNO<sub>3</sub> slowly to a solution of I<sup>−</sup> and Cl<sup>−</sup>: AgI comes down first, and AgCl does not start until almost all the iodide has gone.',
+        'لما أيونين بيكوّنوا أملاح شحيحة الذوبان مع نفس الكاشف، الملح <b>الأقل ذوبانًا</b> بيترسب الأول. لو ضفت AgNO<sub>3</sub> بالراحة لمحلول فيه يوديد وكلوريد: AgI بينزل الأول، و AgCl مابيبدأش غير لما معظم اليوديد يخلص.'],
+ blocks:[
+  {t:'example',tag:['Example 7','مثال 7'],title:['Iodide and chloride, 0.01 M each','يوديد وكلوريد، 0.01 مولار لكل واحد'],q:['A solution is 0.01 M KI and 0.01 M KCl. AgNO<sub>3</sub> is added gradually. K<sub>sp</sub>(AgI) = 1.5 × 10<sup>−16</sup>, K<sub>sp</sub>(AgCl) = 1.2 × 10<sup>−10</sup>. (a) [Ag<sup>+</sup>] to start AgI? (b) [Ag<sup>+</sup>] to start AgCl? (c) [I<sup>−</sup>] left when AgCl starts? (d) What fraction of iodide is left?','محلول فيه KI 0.01 مولار و KCl 0.01 مولار، واتضاف AgNO<sub>3</sub> بالتدريج. (أ) تركيز الفضة لبدء ترسيب AgI؟ (ب) لبدء ترسيب AgCl؟ (ج) اليوديد الباقي لما AgCl يبدأ؟ (د) نسبة اليوديد الباقية؟'],
+   steps:[['(a) '+M_('[Ag⁺] = 1.5×10⁻¹⁶ / 0.01 = 1.5×10⁻¹⁴ M'),'(أ) '+M_('[Ag⁺] = 1.5×10⁻¹⁶ / 0.01 = 1.5×10⁻¹⁴ M')],
+          ['(b) '+M_('[Ag⁺] = 1.2×10⁻¹⁰ / 0.01 = 1.2×10⁻⁸ M')+'. Much more silver is needed, so AgI precipitates first.','(ب) '+M_('[Ag⁺] = 1.2×10⁻¹⁰ / 0.01 = 1.2×10⁻⁸ M')+'. محتاجين فضة أكتر بكتير، فـ AgI بيترسب الأول.'],
+          ['(c) At '+M_('[Ag⁺] = 1.2×10⁻⁸')+': '+M_('[I⁻] = 1.5×10⁻¹⁶ / 1.2×10⁻⁸ = 1.25×10⁻⁸ M'),'(ج) عند '+M_('[Ag⁺] = 1.2×10⁻⁸')+': '+M_('[I⁻] = 1.5×10⁻¹⁶ / 1.2×10⁻⁸ = 1.25×10⁻⁸ M')],
+          ['(d) '+M_('1.25×10⁻⁸ / 0.01 = 1.25×10⁻⁶'),'(د) '+M_('1.25×10⁻⁸ / 0.01 = 1.25×10⁻⁶')]],
+   ans:['Only about one iodide ion in 800,000 is still in solution when AgCl starts: the separation is practically complete.','يعني تقريبًا أيون يوديد واحد من كل 800,000 لسه في المحلول لما AgCl يبدأ: الفصل كامل عمليًا.']},
+  {t:'note',kind:'fix',x:['In part (c) the handout first writes the silver concentration as 1.2 × 10<sup>−9</sup>, then correctly uses 1.2 × 10<sup>−8</sup> in the calculation. The right value is 1.2 × 10<sup>−8</sup> M.','في جزء (ج) المذكرة كاتبة تركيز الفضة الأول 1.2 × 10<sup>−9</sup>، وبعدين في الحساب استخدمت الصح 1.2 × 10<sup>−8</sup>. القيمة الصحيحة 1.2 × 10<sup>−8</sup> مولار.']},
+  {t:'widget',w:'frac'}
+ ]},
+/* 06 */
+{id:'anions',num:'06',short:['Anions','الأنيونات'],title:['Qualitative analysis of anions','الكشف عن الشقوق الحامضية (الأنيونات)'],
+ intro:['Anions (acid radicals) fall into two categories. Identifying them is harder than cations, so preliminary tests are followed by confirmatory tests to tell apart anions that behave alike.',
+        'الأنيونات (الشقوق الحامضية) بتتقسم لقسمين. والكشف عنها أصعب من الكاتيونات، عشان كده بعد الاختبارات المبدئية بنعمل اختبارات تأكيدية للتفرقة بين الأنيونات اللي بتتصرف زي بعض.'],
+ blocks:[
+  {t:'table',head:[['Category','القسم'],['How it is detected','طريقة الكشف'],['Anions','الأنيونات']],rows:[
+    [['A1 · dilute HCl group','A1 · مجموعة HCl المخفف'],['Gas evolves when dilute HCl is added to the solid salt','غاز بيتصاعد لما نضيف HCl مخفف للملح الصلب'],F('CO3^2-, HCO3^-, S^2-, SO3^2-, S2O3^2-, NO2^-')],
+    [['A2 · conc. H<sub>2</sub>SO<sub>4</sub> group','A2 · مجموعة H<sub>2</sub>SO<sub>4</sub> المركز'],['No reaction with dilute HCl; a stronger reagent, conc. H<sub>2</sub>SO<sub>4</sub>, is needed','مابتتفاعلش مع HCl المخفف؛ محتاجة كاشف أقوى هو H<sub>2</sub>SO<sub>4</sub> المركز'],F('F^-, Cl^-, Br^-, NO3^-, ClO3^-, ClO4^-, MnO4^-, SCN^-')],
+    [['B · precipitation group','B · مجموعة الترسيب'],['A reagent (AgNO<sub>3</sub>, BaCl<sub>2</sub>…) added to the salt solution gives a characteristic, often coloured, precipitate','كاشف (AgNO<sub>3</sub>، BaCl<sub>2</sub>…) بيتضاف لمحلول الملح ويدّي راسب مميز وغالبًا ملون'],F('SO4^2-, PO4^3-, BO2^-, Cl^-, Br^-, I^-')]]},
+  {t:'h',x:['1 · Anions of volatile acid anhydrides','1 · أنيونات الأحماض المتطايرة']},
+  {t:'p',x:['CO<sub>3</sub><sup>2−</sup>, S<sup>2−</sup>, SO<sub>3</sub><sup>2−</sup> and NO<sub>2</sub><sup>−</sup> come from the weak, unstable acids H<sub>2</sub>CO<sub>3</sub>, H<sub>2</sub>S, H<sub>2</sub>SO<sub>3</sub> and HNO<sub>2</sub>. With a strong acid they act as Brønsted bases, take up H<sup>+</sup>, and the acid breaks down to a gas:','الأنيونات دي جاية من أحماض ضعيفة وغير ثابتة. مع حمض قوي بتتصرف كقواعد برونشتد وبتاخد H<sup>+</sup>، والحمض بيتكسر ويطلع غاز:']},
+  {t:'formula',eq:F('CO3^2- + H^+ -> HCO3^-')+'<br>'+F('HCO3^- + H^+ -> H2CO3 -> H2O + CO2↑')+'<br>'+F('SO3^2- + 2H^+ -> H2SO3 -> SO2↑ + H2O'),x:['A high H<sup>+</sup> concentration pushes these equilibria to the right; once the gas exceeds its solubility, bubbles appear.','تركيز H<sup>+</sup> العالي بيزيح الاتزانات دي لليمين، ولما الغاز يعدّي ذوبانيته بتظهر فقاعات.']},
+  {t:'note',kind:'tip',x:['Warm gently to drive the gas out, but <b>do not boil</b>: steam bubbles can be mistaken for gas. No gas on gentle warming means none of CO<sub>3</sub><sup>2−</sup>, S<sup>2−</sup>, SO<sub>3</sub><sup>2−</sup>, NO<sub>2</sub><sup>−</sup> is present.','سخّن بهدوء عشان الغاز يطلع، لكن <b>ماتغليش</b>: فقاعات البخار ممكن تتلخبط مع فقاعات الغاز. لو مفيش غاز مع التسخين الهادي، يبقى مفيش كربونات ولا كبريتيد ولا كبريتيت ولا نيتريت.']},
+  {t:'h',x:['2 · Oxidizing anions','2 · الأنيونات المؤكسدة']},
+  {t:'p',x:['Add a saturated solution of MnCl<sub>2</sub> in conc. HCl. NO<sub>2</sub><sup>−</sup> or NO<sub>3</sub><sup>−</sup> oxidize Mn<sup>2+</sup> to Mn<sup>3+</sup>, which forms the dark complex MnCl<sub>4</sub><sup>−</sup>: a '+P('brown')+'<b>dark brown or black</b> colour.','ضيف محلول مشبع من MnCl<sub>2</sub> في HCl مركز. النيتريت أو النترات بيأكسدوا Mn<sup>2+</sup> لـ Mn<sup>3+</sup>، اللي بيكوّن المتراكب الغامق MnCl<sub>4</sub><sup>−</sup>: لون '+P('brown')+'<b>بني غامق أو أسود</b>.']},
+  {t:'formula',eq:F('Mn^2+ + HNO2 + H^+ + 4Cl^- -> MnCl4^- + NO + H2O')},
+  {t:'h',x:['3 · Reducing anions','3 · الأنيونات المختزلة']},
+  {t:'p',x:['Acidify with HCl, then add FeCl<sub>3</sub> and K<sub>3</sub>[Fe(CN)<sub>6</sub>]. A '+P('blue')+'<b>blue or greenish-blue</b> colour or precipitate shows reducing anions such as NO<sub>2</sub><sup>−</sup>, SO<sub>3</sub><sup>2−</sup>, S<sup>2−</sup> (and I<sup>−</sup>). They reduce Fe<sup>3+</sup> to Fe<sup>2+</sup>, which forms the blue dye KFe[Fe(CN)<sub>6</sub>]·H<sub>2</sub>O. Fresh ferricyanide is brown and turns green over time or with strong reducing agents.','حمّض بـ HCl، وبعدين ضيف FeCl<sub>3</sub> و K<sub>3</sub>[Fe(CN)<sub>6</sub>]. لون أو راسب '+P('blue')+'<b>أزرق أو أزرق مخضر</b> معناه وجود أنيونات مختزلة زي النيتريت والكبريتيت والكبريتيد (واليوديد). بيختزلوا Fe<sup>3+</sup> لـ Fe<sup>2+</sup> اللي بيكوّن الصبغة الزرقا KFe[Fe(CN)<sub>6</sub>]·H<sub>2</sub>O. والفيريسيانيد الطازة لونه بني وبيخضرّ مع الوقت أو مع المختزلات القوية.']},
+  {t:'formula',eq:F('2Fe^3+ + S^2- -> 2Fe^2+ + S')+'<br>'+F('2Fe^3+ + SO3^2- + H2O -> 2Fe^2+ + SO4^2- + 2H^+')+'<br>'+F('2Fe^3+ + 2I^- -> 2Fe^2+ + I2')},
+  {t:'h',x:['4 · Sulfate · 5 · Phosphate and metaborate','4 · الكبريتات · 5 · الفوسفات والميتابورات']},
+  {t:'list',items:[
+    ['<b>Sulfate</b>: after removing fluoride and oxalate, add BaCl<sub>2</sub> to the still-acidic solution: '+P('white')+'white BaSO<sub>4</sub>. If much sulfite is present BaSO<sub>3</sub> may also come down, but it dissolves in dilute HCl with SO<sub>2</sub> evolved; BaSO<sub>4</sub> does not.','<b>الكبريتات</b>: بعد شيل الفلوريد والأوكسالات، ضيف BaCl<sub>2</sub> والمحلول لسه حمضي: '+P('white')+'راسب أبيض BaSO<sub>4</sub>. لو فيه كبريتيت كتير ممكن BaSO<sub>3</sub> ينزل كمان، لكنه بيدوب في HCl المخفف ويطلع SO<sub>2</sub>؛ أما BaSO<sub>4</sub> فلأ.'],
+    ['Careful: air can oxidize sulfite to sulfate, so you may find sulfate that was not in the original sample.','خلي بالك: الهوا ممكن يأكسد الكبريتيت لكبريتات، فممكن تلاقي كبريتات ماكانتش في العينة الأصلية.'],
+    ['<b>Phosphate and metaborate</b>: remove BaSO<sub>4</sub> completely, acidify with dilute HCl and boil off SO<sub>2</sub>. Then make the solution ammoniacal and add Ba<sup>2+</sup>: '+P('white')+'white Ba<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> and Ba(BO<sub>2</sub>)<sub>2</sub>.','<b>الفوسفات والميتابورات</b>: شيل BaSO<sub>4</sub> بالكامل، وحمّض بـ HCl مخفف واغلي عشان SO<sub>2</sub> يطلع. وبعدين خلّي المحلول نشادري وضيف باريوم: '+P('white')+'راسب أبيض Ba<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> و Ba(BO<sub>2</sub>)<sub>2</sub>.'],
+    ['Why ammonia? In acetic acid, PO<sub>4</sub><sup>3−</sup> takes up protons ('+F('PO4^3- + H2O <=> HPO4^2- + OH^-')+'), so free phosphate is too low to exceed K<sub>sp</sub>. Ammonia raises the pH, shifts the equilibrium back, and Ba<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> can precipitate.','ليه النشادر؟ في حمض الأسيتيك، الفوسفات بياخد بروتونات، فالفوسفات الحر بيبقى قليل ومايعدّيش K<sub>sp</sub>. النشادر بيرفع الـ pH وبيرجّع الاتزان، فـ Ba<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> يقدر يترسب.']]},
+  {t:'note',kind:'fix',x:['Handout fixes in this part: barium phosphate is Ba<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>; barium metaborate is Ba(BO<sub>2</sub>)<sub>2</sub> from BO<sub>2</sub><sup>−</sup> (not BO<sub>2</sub><sup>2−</sup>); and raising the pH lets phosphate exceed the K<sub>sp</sub> of <b>barium phosphate</b>, not of BaSO<sub>4</sub>.','تصحيحات في الجزء ده: فوسفات الباريوم Ba<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>؛ وميتابورات الباريوم Ba(BO<sub>2</sub>)<sub>2</sub> من BO<sub>2</sub><sup>−</sup> (مش BO<sub>2</sub><sup>2−</sup>)؛ ورفع الـ pH بيخلي الفوسفات يعدّي K<sub>sp</sub> لـ<b>فوسفات الباريوم</b>، مش BaSO<sub>4</sub>.']},
+  {t:'h',x:['6 · Chloride, bromide and iodide','6 · الكلوريد والبروميد واليوديد']},
+  {t:'p',x:['First remove sulfide, which interferes, by precipitating it as cobalt sulfide. Then add AgNO<sub>3</sub>:','الأول شيل الكبريتيد لأنه بيتداخل، بترسيبه ككبريتيد كوبلت. وبعدين ضيف AgNO<sub>3</sub>:']},
+  {t:'table',head:[['Precipitate','الراسب'],['Colour','اللون'],['In ammonia','في النشادر'],['K<sub>sp</sub>','K<sub>sp</sub>']],rows:[
+    [F('AgCl'),[P('white')+'White',P('white')+'أبيض'],['Completely soluble: '+F('[Ag(NH3)2]^+'),'بيدوب تمامًا: '+F('[Ag(NH3)2]^+')],S('1.2',-10)],
+    [F('AgBr'),[P('pale')+'Pale yellow',P('pale')+'أصفر باهت'],['Partly soluble','بيدوب جزئيًا'],S('3.3',-13)],
+    [F('AgI'),[P('yellow')+'Yellow',P('yellow')+'أصفر'],['Insoluble','مابيدوبش'],S('1.5',-16)]]},
+  {t:'note',kind:'key',x:['Solubility of the silver halides falls as the atomic weight of the halogen rises: Cl > Br > I. The handout labels the three numbers “solubility”; they are the <b>K<sub>sp</sub></b> values.','ذوبانية هاليدات الفضة بتقل كل ما الوزن الذري للهالوجين يزيد: Cl > Br > I. المذكرة سامية الأرقام التلاتة «ذوبانية»؛ هي في الحقيقة قيم <b>K<sub>sp</sub></b>.']}
+ ]},
+/* 07 */
+{id:'cations',num:'07',short:['Cation groups','مجموعات الكاتيونات'],title:['Cations: six analytical groups','الكاتيونات: ست مجموعات تحليلية'],
+ intro:['Metals are divided into six analytical groups by differences in the solubility of their salts. The reagent that precipitates a whole group is its <b>group reagent</b>.',
+        'الفلزات بتتقسم لست مجموعات تحليلية حسب اختلاف ذوبانية أملاحها. والكاشف اللي بيرسّب المجموعة كلها اسمه <b>كاشف المجموعة</b>.'],
+ blocks:[
+  {t:'widget',w:'groups'},
+  {t:'h',x:['Preparing the unknown solution','تحضير محلول الملح المجهول']},
+  {t:'p',x:['First keep part of the solid to test for ammonium (Group VI), since reagents added later contain NH<sub>4</sub><sup>+</sup>. Dissolve the rest in the first solvent that works, in this order (cold, then hot):','الأول احتفظ بجزء من الصلب للكشف عن الأمونيوم (المجموعة السادسة)، لأن الكواشف اللي هتتضاف بعدين فيها أمونيوم. ودوّب الباقي في أول مذيب ينفع بالترتيب ده (بارد وبعدين ساخن):']},
+  {t:'flow',steps:[['Water','الماء'],['Dilute HCl','HCl مخفف'],['Conc. HCl','HCl مركز'],['Dilute HNO<sub>3</sub>','HNO<sub>3</sub> مخفف'],['Conc. HNO<sub>3</sub>','HNO<sub>3</sub> مركز'],['Aqua regia','الماء الملكي']]},
+  {t:'note',kind:'remember',x:['After nitric acid or aqua regia, evaporate to dryness, then take up the residue in water or dilute HCl.','بعد حمض النيتريك أو الماء الملكي، بخّر لحد الجفاف، وبعدين دوّب المتبقي في ماء أو HCl مخفف.']}
+ ]},
+/* 08 */
+{id:'g1',num:'08',short:['Group I','المجموعة الأولى'],title:['Group I: Ag<sup>+</sup>, Hg<sub>2</sub><sup>2+</sup>, Pb<sup>2+</sup>','المجموعة الأولى: الفضة والزئبقوز والرصاص'],
+ intro:['The dilute HCl group. These are the only cations whose chlorides are sparingly soluble, so dilute HCl precipitates them as '+P('white')+'white chlorides, separated from all other groups.',
+        'مجموعة HCl المخفف. دي الكاتيونات الوحيدة اللي كلوريداتها شحيحة الذوبان، فـ HCl المخفف بيرسّبها '+P('white')+'كلوريدات بيضاء ويفصلها عن باقي المجموعات.'],
+ blocks:[
+  {t:'formula',eq:F('Ag^+ + Cl^- -> AgCl↓')+'<br>'+F('Hg2^2+ + 2Cl^- -> Hg2Cl2↓')+'<br>'+F('Pb^2+ + 2Cl^- -> PbCl2↓')},
+  {t:'table',head:[['Salt','الملح'],['K<sub>sp</sub>','K<sub>sp</sub>'],['Solubility (mol/L)','الذوبانية (مول/لتر)'],['Solubility (g/mL)','الذوبانية (جم/مل)']],rows:[
+    [F('Hg2Cl2'),S('1.1',-18),S('6.5',-7),S('1.3',-7)],[F('AgCl'),S('1.2',-10),S('1.1',-5),S('1.6',-6)],[F('PbCl2'),S('1.7',-5),S('1.6',-2),S('4.5',-3)]]},
+  {t:'note',kind:'fix',x:['The handout lists the molar solubility of PbCl<sub>2</sub> as 1.6 × 10<sup>−3</sup>. From K<sub>sp</sub> = 4s<sup>3</sup> = 1.7 × 10<sup>−5</sup>, s = 1.6 × 10<sup>−2</sup> mol/L, which also matches the 4.5 × 10<sup>−3</sup> g/mL in the same row.','المذكرة كاتبة الذوبانية المولارية لـ PbCl<sub>2</sub> = 1.6 × 10<sup>−3</sup>. من K<sub>sp</sub> = 4s<sup>3</sup> = 1.7 × 10<sup>−5</sup> يطلع s = 1.6 × 10<sup>−2</sup> مول/لتر، وده اللي بيتوافق مع 4.5 × 10<sup>−3</sup> جم/مل في نفس السطر.']},
+  {t:'list',items:[
+    ['PbCl<sub>2</sub> is about 2,700 times more soluble than AgCl, so Pb<sup>2+</sup> is <b>never completely</b> precipitated here. Traces stay in solution and come down again in Group II.','PbCl<sub>2</sub> أكتر ذوبانًا من AgCl بحوالي 2,700 مرة، فالرصاص <b>عمره ما بيترسب بالكامل</b> هنا. آثار منه بتفضل في المحلول وبتنزل تاني مع المجموعة الثانية.'],
+    ['Enough HCl is used to stop bismuth and antimony from forming oxychlorides by hydrolysis: '+F('Bi^3+ + Cl^- + H2O <=> BiOCl + 2H^+')+'. H<sup>+</sup> keeps this equilibrium to the left.','بنستخدم HCl كفاية عشان نمنع البزموت والأنتيمون من تكوين أوكسي كلوريدات بالتحلل المائي. والـ H<sup>+</sup> بيخلي الاتزان ده ناحية الشمال.'],
+    ['Common ion effect: with 0.3 M Cl<sup>−</sup>, dissolved Ag<sup>+</sup> falls from 1.1 × 10<sup>−5</sup> to 4 × 10<sup>−10</sup> M. But too much Cl<sup>−</sup> forms soluble [AgCl<sub>2</sub>]<sup>−</sup> and [PbCl<sub>4</sub>]<sup>2−</sup>.','تأثير الأيون المشترك: مع 0.3 مولار كلوريد، الفضة الذايبة بتنزل من 1.1 × 10<sup>−5</sup> لـ 4 × 10<sup>−10</sup> مولار. لكن الكلوريد الزيادة أوي بيكوّن متراكبات ذائبة.']]},
+  {t:'h',x:['Separating and identifying the three ions','فصل الأيونات التلاتة والكشف عنها']},
+  {t:'widget',w:'g1'},
+  {t:'note',kind:'fix',x:['Two handout slips: Pb<sup>2+</sup> is identified as <b>lead</b> chromate PbCrO<sub>4</sub> (the text says “silver chromate”); and the ammonia reaction is '+F('Hg2Cl2 + 2NH3 -> Hg + HgNH2Cl + NH4Cl')+', with no H<sub>2</sub> formed.','غلطتين في المذكرة: الرصاص بيتكشف بـ<b>كرومات الرصاص</b> PbCrO<sub>4</sub> (النص بيقول «كرومات الفضة»)؛ وتفاعل النشادر هو '+F('Hg2Cl2 + 2NH3 -> Hg + HgNH2Cl + NH4Cl')+'، من غير تكوين H<sub>2</sub>.']}
+ ]},
+/* 09 */
+{id:'g2',num:'09',short:['Group II','المجموعة الثانية'],title:['Group II: sulfides in acid solution','المجموعة الثانية: كبريتيدات في وسط حمضي'],
+ intro:['Group II ions are precipitated as sulfides by H<sub>2</sub>S in a solution acidified with dilute HCl. The group: Hg(II), Pb(II), Bi(III), Cu(II), Cd(II), As(III/V), Sb(III/V), Sn(II/IV). Lead appears again because PbCl<sub>2</sub> was not fully removed in Group I.',
+        'أيونات المجموعة الثانية بتترسب ككبريتيدات بغاز H<sub>2</sub>S في محلول متحمّض بـ HCl مخفف. المجموعة: الزئبقيك، الرصاص، البزموت، النحاس، الكادميوم، الزرنيخ، الأنتيمون، القصدير. والرصاص بيظهر تاني لأن PbCl<sub>2</sub> ماتشالش بالكامل في المجموعة الأولى.'],
+ blocks:[
+  {t:'note',kind:'fix',x:['The handout writes the oxidation states as Bi(II), As(II), Sb(II), Sn(II) and later Sn(III). The correct states are <b>Bi(III), As(III)/As(V), Sb(III)/Sb(V), Sn(II)/Sn(IV)</b>. It also writes “PdS” for lead sulfide (PbS), and '+F('Cd^2+ + 2H2S')+' where it should be '+F('Cd^2+ + H2S -> CdS + 2H^+')+'.','المذكرة كاتبة حالات الأكسدة Bi(II) و As(II) و Sb(II) و Sn(II) وبعدين Sn(III). الصحيح: <b>Bi(III)، As(III)/As(V)، Sb(III)/Sb(V)، Sn(II)/Sn(IV)</b>. وكاتبة «PdS» بدل كبريتيد الرصاص PbS، و '+F('Cd^2+ + 2H2S')+' والصح '+F('Cd^2+ + H2S -> CdS + 2H^+')+'.']},
+  {t:'h',x:['Controlling the sulfide concentration','التحكم في تركيز الكبريتيد']},
+  {t:'p',x:['A saturated H<sub>2</sub>S solution at 20 °C and 1 atm holds 0.1 mol/L of gas. H<sub>2</sub>S ionizes in two steps, K<sub>a1</sub> = 9.1 × 10<sup>−8</sup> and K<sub>a2</sub> = 1.2 × 10<sup>−15</sup>, so very little S<sup>2−</sup> is present. Multiplying the two expressions:','محلول H<sub>2</sub>S المشبع عند 20 °م و 1 جو فيه 0.1 مول/لتر من الغاز. H<sub>2</sub>S بيتأين على خطوتين، فالكبريتيد الموجود قليل جدًا. وبضرب التعبيرين:']},
+  {t:'formula',eq:'[S<sup>2−</sup>] = K<sub>a1</sub>K<sub>a2</sub>[H<sub>2</sub>S] / [H<sup>+</sup>]<sup>2</sup>',x:['[S<sup>2−</sup>] is inversely proportional to [H<sup>+</sup>]<sup>2</sup>: double the acid and the sulfide drops to a quarter. Adjusting the acidity lets us choose which sulfides precipitate.','[S<sup>2−</sup>] بيتناسب عكسيًا مع [H<sup>+</sup>]<sup>2</sup>: لو ضاعفت الحمض، الكبريتيد بينزل للربع. وبضبط الحموضة بنختار أنهي كبريتيدات تترسب.']},
+  {t:'example',title:['Sulfide in water and in 0.25 M HCl','الكبريتيد في الماء وفي HCl تركيزه 0.25 مولار'],q:['Find [S<sup>2−</sup>] in saturated H<sub>2</sub>S (0.1 M) (a) in water, (b) in 0.25 M HCl.','احسب [S<sup>2−</sup>] في محلول H<sub>2</sub>S مشبع (0.1 مولار) (أ) في الماء، (ب) في HCl تركيزه 0.25 مولار.'],
+   steps:[['(a) '+M_('[H⁺] = [HS⁻] = √(9.1×10⁻⁸ × 0.1) = 9.5×10⁻⁵')+'; then '+M_('[S²⁻] = Ka2 × [HS⁻]/[H⁺] = 1.2×10⁻¹⁵ M'),'(أ) '+M_('[H⁺] = [HS⁻] = √(9.1×10⁻⁸ × 0.1) = 9.5×10⁻⁵')+'؛ وبعدين '+M_('[S²⁻] = Ka2 × [HS⁻]/[H⁺] = 1.2×10⁻¹⁵ M')],
+          ['(b) '+M_('[H⁺] = 0.25')+'; '+M_('[HS⁻] = 9.1×10⁻⁸ × 0.1 / 0.25 = 3.6×10⁻⁸'),'(ب) '+M_('[H⁺] = 0.25')+'؛ '+M_('[HS⁻] = 9.1×10⁻⁸ × 0.1 / 0.25 = 3.6×10⁻⁸')],
+          [M_('[S²⁻] = 1.2×10⁻¹⁵ × 3.6×10⁻⁸ / 0.25 = 1.7×10⁻²²'),M_('[S²⁻] = 1.2×10⁻¹⁵ × 3.6×10⁻⁸ / 0.25 = 1.7×10⁻²²')],
+          ['With 0.1 M Cu<sup>2+</sup>: '+M_('Q = 0.1 × 1.7×10⁻²² = 1.7×10⁻²³ ≫ Ksp(CuS) = 8.5×10⁻⁴⁵')+' → CuS precipitates until '+M_('[Cu²⁺] = 8.5×10⁻⁴⁵/1.7×10⁻²² = 5×10⁻²³'),'مع 0.1 مولار نحاس: '+M_('Q = 1.7×10⁻²³ ≫ Ksp(CuS) = 8.5×10⁻⁴⁵')+' ← CuS بيترسب لحد ما '+M_('[Cu²⁺] = 5×10⁻²³')],
+          ['With 0.1 M Fe<sup>2+</sup>: the same '+M_('Q = 1.7×10⁻²³ < Ksp(FeS) = 3.7×10⁻¹⁹')+' → no FeS at this acidity.','مع 0.1 مولار حديدوز: نفس '+M_('Q = 1.7×10⁻²³ < Ksp(FeS) = 3.7×10⁻¹⁹')+' ← مفيش FeS عند الحموضة دي.']],
+   ans:['Raising [H<sup>+</sup>] from 9.5 × 10<sup>−5</sup> to 0.25 M cuts [S<sup>2−</sup>] from 1.2 × 10<sup>−15</sup> to 1.7 × 10<sup>−22</sup> M: enough for CuS, not enough for FeS.','رفع [H<sup>+</sup>] من 9.5 × 10<sup>−5</sup> لـ 0.25 مولار بيقلل [S<sup>2−</sup>] من 1.2 × 10<sup>−15</sup> لـ 1.7 × 10<sup>−22</sup> مولار: كفاية لـ CuS ومش كفاية لـ FeS.']},
+  {t:'note',kind:'fix',x:['For FeS the handout gives an ionic product of 5 × 10<sup>−24</sup> while saying it equals the CuS case (1.7 × 10<sup>−23</sup>), and quotes K<sub>sp</sub>(FeS) as 1.5 × 10<sup>−19</sup> in the text but 3.7 × 10<sup>−19</sup> in its table. Either way Q is far below K<sub>sp</sub>, so the conclusion (no FeS) is right.','في FeS المذكرة بتدّي حاصل أيوني 5 × 10<sup>−24</sup> وهي بتقول إنه زي حالة CuS (1.7 × 10<sup>−23</sup>)، وبتكتب K<sub>sp</sub>(FeS) = 1.5 × 10<sup>−19</sup> في النص و 3.7 × 10<sup>−19</sup> في الجدول. وفي الحالتين Q أقل بكتير من K<sub>sp</sub>، فالنتيجة (مفيش FeS) صحيحة.']},
+  {t:'widget',w:'sulfide'},
+  {t:'list',items:[
+    ['Group II is precipitated at <b>[H<sup>+</sup>] = 0.3 M</b>, where [S<sup>2−</sup>] = 1.2 × 10<sup>−22</sup> M: enough for CdS (the most soluble Group II sulfide) but not for ZnS (the least soluble Group IV sulfide). This separates Group II from Groups III and IV.','المجموعة الثانية بتترسب عند <b>[H<sup>+</sup>] = 0.3 مولار</b>، حيث [S<sup>2−</sup>] = 1.2 × 10<sup>−22</sup> مولار: كفاية لـ CdS (أكتر كبريتيد ذوبانًا في المجموعة الثانية) ومش كفاية لـ ZnS (أقل كبريتيد ذوبانًا في المجموعة الرابعة). وده بيفصل المجموعة الثانية عن التالتة والرابعة.'],
+    ['ZnS should precipitate on K<sub>sp</sub> alone, but in practice it stays <b>supersaturated</b>: K<sub>sp</sub> is measured on large crystals, and the first tiny nuclei are more soluble.','بحسب K<sub>sp</sub> لوحده المفروض ZnS يترسب، لكن عمليًا بيفضل <b>فوق مشبع</b>: لأن K<sub>sp</sub> بيتقاس على بلورات كبيرة، والأنوية الصغيرة الأولى ذوبانها أعلى.'],
+    ['<b>Thioacetamide</b> is a convenient H<sub>2</sub>S source: '+F('CH3CSNH2 + 2H2O -> CH3COO^- + NH4^+ + H2S')+'.','<b>الثيوأسيتاميد</b> مصدر مريح لـ H<sub>2</sub>S.'],
+    ['Precipitation is fast even though [S<sup>2−</sup>] is tiny, because [HS<sup>−</sup>] = 3 × 10<sup>−8</sup> M is about 10<sup>14</sup> times larger. The metal reacts through an unstable intermediate: '+F('Pb^2+ + 2HS^- <=> Pb(HS)2 <=> PbS + H2S')+'.','الترسيب بيحصل بسرعة رغم إن الكبريتيد قليل جدًا، لأن [HS<sup>−</sup>] = 3 × 10<sup>−8</sup> مولار أكبر بحوالي 10<sup>14</sup> مرة. والفلز بيتفاعل عن طريق مركب وسطي غير ثابت.']]},
+  {t:'h',x:['Two subgroups','مجموعتين فرعيتين']},
+  {t:'table',head:[['Subgroup','المجموعة الفرعية'],['Ions','الأيونات'],['Hot yellow ammonium sulfide','كبريتيد الأمونيوم الأصفر الساخن']],rows:[
+    [['IIa · copper group','IIa · مجموعة النحاس'],F('Hg^2+, Pb^2+, Bi^3+, Cu^2+, Cd^2+'),['Sulfides do <b>not</b> dissolve (CuS may partly; wash out the acid well)','الكبريتيدات <b>مابتدوبش</b> (CuS ممكن يدوب جزئيًا؛ اغسل الحمض كويس)']],
+    [['IIb · arsenic group','IIb · مجموعة الزرنيخ'],F('As(III,V), Sb(III,V), Sn(II,IV)'),['Sulfides dissolve (they are more acidic in character)','الكبريتيدات بتدوب (طبيعتها حمضية أكتر)']]]},
+  {t:'table',head:[['Sulfide','الكبريتيد'],['Colour','اللون'],['K<sub>sp</sub> (handout)','K<sub>sp</sub> (المذكرة)']],rows:[
+    [F('CdS'),[P('yellow')+'Yellow',P('yellow')+'أصفر'],S('7.1',-28)],[F('CuS'),[P('black')+'Black',P('black')+'أسود'],S('8.5',-45)],[F('PbS'),[P('black')+'Black',P('black')+'أسود'],S('3.4',-28)],[F('HgS'),[P('black')+'Black',P('black')+'أسود'],S('3',-45)],
+    [F('FeS'),[P('black')+'Black',P('black')+'أسود'],S('3.7',-19)],[F('ZnS'),[P('white')+'White',P('white')+'أبيض'],S('6.9',-26)],[F('NiS'),[P('black')+'Black',P('black')+'أسود'],S('1.1',-27)]]},
+  {t:'h',x:['Separating the copper group (IIa)','فصل مجموعة النحاس (IIa)']},
+  {t:'flow',steps:[['Wash sulfides with NH<sub>4</sub>NO<sub>3</sub> (stops colloids)','اغسل الكبريتيدات بـ NH<sub>4</sub>NO<sub>3</sub> (يمنع الغروية)'],['Hot dil. HNO<sub>3</sub>: all dissolve except '+P('black')+'HgS','HNO<sub>3</sub> مخفف ساخن: كلها بتدوب ما عدا '+P('black')+'HgS'],['H<sub>2</sub>SO<sub>4</sub>: '+P('white')+'PbSO<sub>4</sub>','H<sub>2</sub>SO<sub>4</sub>: '+P('white')+'PbSO<sub>4</sub>'],['Excess NH<sub>3</sub>: '+P('white')+'Bi(OH)<sub>3</sub> stays; Cu, Cd dissolve','نشادر زيادة: '+P('white')+'Bi(OH)<sub>3</sub> بيفضل؛ النحاس والكادميوم بيدوبوا'],['KCN, then H<sub>2</sub>S: '+P('yellow')+'CdS only','KCN وبعدين H<sub>2</sub>S: '+P('yellow')+'CdS بس']]},
+  {t:'list',items:[
+    ['HNO<sub>3</sub> dissolves the sulfides by oxidizing S<sup>2−</sup> to sulfur, keeping Q below K<sub>sp</sub>: '+F('3PbS + 8H^+ + 2NO3^- -> 3Pb^2+ + 3S + 2NO + 4H2O')+'. HgS reacts too slowly and stays.','HNO<sub>3</sub> بيدوّب الكبريتيدات بأكسدة الكبريتيد لكبريت، فبيخلي Q أقل من K<sub>sp</sub>. و HgS بيتفاعل ببطء شديد فبيفضل.'],
+    ['In excess ammonia, Cu<sup>2+</sup> and Cd<sup>2+</sup> form [M(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>; the copper complex is '+P('blue')+'<b>deep blue</b>. Both release enough free ion to precipitate as sulfides, so ammonia alone cannot separate them.','في النشادر الزيادة، النحاس والكادميوم بيكوّنوا متراكبات [M(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>؛ ومتراكب النحاس '+P('blue')+'<b>أزرق غامق</b>. الاتنين بيطلّعوا أيونات حرة كفاية للترسيب ككبريتيدات، فالنشادر لوحده مابيفصلهمش.'],
+    ['Add KCN: the blue solution turns colourless as cyanide complexes form. K<sub>2</sub>[Cd(CN)<sub>4</sub>] still releases enough Cd<sup>2+</sup> to give '+P('yellow')+'yellow CdS with H<sub>2</sub>S; the copper(I) cyanide complex is so stable that no CuS forms, even though K<sub>sp</sub>(CuS) is far smaller.','ضيف KCN: المحلول الأزرق بيبقى عديم اللون لما متراكبات السيانيد تتكون. متراكب الكادميوم لسه بيطلّع كادميوم كفاية يدّي '+P('yellow')+'CdS أصفر مع H<sub>2</sub>S؛ أما متراكب النحاس(I) فثابت جدًا فمفيش CuS بيتكون، رغم إن K<sub>sp</sub>(CuS) أصغر بكتير.'],
+    ['<b>Mercury</b>: dissolve HgS in NaOCl + HCl (forms [HgCl<sub>4</sub>]<sup>2−</sup> and oxidizes S<sup>2−</sup>), boil off excess hypochlorite, then add SnCl<sub>2</sub>: '+P('white')+'white Hg<sub>2</sub>Cl<sub>2</sub>, turning '+P('black')+'black (Hg) with more SnCl<sub>2</sub>.','<b>الزئبق</b>: دوّب HgS في NaOCl + HCl (بيكوّن [HgCl<sub>4</sub>]<sup>2−</sup> وبيأكسد الكبريتيد)، واغلي عشان الهيبوكلوريت الزيادة يطلع، وبعدين ضيف SnCl<sub>2</sub>: '+P('white')+'راسب أبيض Hg<sub>2</sub>Cl<sub>2</sub>، بيسودّ '+P('black')+'(زئبق) مع زيادة SnCl<sub>2</sub>.']]}
+ ]}
+],
+quiz:[
+ {q:['Qualitative analysis aims to:','التحليل الوصفي هدفه:'],o:[['Measure how much of each ion is present','قياس كمية كل أيون'],['Identify which ions are present','التعرف على الأيونات الموجودة'],['Find the molar mass','حساب الكتلة المولية'],['Purify the sample','تنقية العينة']],a:1,w:['Quantity is the job of quantitative analysis.','الكمية شغل التحليل الكمي.']},
+ {q:['K<sub>sp</sub> for Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> is:','K<sub>sp</sub> لـ Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> هو:'],o:[['[Ca²⁺][PO₄³⁻]','[Ca²⁺][PO₄³⁻]'],['[Ca²⁺]³[PO₄³⁻]²','[Ca²⁺]³[PO₄³⁻]²'],['[Ca²⁺]²[PO₄³⁻]³','[Ca²⁺]²[PO₄³⁻]³'],['3[Ca²⁺] × 2[PO₄³⁻]','3[Ca²⁺] × 2[PO₄³⁻]']],a:1,w:['Each concentration is raised to the number of that ion in the formula.','كل تركيز بيترفع لعدد الأيون ده في الصيغة.']},
+ {q:['K<sub>sp</sub> does NOT apply to:','K<sub>sp</sub> مابيطبقش على:'],o:[['AgCl','AgCl'],['BaSO₄','BaSO₄'],['NaCl','NaCl'],['Fe(OH)₃','Fe(OH)₃']],a:2,w:['It is for sparingly soluble electrolytes only.','هو للإلكتروليتات شحيحة الذوبان بس.']},
+ {q:['A salt AB has molar solubility s. Its K<sub>sp</sub> is:','ملح AB ذوبانيته المولارية s. الـ K<sub>sp</sub> بتاعه:'],o:[['s','s'],['s²','s²'],['2s²','2s²'],['4s³','4s³']],a:1,w:['[A][B] = s × s.','[A][B] = s × s.']},
+ {q:['For Ag<sub>2</sub>CrO<sub>4</sub> with solubility s, K<sub>sp</sub> =','لـ Ag<sub>2</sub>CrO<sub>4</sub> بذوبانية s، K<sub>sp</sub> ='],o:[['s²','s²'],['2s²','2s²'],['s³','s³'],['4s³','4s³']],a:3,w:['(2s)² × s = 4s³.','(2s)² × s = 4s³.']},
+ {q:['If K<sub>sp</sub>(AgCl) = 1.2 × 10⁻¹⁰, its molar solubility is about:','لو K<sub>sp</sub>(AgCl) = 1.2 × 10⁻¹⁰، ذوبانيته المولارية تقريبًا:'],o:[['1.2 × 10⁻⁵','1.2 × 10⁻⁵'],['1.1 × 10⁻⁵','1.1 × 10⁻⁵'],['6 × 10⁻¹¹','6 × 10⁻¹¹'],['1.2 × 10⁻²⁰','1.2 × 10⁻²⁰']],a:1,w:['√(1.2 × 10⁻¹⁰) = 1.1 × 10⁻⁵.','√(1.2 × 10⁻¹⁰) = 1.1 × 10⁻⁵.']},
+ {q:['A precipitate forms when:','الراسب بيتكون لما:'],o:[['Q < K<sub>sp</sub>','Q < K<sub>sp</sub>'],['Q = K<sub>sp</sub>','Q = K<sub>sp</sub>'],['Q > K<sub>sp</sub>','Q > K<sub>sp</sub>'],['K<sub>sp</sub> = 0','K<sub>sp</sub> = 0']],a:2,w:['The ionic product must exceed the solubility product.','الحاصل الأيوني لازم يعدّي حاصل الإذابة.']},
+ {q:['Equal volumes of 2 × 10⁻⁴ M AgNO<sub>3</sub> and NaCl are mixed. The ionic product is:','اتخلط حجوم متساوية من AgNO<sub>3</sub> و NaCl تركيز كل منهم 2 × 10⁻⁴ مولار. الحاصل الأيوني:'],o:[['4 × 10⁻⁸','4 × 10⁻⁸'],['1 × 10⁻⁸','1 × 10⁻⁸'],['2 × 10⁻⁴','2 × 10⁻⁴'],['1.2 × 10⁻¹⁰','1.2 × 10⁻¹⁰']],a:1,w:['Each halves to 1 × 10⁻⁴ on mixing.','كل تركيز بيتقسم على 2 بعد الخلط.']},
+ {q:['AgCl precipitate is best washed with:','راسب AgCl أحسن يتغسل بـ:'],o:[['Hot pure water','ماء نقي ساخن'],['Very dilute HCl','HCl مخفف جدًا'],['Concentrated HCl','HCl مركز'],['Ammonia','النشادر']],a:1,w:['The common ion lowers losses; concentrated HCl would form [AgCl₂]⁻; ammonia dissolves it.','الأيون المشترك بيقلل الفقد؛ والمركز بيكوّن متراكب؛ والنشادر بيدوّبه.']},
+ {q:['With 0.01 M I⁻ and Cl⁻, adding Ag⁺ precipitates first:','مع يوديد وكلوريد 0.01 مولار، إضافة الفضة بترسّب الأول:'],o:[['AgCl','AgCl'],['AgI','AgI'],['Both together','الاتنين مع بعض'],['Neither','ولا واحد']],a:1,w:['AgI needs only 1.5 × 10⁻¹⁴ M Ag⁺.','AgI محتاج فضة 1.5 × 10⁻¹⁴ مولار بس.']},
+ {q:['Carbonate, sulfide, sulfite and nitrite are detected by:','الكربونات والكبريتيد والكبريتيت والنيتريت بيتكشفوا بـ:'],o:[['Gas with dilute HCl','غاز مع HCl المخفف'],['Brown colour with MnCl₂','لون بني مع MnCl₂'],['White precipitate with BaCl₂ only','راسب أبيض مع BaCl₂ بس'],['Conc. H₂SO₄ only','H₂SO₄ مركز بس']],a:0,w:['They form unstable weak acids that release gas.','بيكوّنوا أحماض ضعيفة غير ثابتة بتطلّع غاز.']},
+ {q:['Why must you not boil when testing for evolved gas?','ليه ماينفعش تغلي وانت بتكشف عن غاز متصاعد؟'],o:[['The gas explodes','الغاز بينفجر'],['Steam bubbles look like gas bubbles','فقاعات البخار شبه فقاعات الغاز'],['The salt decomposes','الملح بيتحلل'],['The acid evaporates','الحمض بيتبخر']],a:1,w:['Warm gently only.','سخّن بهدوء بس.']},
+ {q:['Nitrite and nitrate with MnCl<sub>2</sub> in conc. HCl give:','النيتريت والنترات مع MnCl<sub>2</sub> في HCl مركز بيدّوا:'],o:[['A white precipitate','راسب أبيض'],['A dark brown/black colour','لون بني غامق/أسود'],['A blue colour','لون أزرق'],['A yellow precipitate','راسب أصفر']],a:1,w:['Mn²⁺ is oxidized to Mn³⁺, giving MnCl₄⁻.','المنجنيز بيتأكسد لـ Mn³⁺ ويكوّن MnCl₄⁻.']},
+ {q:['A blue colour with FeCl<sub>3</sub> + K<sub>3</sub>[Fe(CN)<sub>6</sub>] shows:','لون أزرق مع FeCl<sub>3</sub> + K<sub>3</sub>[Fe(CN)<sub>6</sub>] معناه:'],o:[['Oxidizing anions','أنيونات مؤكسدة'],['Reducing anions','أنيونات مختزلة'],['Sulfate','كبريتات'],['Phosphate','فوسفات']],a:1,w:['They reduce Fe³⁺ to Fe²⁺.','بيختزلوا Fe³⁺ لـ Fe²⁺.']},
+ {q:['A white Ba precipitate dissolves in dilute HCl with SO<sub>2</sub> evolved. It was:','راسب باريوم أبيض دايب في HCl مخفف وطلع SO<sub>2</sub>. كان:'],o:[['BaSO₄','BaSO₄'],['BaSO₃','BaSO₃'],['Ba₃(PO₄)₂ ','Ba₃(PO₄)₂'],['BaCO₃ without gas','BaCO₃ من غير غاز']],a:1,w:['BaSO₄ does not dissolve in dilute HCl.','BaSO₄ مابيدوبش في HCl المخفف.']},
+ {q:['A yellow silver halide insoluble in ammonia is:','هاليد فضة أصفر مابيدوبش في النشادر:'],o:[['AgCl','AgCl'],['AgBr','AgBr'],['AgI','AgI'],['AgF','AgF']],a:2,w:['AgCl white, soluble; AgBr pale yellow, partly soluble.','AgCl أبيض وبيدوب؛ AgBr أصفر باهت وبيدوب جزئيًا.']},
+ {q:['The group reagent for Group I cations is:','كاشف المجموعة الأولى:'],o:[['H₂S in acid','H₂S في وسط حمضي'],['Dilute HCl','HCl مخفف'],['(NH₄)₂CO₃','(NH₄)₂CO₃'],['NH₄OH/NH₄Cl','NH₄OH/NH₄Cl']],a:1,w:['Their chlorides are sparingly soluble.','كلوريداتها شحيحة الذوبان.']},
+ {q:['Which Group I ion is never completely precipitated by HCl?','أي أيون في المجموعة الأولى عمره ما بيترسب بالكامل بـ HCl؟'],o:[['Ag⁺','Ag⁺'],['Hg₂²⁺','Hg₂²⁺'],['Pb²⁺','Pb²⁺'],['All precipitate completely','كلهم بيترسبوا بالكامل']],a:2,w:['PbCl₂ is much more soluble; traces reach Group II.','PbCl₂ أذوب بكتير؛ وآثاره بتوصل للمجموعة الثانية.']},
+ {q:['PbCl<sub>2</sub> is separated from AgCl and Hg<sub>2</sub>Cl<sub>2</sub> by:','PbCl<sub>2</sub> بينفصل عن AgCl و Hg<sub>2</sub>Cl<sub>2</sub> بـ:'],o:[['Hot water','الماء الساخن'],['Ammonia','النشادر'],['Nitric acid','حمض النيتريك'],['Cold water','الماء البارد']],a:0,w:['PbCl₂ is about three times more soluble in hot water.','PbCl₂ ذوبانه في الماء الساخن حوالي 3 أضعاف البارد.']},
+ {q:['On adding ammonia to the Group I residue, a grey-black colour shows:','لما نضيف نشادر لمتبقي المجموعة الأولى، لون رمادي أسود معناه:'],o:[['Ag⁺','Ag⁺'],['Hg₂²⁺','Hg₂²⁺'],['Pb²⁺','Pb²⁺'],['Cu²⁺','Cu²⁺']],a:1,w:['Hg₂Cl₂ gives black Hg + white HgNH₂Cl.','Hg₂Cl₂ بيدّي زئبق أسود + HgNH₂Cl أبيض.']},
+ {q:['Doubling [H⁺] in an H<sub>2</sub>S solution changes [S²⁻] to:','مضاعفة [H⁺] في محلول H<sub>2</sub>S بتغيّر [S²⁻] لـ:'],o:[['Double','الضعف'],['Half','النص'],['A quarter','الربع'],['No change','مفيش تغيير']],a:2,w:['[S²⁻] ∝ 1/[H⁺]².','[S²⁻] بيتناسب مع 1/[H⁺]².']},
+ {q:['After KCN is added to the ammoniacal Cu/Cd solution, H<sub>2</sub>S gives:','بعد إضافة KCN لمحلول النحاس والكادميوم النشادري، H<sub>2</sub>S بيدّي:'],o:[['Black CuS only','CuS أسود بس'],['Yellow CdS only','CdS أصفر بس'],['Both sulfides','الكبريتيدين'],['No precipitate','مفيش راسب']],a:1,w:['The copper cyanide complex is too stable to release Cu²⁺.','متراكب سيانيد النحاس ثابت جدًا ومابيطلّعش نحاس.']}
+]};
+
+/* ================= WIDGETS ================= */
+window.FIG={};window.W={};
+const K=()=>window.KIT;const E=(...a)=>svgEl(...a);
+const sci=(n,d=2)=>{if(!isFinite(n)||n<=0)return '—';const e=Math.floor(Math.log10(n));const m=n/Math.pow(10,e);let ms=m.toFixed(d-1);if(+ms>=10){ms=(m/10).toFixed(d-1);return `${ms} × 10<sup>${String(e+1).replace('-','−')}</sup>`}if(e===0)return ms;return `${ms} × 10<sup>${String(e).replace('-','−')}</sup>`};
+W.kspcalc=(box,PRINT)=>{const {D,BI2}=K();
+ const SALTS=[
+  {n:'AgCl',a:1,b:1,ksp:1.2e-10,ion:['Ag⁺','Cl⁻']},{n:'BaSO4',a:1,b:1,ksp:1.08e-10,ion:['Ba²⁺','SO₄²⁻']},{n:'AgI',a:1,b:1,ksp:1.5e-16,ion:['Ag⁺','I⁻']},
+  {n:'Ag2CrO4',a:2,b:1,ksp:9e-12,ion:['Ag⁺','CrO₄²⁻']},{n:'PbCl2',a:1,b:2,ksp:1.7e-5,ion:['Pb²⁺','Cl⁻']},{n:'Hg2Cl2',a:1,b:2,ksp:1.1e-18,ion:['Hg₂²⁺','Cl⁻']},
+  {n:'Fe(OH)3',a:1,b:3,ksp:1.1e-36,ion:['Fe³⁺','OH⁻']},{n:'Ca3(PO4)2',a:3,b:2,ksp:2.1e-33,ion:['Ca²⁺','PO₄³⁻']}];
+ box.innerHTML=`<div class="wd"><p class="h">${D(['K<sub>sp</sub> ⇄ solubility calculator','حاسبة K<sub>sp</sub> ⇄ الذوبانية'])}</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+   <label>${D(['Salt','الملح'])}<select id="ks">${SALTS.map((s,i)=>`<option value="${i}">${s.n.replace(/(\d)/g,'$1')}</option>`).join('')}</select></label>
+   <label>${D(['Direction','الاتجاه'])}<select id="kd"><option value="k2s">Ksp → s</option><option value="s2k">s → Ksp</option></select></label>
+   <label><span id="kvt">K<sub>sp</sub></span><input id="kv" type="number" step="any"></label></div>
+  <div class="out" aria-live="polite"></div></div>`;
+ const g=i=>box.querySelector('#'+i),out=box.querySelector('.out');
+ function setDefault(){const s=SALTS[+g('ks').value];g('kv').value=g('kd').value==='k2s'?s.ksp:+(Math.pow(s.ksp/(Math.pow(s.a,s.a)*Math.pow(s.b,s.b)),1/(s.a+s.b))).toPrecision(3);g('kvt').innerHTML=g('kd').value==='k2s'?'K<sub>sp</sub>':'s (mol/L)';upd()}
+ function upd(){const s=SALTS[+g('ks').value],dir=g('kd').value,v=+g('kv').value;const coef=Math.pow(s.a,s.a)*Math.pow(s.b,s.b),n=s.a+s.b;
+  const form=`K<sub>sp</sub> = (${s.a>1?s.a:''}s)${s.a>1?`<sup>${s.a}</sup>`:''}(${s.b>1?s.b:''}s)${s.b>1?`<sup>${s.b}</sup>`:''} = ${coef>1?coef:''}s<sup>${n}</sup>`;
+  let res;if(dir==='k2s'){const sv=Math.pow(v/coef,1/n);res=`<div class="big" style="color:var(--acc)">s = ${sci(sv,2)} mol/L</div><div style="font-family:var(--fm);direction:ltr;margin-top:4px">[${s.ion[0]}] = ${sci(s.a*sv,2)} · [${s.ion[1]}] = ${sci(s.b*sv,2)}</div>`}
+  else{res=`<div class="big" style="color:var(--acc)">K<sub>sp</sub> = ${sci(coef*Math.pow(v,n),2)}</div>`}
+  out.innerHTML=`<div class="big" style="font-size:1rem">${F(s.n+' <=> '+(s.a>1?s.a:'')+s.ion[0]+' + '+(s.b>1?s.b:'')+s.ion[1])}</div><div class="big" style="font-size:1rem;margin-top:4px">${form}</div>${res}`}
+ g('ks').onchange=setDefault;g('kd').onchange=setDefault;g('kv').oninput=upd;setDefault();
+ if(PRINT)box.querySelectorAll('input,select').forEach(i=>i.disabled=true);
+};
+function logbar(svg,o){/* draw log axis bar from 10^lo..10^hi, markers list [{v,label,color}] */
+ const X=v=>o.x0+(Math.log10(v)-o.lo)/(o.hi-o.lo)*o.w;
+ E('line',{x1:o.x0,y1:o.y,x2:o.x0+o.w,y2:o.y,class:'axis'},svg);
+ for(let e=o.lo;e<=o.hi;e+=o.step){E('line',{x1:X(10**e),y1:o.y-4,x2:X(10**e),y2:o.y+4,class:'axis'},svg);const t=E('text',{x:X(10**e),y:o.y+18,class:'tx','text-anchor':'middle'},svg);t.textContent='1e'+e}
+ return X}
+W.predict=(box,PRINT)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Precipitation predictor: AgCl (K<sub>sp</sub> = 1.2 × 10<sup>−10</sup>)','متنبئ الترسيب: AgCl (K<sub>sp</sub> = 1.2 × 10<sup>−10</sup>)'])}</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+   <label>[Ag<sup>+</sup>] = <b class="chem" id="pa"></b><input id="ra" type="range" min="-7" max="-1" step="0.1" value="-5"></label>
+   <label>[Cl<sup>−</sup>] = <b class="chem" id="pc"></b><input id="rc" type="range" min="-7" max="-1" step="0.1" value="-5"></label></div>
+  <svg viewBox="0 0 520 90" role="img" aria-label="Q compared with Ksp"></svg><div class="out" aria-live="polite"></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>box.querySelector('#'+i);const KSP=1.2e-10;
+ function upd(){const a=10**+g('ra').value,c=10**+g('rc').value,Q=a*c;g('pa').innerHTML=sci(a);g('pc').innerHTML=sci(c);svg.innerHTML='';
+  const X=logbar(svg,{x0:20,w:480,y:52,lo:-14,hi:-2,step:2});
+  E('rect',{x:X(KSP),y:30,width:500-X(KSP),height:14,style:'fill:var(--bad);opacity:.15'},svg);
+  E('line',{x1:X(KSP),y1:22,x2:X(KSP),y2:60,style:'stroke:var(--bad);stroke-width:2'},svg);const t=E('text',{x:X(KSP),y:16,class:'tx','text-anchor':'middle'},svg);t.textContent='Ksp';
+  E('circle',{cx:X(Math.min(Math.max(Q,1e-14),1e-2)),cy:37,r:7,style:'fill:var(--acc)'},svg);const q=E('text',{x:X(Math.min(Math.max(Q,1e-14),1e-2)),y:86,class:'txi','text-anchor':'middle'},svg);q.textContent='Q';
+  const yes=Q>KSP*1.0001,eq=Math.abs(Q/KSP-1)<.05;
+  out.innerHTML=`<div class="big">Q = ${sci(a)} × ${sci(c)} = ${sci(Q)}</div><p style="margin-top:6px"><span class="pill ${yes&&!eq?'bad':eq?'mid':'ok'}">${eq?D(['Q ≈ Ksp: saturated, at the edge','Q ≈ Ksp: مشبع، على الحافة']):yes?D(['Q > Ksp: AgCl precipitates','Q > Ksp: AgCl بيترسب']):D(['Q < Ksp: no precipitate','Q < Ksp: مفيش راسب'])}</span></p>
+   ${BI2(['Try the handout’s cases: 10<sup>−5</sup> M each gives 10<sup>−10</sup>, just below K<sub>sp</sub>, so no precipitate. Raise Ag<sup>+</sup> to 10<sup>−3</sup> M and Q = 10<sup>−8</sup>: AgCl precipitates.','جرّب حالات المذكرة: 10<sup>−5</sup> مولار لكل أيون بيدّي 10<sup>−10</sup>، أقل شوية من K<sub>sp</sub>، فمفيش راسب. ارفع الفضة لـ 10<sup>−3</sup> مولار تبقى Q = 10<sup>−8</sup>: AgCl بيترسب.'])}`}
+ g('ra').oninput=upd;g('rc').oninput=upd;if(PRINT){g('ra').value=-3;box.querySelectorAll('input').forEach(i=>i.disabled=true)}upd();
+};
+W.commonion=(box,PRINT)=>{const {D,BI2}=K();const KSP=1.2e-10,s0=Math.sqrt(KSP);
+ box.innerHTML=`<div class="wd"><p class="h">${D(['How much Ag<sup>+</sup> stays dissolved as Cl<sup>−</sup> is added?','قد إيه الفضة بتفضل دايبة لما الكلوريد يزيد؟'])}</p>
+  ${PRINT?'':`<label>${D(['Added chloride [Cl<sup>−</sup>] (mol/L)','الكلوريد المضاف [Cl<sup>−</sup>] (مول/لتر)'])} <b class="chem" id="cv"></b><input id="cr" type="range" min="-5" max="0" step="0.05" value="-0.52"></label>`}
+  <div class="grid2"><svg viewBox="0 0 420 260" role="img" aria-label="Silver concentration against chloride"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function upd(lc){const c=10**lc,ag=KSP/c;svg.innerHTML='';const x0=56,y0=20,w=340,h=190;const X=l=>x0+(l+5)/5*w,Y=l=>y0+(-(l+4))/7*h;
+  for(let l=-5;l<=0;l++){E('line',{x1:X(l),y1:y0,x2:X(l),y2:y0+h,class:'gridl'},svg);const t=E('text',{x:X(l),y:y0+h+14,class:'tx','text-anchor':'middle'},svg);t.textContent='1e'+l}
+  for(let l=-11;l<=-4;l++){E('line',{x1:x0,y1:Y(l),x2:x0+w,y2:Y(l),class:'gridl'},svg);const t=E('text',{x:x0-6,y:Y(l)+4,class:'tx','text-anchor':'end'},svg);t.textContent='1e'+l}
+  let d='';for(let l=-5;l<=0;l+=.1){const a=Math.log10(KSP/(10**l));d+=(d?'L':'M')+X(l).toFixed(1)+' '+Y(Math.min(-4,a)).toFixed(1)}E('path',{d,style:'fill:none;stroke:var(--acc);stroke-width:2.5'},svg);
+  E('line',{x1:x0,y1:Y(Math.log10(s0)),x2:x0+w,y2:Y(Math.log10(s0)),style:'stroke:var(--muted);stroke-dasharray:5 4'},svg);const tt=E('text',{x:x0+w,y:Y(Math.log10(s0))-5,class:'tx','text-anchor':'end'},svg);tt.textContent='pure water: 1.1e-5';
+  E('circle',{cx:X(lc),cy:Y(Math.log10(ag)),r:6,style:'fill:var(--acc2)'},svg);
+  const a1=E('text',{x:x0+w,y:y0+h+28,class:'tx','text-anchor':'end'},svg);a1.textContent='[Cl⁻] added (log scale)';const a2=E('text',{x:x0-50,y:y0-6,class:'tx'},svg);a2.textContent='[Ag⁺] (log)';
+  if(!PRINT)box.querySelector('#cv').innerHTML=sci(c);
+  out.innerHTML=`<div class="big">[Ag<sup>+</sup>] = K<sub>sp</sub> / [Cl<sup>−</sup>]</div><div class="big" style="color:var(--acc)">= ${sci(ag)} M</div>${BI2(['That is '+Math.round(s0/ag).toLocaleString('en')+' times less than in pure water. At 0.3 M Cl<sup>−</sup> it is 4 × 10<sup>−10</sup> M, as in the handout.','ده أقل '+Math.round(s0/ag).toLocaleString('en')+' مرة من الماء النقي. وعند 0.3 مولار كلوريد بيبقى 4 × 10<sup>−10</sup> مولار، زي المذكرة.'])}`}
+ if(PRINT){upd(Math.log10(0.3));return}const r=box.querySelector('#cr');r.oninput=()=>upd(+r.value);upd(+r.value);
+};
+W.frac=(box,PRINT)=>{const {D,BI2}=K();const KI=1.5e-16,KC=1.2e-10,c0=0.01;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Add silver drop by drop: which salt comes down?','ضيف الفضة نقطة نقطة: أنهي ملح بينزل؟'])}</p>
+  ${PRINT?'':`<label>[Ag<sup>+</sup>] in solution <b class="chem" id="fv"></b><input id="fr" type="range" min="-16" max="-6" step="0.05" value="-11"></label>`}
+  <div class="grid2"><svg viewBox="0 0 300 240" role="img" aria-label="Test tube"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function upd(la){const ag=10**la;const iL=Math.min(c0,KI/ag),cL=Math.min(c0,KC/ag);const fi=1-iL/c0,fc=1-cL/c0;svg.innerHTML='';
+  // test tube
+  E('path',{d:'M110 20 L110 190 Q110 225 150 225 Q190 225 190 190 L190 20',style:'fill:var(--p-sol);stroke:var(--glass);stroke-width:3'},svg);
+  const hI=fi*70,hC=fc*70;let y=222;
+  if(hC>.5){E('path',{d:`M112 ${y-hI-hC} L188 ${y-hI-hC} L188 ${y-hI} L112 ${y-hI} Z`,style:'fill:var(--p-white);stroke:var(--line)'},svg)}
+  if(hI>.5){E('path',{d:`M112 ${y-hI} L188 ${y-hI} L188 190 Q188 222 150 222 Q112 222 112 190 Z`,style:'fill:var(--p-yellow)'},svg)}
+  [['AgI','yellow',hI>.5],['AgCl','white',hC>.5]].forEach(([n,c,on],i)=>{if(!on)return;const t=E('text',{x:200,y:210-i*40,class:'txi'},svg);t.textContent=n});
+  if(!PRINT)box.querySelector('#fv').innerHTML=sci(ag);
+  const st=ag<1.5e-14?['Nothing yet: [Ag⁺] is below 1.5 × 10⁻¹⁴.','لسه مفيش: الفضة أقل من 1.5 × 10⁻¹⁴.']:ag<1.2e-8?['Only yellow AgI precipitates.','AgI الأصفر بس اللي بيترسب.']:['AgCl (white) now precipitates as well.','AgCl (الأبيض) بدأ يترسب كمان.'];
+  out.innerHTML=`<p class="h">${D(st)}</p><div class="big" style="font-size:1rem">[I<sup>−</sup>] left = ${sci(iL)} M</div><div class="big" style="font-size:1rem">[Cl<sup>−</sup>] left = ${sci(cL)} M</div>${BI2(['AgI starts at [Ag<sup>+</sup>] = 1.5 × 10<sup>−14</sup>; AgCl starts at 1.2 × 10<sup>−8</sup>, when only 1.25 × 10<sup>−8</sup> M iodide is left.','AgI بيبدأ عند فضة 1.5 × 10<sup>−14</sup>؛ و AgCl بيبدأ عند 1.2 × 10<sup>−8</sup>، لما يكون فاضل يوديد 1.25 × 10<sup>−8</sup> مولار بس.'])}`}
+ if(PRINT){upd(Math.log10(1.2e-8));return}const r=box.querySelector('#fr');r.oninput=()=>upd(+r.value);upd(+r.value);
+};
+W.groups=(box,PRINT)=>{const {D,BI2}=K();
+ const G=[
+  {n:'I',r:['Dilute HCl','HCl مخفف'],f:['Chlorides','كلوريدات'],ions:'Ag^+, Hg2^2+, Pb^2+',c:'white',w:['Their chlorides are the only sparingly soluble ones.','كلوريداتها هي الوحيدة الشحيحة الذوبان.']},
+  {n:'II',r:['H<sub>2</sub>S in dilute HCl (0.3 M H<sup>+</sup>)','H<sub>2</sub>S في HCl مخفف (0.3 مولار)'],f:['Sulfides (acid medium)','كبريتيدات (وسط حمضي)'],ions:'IIa: Hg^2+, Cu^2+, Bi^3+, Cd^2+ (Pb^2+) · IIb: As, Sb, Sn',c:'black',w:['Very small K<sub>sp</sub>: they precipitate even at the low [S<sup>2−</sup>] of acid solution.','K<sub>sp</sub> صغير جدًا: بيترسبوا حتى عند الكبريتيد القليل في الوسط الحمضي.']},
+  {n:'III',r:['NH<sub>4</sub>OH / NH<sub>4</sub>Cl','NH<sub>4</sub>OH / NH<sub>4</sub>Cl'],f:['Hydroxides','هيدروكسيدات'],ions:'Fe^2+/Fe^3+, Al^3+, Cr^3+',c:'brown',w:['Precipitated as hydroxides.','بيترسبوا كهيدروكسيدات.']},
+  {n:'IV',r:['H<sub>2</sub>S in basic (ammoniacal) solution','H<sub>2</sub>S في وسط قاعدي (نشادري)'],f:['Sulfides (basic medium)','كبريتيدات (وسط قاعدي)'],ions:'Zn^2+, Mn^2+, Co^2+, Ni^2+',c:'white',w:['Larger K<sub>sp</sub>: they need the higher [S<sup>2−</sup>] of basic solution.','K<sub>sp</sub> أكبر: محتاجين الكبريتيد العالي في الوسط القاعدي.']},
+  {n:'V',r:['(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>','(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>'],f:['Carbonates','كربونات'],ions:'Ca^2+, Sr^2+, Ba^2+',c:'white',w:['Precipitated as carbonates.','بيترسبوا ككربونات.']},
+  {n:'VI',r:['No group reagent','مفيش كاشف مجموعة'],f:['Each tested separately','كل واحد بيتكشف لوحده'],ions:'NH4^+, Mg^2+, Na^+, K^+',c:'sol',w:['No common precipitant, so each ion is identified on its own. Test NH<sub>4</sub><sup>+</sup> on the original solid.','مفيش مرسّب مشترك، فكل أيون بيتكشف لوحده. والأمونيوم يتكشف على الصلب الأصلي.']}];
+ const card=(g,i)=>`<div class="def" data-g="${i}" ${PRINT?'':'tabindex="0" role="button"'} style="cursor:${PRINT?'default':'pointer'}"><h4>${D(['Group '+g.n,'المجموعة '+['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'][i]])}</h4><p style="margin:0 0 4px">${P(g.c)}<b>${D(g.r)}</b></p><p class="chem" style="white-space:normal;font-size:.88rem">${F(g.ions).replace('<span class="chem">','').replace(/<\/span>$/,'')}</p><p style="font-size:.88rem;color:var(--muted)">${D(g.f)}</p>${PRINT?BI2(g.w):''}</div>`;
+ box.innerHTML=`<div class="wd"><div class="defs" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">${G.map(card).join('')}</div>${PRINT?'':`<div class="out" aria-live="polite"><span class="en">Tap a group to see why its reagent works.</span><span class="ar">اضغط على مجموعة عشان تعرف ليه الكاشف بتاعها بيشتغل.</span></div>`}</div>`;
+ if(PRINT){box.querySelector('.defs').style.gridTemplateColumns='repeat(3,1fr)';return}
+ const out=box.querySelector('.out');box.querySelectorAll('[data-g]').forEach(c=>{const f=()=>{const g=G[+c.dataset.g];box.querySelectorAll('[data-g]').forEach(x=>x.style.borderColor='');c.style.borderColor='var(--acc)';out.innerHTML=`<p class="h">${D(['Group '+g.n,'المجموعة '+g.n])}</p>${BI2(g.w)}`};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+};
+W.g1=(box,PRINT)=>{const {D,BI2}=K();
+ const ST=[
+  {t:['Add dilute HCl','ضيف HCl مخفف'],tubes:[['white','AgCl + Hg₂Cl₂ + PbCl₂']],d:['A white precipitate of all three chlorides. Filter; keep the filtrate for Group II.','راسب أبيض من الكلوريدات التلاتة. رشّح، واحتفظ بالراشح للمجموعة الثانية.']},
+  {t:['Extract twice with 10 mL hot water','استخلص مرتين بـ 10 مل ماء ساخن'],tubes:[['sol','filtrate: Pb²⁺'],['white','residue: AgCl + Hg₂Cl₂']],d:['PbCl<sub>2</sub> is about three times more soluble hot than cold, so it dissolves. Filter while hot.','PbCl<sub>2</sub> ذوبانه ساخن حوالي 3 أضعاف البارد، فبيدوب. رشّح وهو سخن.']},
+  {t:['Test the hot filtrate for Pb²⁺','اكشف عن الرصاص في الراشح الساخن'],tubes:[['yellow','K₂CrO₄ → PbCrO₄'],['white','H₂SO₄ → PbSO₄'],['yellow','KI → PbI₂']],d:['Three portions: yellow PbCrO<sub>4</sub>, white PbSO<sub>4</sub>, yellow PbI<sub>2</sub>. Any one confirms lead.','تلات أجزاء: PbCrO<sub>4</sub> أصفر، PbSO<sub>4</sub> أبيض، PbI<sub>2</sub> أصفر. أي واحد فيهم بيأكد الرصاص.']},
+  {t:['Add ammonia to the residue','ضيف نشادر للمتبقي'],tubes:[['sol','solution: [Ag(NH₃)₂]⁺'],['black','residue: Hg + HgNH₂Cl']],d:['AgCl dissolves as the diammine complex. Hg<sub>2</sub>Cl<sub>2</sub> turns grey-black (finely divided Hg + white HgNH<sub>2</sub>Cl): enough to show Hg<sub>2</sub><sup>2+</sup>.','AgCl بيدوب كمتراكب ثنائي الأمين. و Hg<sub>2</sub>Cl<sub>2</sub> بيسودّ رمادي (زئبق ناعم + HgNH<sub>2</sub>Cl أبيض): ده كفاية يثبت الزئبقوز.']},
+  {t:['Acidify the ammonia solution with HNO₃','حمّض المحلول النشادري بـ HNO₃'],tubes:[['white','AgCl again']],d:['H<sup>+</sup> removes NH<sub>3</sub>, the complex breaks up and white AgCl reappears: silver confirmed.','الـ H<sup>+</sup> بيشيل النشادر، فالمتراكب بيتكسر و AgCl الأبيض بيرجع: الفضة اتأكدت.']},
+  {t:['Confirm mercury','تأكيد الزئبق'],tubes:[['white','SnCl₂ → Hg₂Cl₂'],['grey','more SnCl₂ → Hg']],d:['Dissolve the black residue in aqua regia (HCl:HNO<sub>3</sub> 3:1) → HgCl<sub>2</sub>. Dilute and add SnCl<sub>2</sub>: white Hg<sub>2</sub>Cl<sub>2</sub>, turning grey-black with more SnCl<sub>2</sub>.','دوّب المتبقي الأسود في الماء الملكي (HCl:HNO<sub>3</sub> بنسبة 3:1) ← HgCl<sub>2</sub>. خفّف وضيف SnCl<sub>2</sub>: راسب أبيض Hg<sub>2</sub>Cl<sub>2</sub> بيسودّ مع زيادة SnCl<sub>2</sub>.']}];
+ const tube=(c,l)=>`<div style="display:grid;justify-items:center;gap:4px;min-width:0"><svg viewBox="0 0 60 120" style="width:46px"><path d="M14 6 L14 92 Q14 112 30 112 Q46 112 46 92 L46 6" style="fill:var(--p-sol);stroke:var(--glass);stroke-width:2.5"/>${c==='sol'?'':`<path d="M16 80 L44 80 L44 92 Q44 110 30 110 Q16 110 16 92 Z" style="fill:var(--p-${c});stroke:var(--line)"/>`}</svg><span class="chem" style="font-size:11px;white-space:normal;text-align:center">${l}</span></div>`;
+ const step=(s,i)=>`<div class="def" style="display:grid;gap:8px"><h4><span class="tx">${i+1} · </span>${D(s.t)}</h4><div style="display:flex;gap:14px;flex-wrap:wrap">${s.tubes.map(t=>tube(t[0],t[1])).join('')}</div>${BI2(s.d)}</div>`;
+ if(PRINT){box.innerHTML=`<div class="wd"><div class="defs" style="grid-template-columns:repeat(3,1fr)">${ST.map(step).join('')}</div></div>`;return}
+ box.innerHTML=`<div class="wd"><div class="row"><button class="btn ghost" type="button" data-p>${D(['← Back','← رجوع'])}</button><button class="btn" type="button" data-n>${D(['Next step →','الخطوة التالية ←'])}</button><span class="tx" id="gs"></span></div><div class="host"></div></div>`;
+ const host=box.querySelector('.host');let i=0;const upd=()=>{host.innerHTML=step(ST[i],i);box.querySelector('#gs').textContent=(i+1)+' / '+ST.length;box.querySelector('[data-p]').disabled=i===0;box.querySelector('[data-n]').disabled=i===ST.length-1};
+ box.querySelector('[data-p]').onclick=()=>{i=Math.max(0,i-1);upd()};box.querySelector('[data-n]').onclick=()=>{i=Math.min(ST.length-1,i+1);upd()};upd();
+};
+W.sulfide=(box,PRINT)=>{const {D,BI2}=K();
+ const SU=[['CuS',8.5e-45,'black'],['HgS',3e-45,'black'],['PbS',3.4e-28,'black'],['CdS',7.1e-28,'yellow'],['NiS',1.1e-27,'black'],['ZnS',6.9e-26,'white'],['FeS',3.7e-19,'black']];
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Set the acidity: which sulfides can precipitate? (0.1 M metal ion, saturated H<sub>2</sub>S)','اضبط الحموضة: أنهي كبريتيدات ممكن تترسب؟ (أيون فلز 0.1 مولار، H<sub>2</sub>S مشبع)'])}</p>
+  ${PRINT?'':`<label>[H<sup>+</sup>] = <b class="chem" id="hv"></b> mol/L<input id="hr" type="range" min="-6" max="0.3" step="0.02" value="-0.52"></label>`}
+  <div class="out" aria-live="polite"></div><div class="tw"><table class="t" style="min-width:0"><thead><tr><th>${D(['Sulfide','الكبريتيد'])}</th><th>K<sub>sp</sub></th><th>${D(['Q = 0.1 × [S²⁻]','Q = 0.1 × [S²⁻]'])}</th><th>${D(['By K<sub>sp</sub>','حسب K<sub>sp</sub>'])}</th></tr></thead><tbody></tbody></table></div>
+  ${BI2(['At 0.3 M H<sup>+</sup>, K<sub>sp</sub> alone says NiS and ZnS should also come down. In practice they stay supersaturated and do not precipitate in Group II; they wait for the basic medium of Group IV.','عند 0.3 مولار H<sup>+</sup>، K<sub>sp</sub> لوحده بيقول إن NiS و ZnS المفروض ينزلوا كمان. عمليًا بيفضلوا فوق مشبعين ومابيترسبوش في المجموعة الثانية، وبيستنوا الوسط القاعدي في المجموعة الرابعة.'])}</div>`;
+ const out=box.querySelector('.out'),tb=box.querySelector('tbody');
+ function upd(lh){const h=10**lh,s=9.1e-8*1.2e-15*0.1/(h*h),Q=0.1*s;if(!PRINT)box.querySelector('#hv').innerHTML=sci(h);
+  out.innerHTML=`<div class="big">[S<sup>2−</sup>] = (9.1×10⁻⁸)(1.2×10⁻¹⁵)(0.1) / [H<sup>+</sup>]² = ${sci(s)} M</div>`;
+  tb.innerHTML=SU.map(([n,k,c])=>{const y=Q>k;return `<tr><td>${P(c)}${F(n)}</td><td class="mono">${sci(k)}</td><td class="mono">${sci(Q)}</td><td><span class="pill ${y?'mid':'ok'}">${y?D(['precipitates','بيترسب']):D(['stays in solution','بيفضل ذايب'])}</span></td></tr>`}).join('')}
+ if(PRINT){upd(Math.log10(0.3));return}const r=box.querySelector('#hr');r.oninput=()=>upd(+r.value);upd(+r.value);
+};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

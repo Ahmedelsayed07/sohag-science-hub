@@ -1,0 +1,845 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHYS 100 · Vectors</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+/* General Physics — engineering graph paper: blue rules, orange vector arrows, wide grotesk display. */
+:root{
+ --bg:#f4f6f8; --surface:#ffffff; --surface2:#eaeef3; --ink:#111a24; --muted:#56626f; --line:#d3dae3;
+ --acc:#c4420c; --acc2:#1864ab; --warn:#b45309; --ok:#1c7c45; --bad:#c0262d; --onacc:#ffffff;
+ --fd:"Archivo","Arial Narrow",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --grid:#dfe6ee; --curve:#1864ab; --vec:#c4420c; --pt:#111a24;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0d1218; --surface:#141b23; --surface2:#1c2530; --ink:#e8eef5; --muted:#9aa8b8; --line:#28333f;
+ --acc:#ff8a4c; --acc2:#6fb0f2; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0d1218;
+ --grid:#1f2a35; --curve:#6fb0f2; --vec:#ff8a4c; --pt:#e8eef5; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0d1218; --surface:#141b23; --surface2:#1c2530; --ink:#e8eef5; --muted:#9aa8b8; --line:#28333f;
+ --acc:#ff8a4c; --acc2:#6fb0f2; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0d1218;
+ --grid:#1f2a35; --curve:#6fb0f2; --vec:#ff8a4c; --pt:#e8eef5; color-scheme:dark}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+h1{text-transform:uppercase;letter-spacing:-.01em}
+.formula .eq{color:var(--acc2)}
+html.print .hero{background:none}
+.m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em;max-width:100%;overflow-wrap:anywhere}
+.t .mono,.formula .eq{direction:ltr;unicode-bidi:isolate}
+.ltr{unicode-bidi:isolate;direction:ltr}
+.vin{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-family:var(--fm);direction:ltr}
+.vin input{width:100%;min-width:0;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>const M_=s=>`<span class="m">${s}</span>`;
+const V_=s=>`<b style="font-family:var(--fm)">${s}</b>`;
+window.COURSE={
+id:'vec',code:'PHYS 100 · CH 3',
+kicker:['Physics · PHYS 100 · General Physics · Chapter III','الفيزياء · PHYS 100 · الفيزياء العامة · الفصل الثالث'],
+title:['Vectors','المتجهات'],
+lede:['A vector carries two pieces of information, how much and which way, so it needs its own rules for adding and multiplying. This chapter gives you those rules: draw them head to tail, break them into components, and multiply them in two different ways.',
+      'المتجه بيشيل معلومتين: قد إيه وفي أنهي اتجاه، فمحتاج قواعد خاصة للجمع والضرب. الفصل ده بيديك القواعد دي: ترسمهم الذيل على الرأس، وتحللهم لمركبات، وتضربهم بطريقتين مختلفتين.'],
+meta:[['<b>5</b> sections, from 3.1 to 3.5 in the notes','<b>5</b> أجزاء، من 3.1 لـ 3.5 في المذكرة'],['<b>4</b> interactive tools: adder, resolver, dot/cross, calculator','<b>4</b> أدوات تفاعلية: جمع، تحليل، ضرب قياسي/اتجاهي، آلة حاسبة'],['<b>5</b> worked examples, <b>18</b> quiz questions','<b>5</b> أمثلة محلولة، <b>18</b> سؤال']],
+footer:['Based on the PHYS 100 General Physics notes, Chapter III: Vectors (3.1–3.5).','مبني على مذكرة PHYS 100 الفيزياء العامة، الفصل الثالث: المتجهات (3.1–3.5).'],
+sections:[
+{id:'sv',num:'01',short:['Scalars & vectors','قياسي ومتجه'],title:['Vectors and scalars','المتجهات والكميات القياسية'],
+ intro:['A <b>scalar</b> is fully described by a number and a unit. A <b>vector</b> needs a magnitude <b>and</b> a direction, and it follows vector rules of combination.','الكمية <b>القياسية</b> بيوصفها رقم ووحدة بس. أما <b>المتجه</b> فمحتاج مقدار <b>واتجاه</b>، وبيمشي على قواعد جمع خاصة بالمتجهات.'],
+ blocks:[
+  {t:'table',head:[['Scalars','كميات قياسية'],['Vectors','كميات متجهة']],key:false,rows:[
+   [['Distance, speed','المسافة، السرعة القياسية'],['Displacement, velocity','الإزاحة، السرعة المتجهة']],
+   [['Mass, time, temperature','الكتلة، الزمن، درجة الحرارة'],['Acceleration, force','العجلة، القوة']],
+   [['Energy, work, volume','الطاقة، الشغل، الحجم'],['Momentum, torque','كمية الحركة، العزم']]]},
+  {t:'list',items:[
+   ['A vector is drawn as an arrow: its length is the magnitude, its arrowhead the direction. It is printed in bold (<b>A</b>) or with an arrow (A⃗); its magnitude is written A or |A|.','المتجه بيترسم سهم: طوله هو المقدار، وراسه هو الاتجاه. وبيتكتب بخط عريض (<b>A</b>) أو بسهم فوقه (A⃗)؛ ومقداره بيتكتب A أو |A|.'],
+   ['The simplest vector is <b>displacement</b>, the change of position from A to B. Arrows with the same length and direction are the same vector, wherever they are drawn.','أبسط متجه هو <b>الإزاحة</b>، التغير في الموضع من A لـ B. والأسهم اللي ليها نفس الطول والاتجاه هي نفس المتجه، في أي مكان اترسمت.'],
+   ['A displacement vector says nothing about the actual path: only the start and end points matter.','متجه الإزاحة مابيقولش حاجة عن المسار الحقيقي: المهم نقطة البداية والنهاية بس.']]}
+ ]},
+{id:'geo',num:'02',short:['Adding geometrically','الجمع بالرسم'],title:['Adding vectors geometrically','جمع المتجهات بالرسم'],
+ intro:['Draw <b>a</b> to scale; put the tail of <b>b</b> on the head of <b>a</b>; the sum <b>s</b> = <b>a</b> + <b>b</b> runs from the tail of <b>a</b> to the head of <b>b</b>.','ارسم <b>a</b> بمقياس رسم؛ وحط ذيل <b>b</b> على راس <b>a</b>؛ والمحصلة <b>s</b> = <b>a</b> + <b>b</b> بتبدأ من ذيل <b>a</b> لحد راس <b>b</b>.'],
+ blocks:[
+  {t:'widget',w:'add'},
+  {t:'table',head:[['Rule','القاعدة'],['Statement','الصيغة']],rows:[
+   [['Commutative','الإبدال'],{m:'a + b = b + a'}],[['Associative','الدمج'],{m:'(a + b) + c = a + (b + c)'}],[['Negative vector','المتجه السالب'],['−b has the same magnitude as b, opposite direction: b + (−b) = 0','−b ليه نفس مقدار b والاتجاه عكسه: b + (−b) = 0']],[['Subtraction','الطرح'],{m:'a − b = a + (−b)'}]]},
+  {t:'h',x:['The resultant by trigonometry','المحصلة بحساب المثلثات']},
+  {t:'formula',eq:'<i>C</i> = √(<i>A</i>² + <i>B</i>² + 2<i>AB</i> cos θ) &nbsp;&nbsp;·&nbsp;&nbsp; tan α = <i>B</i> sin θ / (<i>A</i> + <i>B</i> cos θ)',x:['θ is the angle between A and B when they start from the same point; α is the angle of C measured from A.','θ هي الزاوية بين A و B لما يبدأوا من نفس النقطة؛ و α زاوية C مقاسة من A.']},
+  {t:'example',title:['A car trip','رحلة عربية'],q:['A car travels 20.0 km due north and then 35.0 km 60.0° west of north. Find the magnitude and direction of the resultant displacement.','عربية بتمشي 20.0 كم شمال، وبعدين 35.0 كم في اتجاه 60.0° غرب الشمال. أوجد مقدار واتجاه الإزاحة المحصلة.'],
+   steps:[['Angle between A (north) and B: θ = 60°.','الزاوية بين A (الشمال) و B: θ = 60°.'],[M_('R = √(20² + 35² + 2·20·35·cos 60°) = √(400 + 1225 + 700) = √2325'),M_('R = √(20² + 35² + 2·20·35·cos 60°) = √(400 + 1225 + 700) = √2325')],[M_('tan α = 35 sin 60° / (20 + 35 cos 60°) = 30.31 / 37.5 = 0.808'),M_('tan α = 35 sin 60° / (20 + 35 cos 60°) = 30.31 / 37.5 = 0.808')]],
+   ans:['R ≈ 48.2 km at α ≈ 38.9° west of north.','R ≈ 48.2 كم بزاوية α ≈ 38.9° غرب الشمال.']},
+  {t:'note',kind:'tip',x:['Some books write this formula write a minus sign (C² = A² + B² − 2AB cos θ). That is the law of cosines with θ the angle <b>inside the triangle</b>. With θ the angle <b>between the vectors</b> (tail to tail), use the plus sign as above.','بعض الكتب بتكتب الإشارة سالب (C² = A² + B² − 2AB cos θ). دي قاعدة جيب التمام و θ الزاوية <b>جوه المثلث</b>. لكن لو θ هي الزاوية <b>بين المتجهين</b> (ذيل مع ذيل)، استخدم الموجب زي فوق.']}
+ ]},
+{id:'comp',num:'03',short:['Components','المركبات'],title:['Adding vectors by components','جمع المتجهات بالمركبات'],
+ intro:['A <b>component</b> is the projection of a vector on an axis. Finding the components is called <b>resolving</b> the vector.','<b>المركبة</b> هي مسقط المتجه على محور. وإيجاد المركبات اسمه <b>تحليل</b> المتجه.'],
+ blocks:[
+  {t:'formula',eq:'<i>a<sub>x</sub></i> = <i>a</i> cos θ &nbsp;&nbsp; <i>a<sub>y</sub></i> = <i>a</i> sin θ &nbsp;&nbsp;⇔&nbsp;&nbsp; <i>a</i> = √(<i>a<sub>x</sub></i>² + <i>a<sub>y</sub></i>²) &nbsp;&nbsp; tan θ = <i>a<sub>y</sub></i> / <i>a<sub>x</sub></i>',x:['θ is measured counterclockwise from the +x axis.','θ بتتقاس عكس عقارب الساعة من محور x الموجب.']},
+  {t:'widget',w:'comp'},
+  {t:'note',kind:'tip',x:['A component has the sign of its direction: a vector pointing into the 4th quadrant has a positive x and a negative y component. Your calculator’s tan⁻¹ only returns −90° to 90°, so check the quadrant from the signs of a<sub>x</sub> and a<sub>y</sub>, and add 180° when a<sub>x</sub> &lt; 0.','المركبة بتاخد إشارة اتجاهها: متجه في الربع الرابع مركبته x موجبة و y سالبة. والآلة الحاسبة بتطلع tan⁻¹ بين −90° و 90° بس، فشوف الربع من إشارات a<sub>x</sub> و a<sub>y</sub>، وزوّد 180° لو a<sub>x</sub> سالبة.']}
+ ]},
+{id:'unit',num:'04',short:['Unit vectors','متجهات الوحدة'],title:['Unit vectors','متجهات الوحدة'],
+ intro:['A unit vector is dimensionless with magnitude exactly 1; it only points. <b>î, ĵ, k̂</b> point along +x, +y, +z and form a right-handed set.','متجه الوحدة من غير أبعاد ومقداره 1 بالظبط؛ وظيفته يحدد اتجاه بس. و <b>î و ĵ و k̂</b> بيشاوروا على +x و +y و +z وبيكوّنوا نظام يميني.'],
+ blocks:[
+  {t:'formula',eq:'<b>A</b> = <i>A<sub>x</sub></i> î + <i>A<sub>y</sub></i> ĵ + <i>A<sub>z</sub></i> k̂ &nbsp;&nbsp;→&nbsp;&nbsp; <b>R</b> = (<i>A<sub>x</sub></i> + <i>B<sub>x</sub></i>) î + (<i>A<sub>y</sub></i> + <i>B<sub>y</sub></i>) ĵ + (<i>A<sub>z</sub></i> + <i>B<sub>z</sub></i>) k̂',x:['Add the x, y and z components separately. Then R = √(Rx² + Ry² + Rz²) and cos θx = Rx / R.','اجمع مركبات x و y و z كل واحدة لوحدها. وبعدين R = √(Rx² + Ry² + Rz²) و cos θx = Rx / R.']},
+  {t:'example',title:['Sum of two displacements','مجموع إزاحتين'],q:['Find the sum of '+M_('A = (2.0 î + 2.0 ĵ) m')+' and '+M_('B = (2.0 î − 4.0 ĵ) m')+'.','أوجد مجموع '+M_('A = (2.0 î + 2.0 ĵ) m')+' و '+M_('B = (2.0 î − 4.0 ĵ) m')+'.'],
+   steps:[[M_('R = (2.0 + 2.0) î + (2.0 − 4.0) ĵ = (4.0 î − 2.0 ĵ) m'),M_('R = (2.0 + 2.0) î + (2.0 − 4.0) ĵ = (4.0 î − 2.0 ĵ) m')],[M_('R = √(4.0² + 2.0²) = √20 = 4.5 m'),M_('R = √(4.0² + 2.0²) = √20 = 4.5 m')],[M_('tan θ = −2.0 / 4.0 = −0.50 ⇒ θ = −27°'),M_('tan θ = −2.0 / 4.0 = −0.50 ⇒ θ = −27°')]],
+   ans:['R = 4.5 m at −27°, i.e. 27° clockwise from +x, or 333° counterclockwise.','R = 4.5 م بزاوية −27°، يعني 27° مع عقارب الساعة من +x، أو 333° عكسها.']}
+ ]},
+{id:'mul',num:'05',short:['Multiplying','الضرب'],title:['Multiplying vectors','ضرب المتجهات'],
+ intro:['There are two products. The <b>scalar (dot) product</b> gives a number; the <b>vector (cross) product</b> gives a new vector.','فيه نوعين ضرب. <b>الضرب القياسي (النقطي)</b> بيدّي رقم؛ و<b>الضرب الاتجاهي</b> بيدّي متجه جديد.'],
+ blocks:[
+  {t:'widget',w:'dot'},
+  {t:'table',head:[['','',],['Scalar product A·B','الضرب القياسي A·B'],['Vector product A×B','الضرب الاتجاهي A×B']],rows:[
+   [['Result','النتيجة'],['A scalar: AB cos θ','كمية قياسية: AB cos θ'],['A vector of magnitude AB sin θ (area of the parallelogram), perpendicular to A and B','متجه مقداره AB sin θ (مساحة متوازي الأضلاع)، عمودي على A و B']],
+   [['Order','الترتيب'],['Commutative: A·B = B·A','إبدالي: A·B = B·A'],['Not commutative: A×B = −B×A','مش إبدالي: A×B = −B×A']],
+   [['A ∥ B (θ = 0)','A ∥ B (θ = 0)'],['AB (maximum)','AB (أكبر قيمة)'],['0','0']],
+   [['A ⊥ B (θ = 90°)','A ⊥ B (θ = 90°)'],['0','0'],['AB (maximum)','AB (أكبر قيمة)']],
+   [['θ = 180°','θ = 180°'],['−AB','−AB'],['0','0']],
+   [['Unit vectors','متجهات الوحدة'],{m:'î·î = ĵ·ĵ = k̂·k̂ = 1;  î·ĵ = ĵ·k̂ = k̂·î = 0'},{m:'î×î = 0;  î×ĵ = k̂,  ĵ×k̂ = î,  k̂×î = ĵ'}],
+   [['Components','بالمركبات'],{m:'AxBx + AyBy + AzBz'},{m:'(AyBz − AzBy) î − (AxBz − AzBx) ĵ + (AxBy − AyBx) k̂'}],
+   [['Distributive','التوزيع'],{m:'A·(B + C) = A·B + A·C'},{m:'A×(B + C) = A×B + A×C'}]]},
+  {t:'note',kind:'key',x:['<b>Right-hand rule</b>: point the four fingers of your right hand along A, curl them toward B through the smaller angle θ; your thumb points along A × B. Going round the cycle î → ĵ → k̂ → î gives +; going backwards gives −.','<b>قاعدة اليد اليمنى</b>: وجّه صوابع إيدك اليمين الأربعة مع A، ولفّهم ناحية B في الزاوية الصغيرة θ؛ صباعك الكبير بيشاور على A × B. ولو لفّيت في الدورة î ← ĵ ← k̂ ← î يبقى الناتج موجب؛ والعكس سالب.']},
+  {t:'example',title:['Dot product and angle','الضرب القياسي والزاوية'],q:['A = 2î + 3ĵ and B = −î + 2ĵ. (A) Find A·B. (B) Find the angle between them.','A = 2î + 3ĵ و B = −î + 2ĵ. (أ) أوجد A·B. (ب) أوجد الزاوية بينهم.'],
+   steps:[[M_('A·B = (2)(−1) + (3)(2) = −2 + 6 = 4'),M_('A·B = (2)(−1) + (3)(2) = −2 + 6 = 4')],[M_('A = √(4 + 9) = √13,  B = √(1 + 4) = √5'),M_('A = √(4 + 9) = √13،  B = √(1 + 4) = √5')],[M_('cos θ = 4 / (√13 · √5) = 4/√65 = 0.496'),M_('cos θ = 4 / (√13 · √5) = 4/√65 = 0.496')]],ans:['A·B = 4; θ ≈ 60.3°','A·B = 4؛ θ ≈ 60.3°']},
+  {t:'example',title:['Torque as a cross product','العزم كضرب اتجاهي'],q:['A force F = (2.0 î + 3.0 ĵ) N acts at r = (4.0 î + 5.0 ĵ) m from a pivot on the z axis. Find τ = r × F.','قوة F = (2.0 î + 3.0 ĵ) N بتأثر عند r = (4.0 î + 5.0 ĵ) m من محور دوران على z. أوجد τ = r × F.'],
+   steps:[[M_('τ = 8 î×î + 12 î×ĵ + 10 ĵ×î + 15 ĵ×ĵ'),M_('τ = 8 î×î + 12 î×ĵ + 10 ĵ×î + 15 ĵ×ĵ')],['î×î = ĵ×ĵ = 0, î×ĵ = k̂, ĵ×î = −k̂','î×î = ĵ×ĵ = 0، و î×ĵ = k̂، و ĵ×î = −k̂'],[M_('τ = 12 k̂ − 10 k̂'),M_('τ = 12 k̂ − 10 k̂')]],ans:['τ = 2.0 k̂ N·m: perpendicular to the xy plane, as expected.','τ = 2.0 k̂ N·m: عمودي على المستوى xy، زي ما متوقع.']},
+  {t:'widget',w:'calc'}
+ ]}
+],
+quiz:[
+ {q:['Which is a vector quantity?','أي كمية متجهة؟'],o:[['Speed','السرعة القياسية'],['Mass','الكتلة'],['Displacement','الإزاحة'],['Time','الزمن']],a:2,w:['Displacement has magnitude and direction.','الإزاحة ليها مقدار واتجاه.']},
+ {q:['A displacement vector depends on:','متجه الإزاحة بيعتمد على:'],o:[['The path taken','المسار'],['Only the start and end points','نقطة البداية والنهاية بس'],['The speed','السرعة'],['The time taken','الزمن']],a:1,w:['The actual path does not matter.','المسار الحقيقي مالوش دعوة.']},
+ {q:['a + b = b + a is the:','a + b = b + a اسمها:'],o:[['Associative law','قانون الدمج'],['Commutative law','قانون الإبدال'],['Distributive law','قانون التوزيع'],['Right-hand rule','قاعدة اليد اليمنى']],a:1,w:['Order of addition does not matter.','ترتيب الجمع مايفرقش.']},
+ {q:['a − b equals:','a − b تساوي:'],o:[['b − a','b − a'],['a + (−b)','a + (−b)'],['−a + b','−a + b'],['|a| − |b|','|a| − |b|']],a:1,w:['Add the negative of b.','اجمع سالب b.']},
+ {q:['A vector of 10 m at 30° has an x component of:','متجه 10 م بزاوية 30° مركبته x:'],o:[['5.0 m','5.0 م'],['8.66 m','8.66 م'],['10 m','10 م'],['17.3 m','17.3 م']],a:1,w:['10 cos 30° = 8.66 m.','10 cos 30° = 8.66 م.']},
+ {q:['ax = −3, ay = 4. The magnitude is:','ax = −3 و ay = 4. المقدار:'],o:[['1','1'],['5','5'],['7','7'],['25','25']],a:1,w:['√(9 + 16) = 5.','√(9 + 16) = 5.']},
+ {q:['For ax = −3, ay = 4, the angle from +x is about:','لـ ax = −3 و ay = 4، الزاوية من +x تقريبًا:'],o:[['−53°','−53°'],['53°','53°'],['127°','127°'],['233°','233°']],a:2,w:['tan⁻¹ gives −53°; ax < 0 so add 180°: 127° (2nd quadrant).','tan⁻¹ بتدّي −53°؛ و ax سالبة فنزوّد 180°: 127° (الربع التاني).']},
+ {q:['Two vectors of 3 and 4 units at 90° to each other have a resultant of:','متجهين 3 و 4 وحدات متعامدين محصلتهم:'],o:[['1','1'],['5','5'],['7','7'],['12','12']],a:1,w:['cos 90° = 0, so R = √(9 + 16).','cos 90° = 0، يبقى R = √(9 + 16).']},
+ {q:['The largest possible resultant of 3 and 4 units is:','أكبر محصلة ممكنة لـ 3 و 4 وحدات:'],o:[['5','5'],['7','7'],['12','12'],['1','1']],a:1,w:['When parallel (θ = 0): 3 + 4.','لما يكونوا متوازيين (θ = 0): 3 + 4.']},
+ {q:['A unit vector has magnitude:','متجه الوحدة مقداره:'],o:[['0','0'],['1','1'],['Any value','أي قيمة'],['Depends on units','على حسب الوحدات']],a:1,w:['It is dimensionless and only gives direction.','من غير أبعاد وبيحدد الاتجاه بس.']},
+ {q:['(2î + 2ĵ) + (2î − 4ĵ) =','(2î + 2ĵ) + (2î − 4ĵ) ='],o:[['4î + 6ĵ','4î + 6ĵ'],['4î − 2ĵ','4î − 2ĵ'],['0î − 2ĵ','0î − 2ĵ'],['4î + 2ĵ','4î + 2ĵ']],a:1,w:['Add components separately.','اجمع كل مركبة لوحدها.']},
+ {q:['A·B = AB cos θ is:','A·B = AB cos θ:'],o:[['A vector','متجه'],['A scalar','كمية قياسية'],['Always positive','دايمًا موجبة'],['Zero for parallel vectors','صفر للمتجهات المتوازية']],a:1,w:['It can be negative when 90° < θ ≤ 180°.','ممكن تبقى سالبة لما 90° < θ ≤ 180°.']},
+ {q:['If A·B = 0 (A, B not zero), the vectors are:','لو A·B = 0 (و A و B مش صفر)، المتجهين:'],o:[['Parallel','متوازيين'],['Antiparallel','متضادين'],['Perpendicular','متعامدين'],['Equal','متساويين']],a:2,w:['cos 90° = 0.','cos 90° = 0.']},
+ {q:['î·ĵ =','î·ĵ ='],o:[['1','1'],['0','0'],['k̂','k̂'],['−1','−1']],a:1,w:['Perpendicular unit vectors.','متجهات وحدة متعامدة.']},
+ {q:['(2î + 3ĵ)·(−î + 2ĵ) =','(2î + 3ĵ)·(−î + 2ĵ) ='],o:[['4','4'],['8','8'],['−2','−2'],['7k̂','7k̂']],a:0,w:['−2 + 6.','−2 + 6.']},
+ {q:['ĵ × î =','ĵ × î ='],o:[['k̂','k̂'],['−k̂','−k̂'],['0','0'],['1','1']],a:1,w:['Against the cycle î → ĵ → k̂, so negative.','عكس الدورة î ← ĵ ← k̂، يبقى سالب.']},
+ {q:['|A × B| is maximum when θ =','|A × B| أكبر قيمة لما θ ='],o:[['0°','0°'],['45°','45°'],['90°','90°'],['180°','180°']],a:2,w:['sin 90° = 1.','sin 90° = 1.']},
+ {q:['r = 4î + 5ĵ, F = 2î + 3ĵ. τ = r × F =','r = 4î + 5ĵ و F = 2î + 3ĵ. τ = r × F ='],o:[['22k̂','22k̂'],['2k̂','2k̂'],['−2k̂','−2k̂'],['23','23']],a:1,w:['(4)(3) − (5)(2) = 2 along k̂.','(4)(3) − (5)(2) = 2 على k̂.']}
+]};
+/* keep math left-to-right inside Arabic text */
+(function(){const AR=/[؀-ۿ]/;
+ function fixAr(str){const tok=str.match(/<[^>]+>|[؀-ۿ،؛؟]+|[^<؀-ۿ،؛؟]+/g)||[];
+  let out='',run=[];const flush=()=>{if(!run.length)return;let a=0,b=run.length;
+   const lead=[],trail=[];
+   while(a<b&&(/^\s+$/.test(run[a])||/^<\//.test(run[a]))){lead.push(run[a]);a++}
+   while(b>a&&(/^\s+$/.test(run[b-1])||(/^<[^/]/.test(run[b-1])))){trail.unshift(run[b-1]);b--}
+   let mid=run.slice(a,b).join('');const ms=mid.match(/^\s*/)[0],me=mid.match(/\s*$/)[0];mid=mid.trim();
+   const opens=(mid.match(/<[a-z][^>]*[^/]>/g)||[]).length,closes=(mid.match(/<\//g)||[]).length;
+   if(mid&&/[A-Za-z0-9∞π]/.test(mid.replace(/<[^>]+>/g,''))&&opens===closes&&!/^[(\[]$/.test(mid))out+=lead.join('')+ms+'<span dir="ltr" class="ltr">'+mid+'</span>'+me+trail.join('');else out+=run.join('');run=[]};
+  for(const t of tok){if(AR.test(t)&&t[0]!=='<'){flush();out+=t}else run.push(t)}flush();return out}
+ const walk=o=>{if(Array.isArray(o)){if(o.length===2&&typeof o[0]==='string'&&typeof o[1]==='string'&&AR.test(o[1]))o[1]=fixAr(o[1]);else o.forEach(walk)}else if(o&&typeof o==='object')Object.values(o).forEach(walk)};
+ walk(window.COURSE.sections);walk(window.COURSE.quiz);})();
+
+
+window.FIG={};window.W={};
+const K=()=>window.KIT;const E=(...a)=>svgEl(...a);
+const f1=n=>(Math.abs(n)<5e-10?0:+n.toFixed(2)).toString().replace('-','−');
+const RAD=Math.PI/180;
+function arrow(svg,x1,y1,x2,y2,c,w=3,dash){const g=E('g',{},svg);E('line',{x1,y1,x2,y2,style:`stroke:${c};stroke-width:${w}${dash?';stroke-dasharray:5 4':''}`},g);const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L>4){const h=Math.min(11,L*.4);E('path',{d:`M${x2} ${y2} L${x2-h*Math.cos(a-.4)} ${y2-h*Math.sin(a-.4)} L${x2-h*Math.cos(a+.4)} ${y2-h*Math.sin(a+.4)}Z`,style:`fill:${c}`},g)}return g}
+function grid(svg,W_,H,ox,oy,s){for(let x=ox%s;x<W_;x+=s)E('line',{x1:x,y1:0,x2:x,y2:H,style:'stroke:var(--grid)'},svg);for(let y=oy%s;y<H;y+=s)E('line',{x1:0,y1:y,x2:W_,y2:y,style:'stroke:var(--grid)'},svg);E('line',{x1:0,y1:oy,x2:W_,y2:oy,class:'axis'},svg);E('line',{x1:ox,y1:0,x2:ox,y2:H,class:'axis'},svg)}
+function lab(svg,x,y,t,c){const e=E('text',{x,y,style:`fill:${c};font:700 14px var(--fm)`},svg);e.textContent=t}
+const sl=(id,lab_,min,max,step,val)=>`<label>${lab_} = <b id="v${id}"></b><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+W.add=(box)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Head to tail: set two vectors','الذيل على الراس: ظبط متجهين'])}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${sl('am','|A|',1,6,.5,4)}${sl('aa','θA (°)',0,360,5,0)}${sl('bm','|B|',1,6,.5,3)}${sl('ba','θB (°)',0,360,5,90)}</div><div class="grid2"><svg role="img" aria-label="Vector addition"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>+box.querySelector('#'+i).value;
+ function upd(){['am','aa','bm','ba'].forEach(i=>box.querySelector('#v'+i).textContent=g(i));const A=g('am'),ta=g('aa')*RAD,B=g('bm'),tb=g('ba')*RAD;
+  const ax=A*Math.cos(ta),ay=A*Math.sin(ta),bx=B*Math.cos(tb),by=B*Math.sin(tb),rx=ax+bx,ry=ay+by,R=Math.hypot(rx,ry);let th=Math.atan2(ry,rx)/RAD;if(th<0)th+=360;
+  svg.setAttribute('viewBox','0 0 400 320');svg.innerHTML='';const s=22,ox=200,oy=160;grid(svg,400,320,ox,oy,s);const P=(x,y)=>[ox+x*s,oy-y*s];
+  const [x0,y0]=P(0,0),[x1,y1]=P(ax,ay),[x2,y2]=P(rx,ry),[xb,yb]=P(bx,by);
+  arrow(svg,x0,y0,xb,yb,'var(--muted)',1.5,1);arrow(svg,xb,yb,x2,y2,'var(--muted)',1.5,1);
+  arrow(svg,x0,y0,x1,y1,'var(--acc2)',3);arrow(svg,x1,y1,x2,y2,'var(--ok)',3);arrow(svg,x0,y0,x2,y2,'var(--vec)',3.5);
+  lab(svg,(x0+x1)/2+6,(y0+y1)/2-6,'A','var(--acc2)');lab(svg,(x1+x2)/2+6,(y1+y2)/2-6,'B','var(--ok)');lab(svg,(x0+x2)/2-16,(y0+y2)/2+16,'R','var(--vec)');
+  const between=Math.abs(((g('ba')-g('aa'))%360+540)%360-180);const Rc=Math.sqrt(A*A+B*B+2*A*B*Math.cos(between*RAD));
+  out.innerHTML=`<div class="tw"><table class="t" style="min-width:0"><thead><tr><th></th><th>x</th><th>y</th></tr></thead><tbody><tr><td>A</td><td class="mono">${f1(ax)}</td><td class="mono">${f1(ay)}</td></tr><tr><td>B</td><td class="mono">${f1(bx)}</td><td class="mono">${f1(by)}</td></tr><tr><td><b>R</b></td><td class="mono"><b>${f1(rx)}</b></td><td class="mono"><b>${f1(ry)}</b></td></tr></tbody></table></div>
+  <div class="big" style="margin-top:8px">R = ${f1(R)} · θ = ${f1(th)}°</div><div style="font-family:var(--fm);direction:ltr;font-size:.9em">√(A² + B² + 2AB cos ${f1(between)}°) = ${f1(Rc)}</div>${BI2(['The dashed path (B first, then A) lands on the same point: addition is commutative.','المسار المتقطع (B الأول وبعدين A) بيوصل لنفس النقطة: الجمع إبدالي.'])}`}
+ box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+W.comp=(box)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Resolve a vector into components','حلّل متجه لمركباته'])}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${sl('cm','|a|',1,6,.5,5)}${sl('ct','θ (°)',0,355,5,37)}</div><div class="grid2"><svg role="img" aria-label="Components"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>+box.querySelector('#'+i).value;
+ function upd(){const a=g('cm'),t=g('ct');box.querySelector('#vcm').textContent=a;box.querySelector('#vct').textContent=t;const ax=a*Math.cos(t*RAD),ay=a*Math.sin(t*RAD);
+  svg.setAttribute('viewBox','0 0 400 300');svg.innerHTML='';const s=24,ox=200,oy=150;grid(svg,400,300,ox,oy,s);
+  arrow(svg,ox,oy,ox+ax*s,oy,'var(--acc2)',3);arrow(svg,ox+ax*s,oy,ox+ax*s,oy-ay*s,'var(--ok)',3);arrow(svg,ox,oy,ox+ax*s,oy-ay*s,'var(--vec)',3.5);
+  lab(svg,ox+ax*s/2-10,oy+(ay>0?20:-8),'ax','var(--acc2)');lab(svg,ox+ax*s+(ax>0?6:-28),oy-ay*s/2,'ay','var(--ok)');
+  const q=ax>=0&&ay>=0?1:ax<0&&ay>=0?2:ax<0?3:4;const raw=Math.atan(ay/ax)/RAD;
+  out.innerHTML=`<div style="font-family:var(--fm);direction:ltr;line-height:1.8">ax = ${a} cos ${t}° = <b>${f1(ax)}</b><br>ay = ${a} sin ${t}° = <b>${f1(ay)}</b><br>tan⁻¹(ay/ax) = ${isFinite(raw)?f1(raw):'±90'}°</div><p style="margin-top:6px"><span class="pill ${ax<0?'bad':'ok'}">${D(['Quadrant '+q+(ax<0?': add 180°':''),'الربع '+q+(ax<0?': زوّد 180°':'')])}</span></p>${BI2(['Signs of the components tell you the quadrant; the calculator alone does not.','إشارات المركبات هي اللي بتقولك الربع؛ الآلة الحاسبة لوحدها لأ.'])}`}
+ box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+W.dot=(box)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Dot vs cross: change the angle between A and B','النقطي والاتجاهي: غيّر الزاوية بين A و B'])}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">${sl('dA','|A|',1,5,.5,4)}${sl('dB','|B|',1,5,.5,3)}${sl('dt','θ (°)',0,180,5,60)}</div><div class="grid2"><svg role="img" aria-label="Dot and cross"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>+box.querySelector('#'+i).value;
+ function upd(){const A=g('dA'),B=g('dB'),t=g('dt');['dA','dB','dt'].forEach(i=>box.querySelector('#v'+i).textContent=g(i));
+  svg.setAttribute('viewBox','0 0 400 260');svg.innerHTML='';const s=34,ox=150,oy=190;const bx=B*Math.cos(t*RAD),by=B*Math.sin(t*RAD);
+  E('path',{d:`M${ox} ${oy} L${ox+A*s} ${oy} L${ox+(A+bx)*s} ${oy-by*s} L${ox+bx*s} ${oy-by*s}Z`,style:'fill:var(--vec);opacity:.13'},svg);
+  E('line',{x1:ox+bx*s,y1:oy-by*s,x2:ox+bx*s,y2:oy,style:'stroke:var(--muted);stroke-dasharray:4 4'},svg);
+  E('line',{x1:ox,y1:oy+14,x2:ox+bx*s,y2:oy+14,style:'stroke:var(--ok);stroke-width:4'},svg);
+  arrow(svg,ox,oy,ox+A*s,oy,'var(--acc2)',3);arrow(svg,ox,oy,ox+bx*s,oy-by*s,'var(--ok)',3);lab(svg,ox+A*s+4,oy+4,'A','var(--acc2)');lab(svg,ox+bx*s+4,oy-by*s-4,'B','var(--ok)');
+  const dot=A*B*Math.cos(t*RAD),cr=A*B*Math.sin(t*RAD);
+  out.innerHTML=`<div class="big">A·B = ${f1(dot)}</div><div class="big" style="color:var(--acc)">|A×B| = ${f1(cr)}</div>${BI2(['Green bar: B cos θ, the projection of B on A, so A·B = A × projection. Shaded area: the parallelogram, equal to |A×B|. A×B points '+(cr>1e-9?'out of the screen (right-hand rule).':'nowhere: it is zero.'),'الشريط الأخضر: B cos θ، مسقط B على A، يعني A·B = A × المسقط. والمساحة المظللة: متوازي الأضلاع، وتساوي |A×B|. و A×B '+(cr>1e-9?'طالع من الشاشة (قاعدة اليد اليمنى).':'صفر.')])}<p style="margin-top:6px"><span class="pill ${dot<-1e-9?'bad':'ok'}">${D(dot>1e-9?['dot positive (θ < 90°)','النقطي موجب (θ < 90°)']:dot<-1e-9?['dot negative (θ > 90°)','النقطي سالب (θ > 90°)']:['dot = 0: perpendicular','النقطي = 0: متعامدين'])}</span></p>`}
+ box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+W.calc=(box)=>{const {D,BI2}=K();
+ const row=(n,v)=>`<span>${n}</span>${v.map((x,i)=>`<input type="number" step="any" data-v="${n}${i}" value="${x}" aria-label="${n} ${'xyz'[i]}">`).join('')}`;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Calculator: type any two vectors (x, y, z)','آلة حاسبة: اكتب أي متجهين (x و y و z)'])}</p><div class="vin"><span></span><span>x (î)</span><span>y (ĵ)</span><span>z (k̂)</span>${row('A',[4,5,0])}${row('B',[2,3,0])}</div><div class="out" aria-live="polite" style="margin-top:10px"></div></div>`;
+ const out=box.querySelector('.out'),v=k=>{const x=parseFloat(box.querySelector(`[data-v="${k}"]`).value);return isFinite(x)?x:0};
+ const vs=(x,y,z)=>`(${f1(x)}) î + (${f1(y)}) ĵ + (${f1(z)}) k̂`;
+ function upd(){const [ax,ay,az,bx,by,bz]=['A0','A1','A2','B0','B1','B2'].map(v);const A=Math.hypot(ax,ay,az),B=Math.hypot(bx,by,bz);
+  const dot=ax*bx+ay*by+az*bz,cx=ay*bz-az*by,cy=-(ax*bz-az*bx),cz=ax*by-ay*bx;const th=A&&B?Math.acos(Math.max(-1,Math.min(1,dot/(A*B))))/RAD:null;
+  out.innerHTML=`<div style="font-family:var(--fm);direction:ltr;line-height:1.9;overflow-wrap:anywhere">A + B = ${vs(ax+bx,ay+by,az+bz)}<br>|A| = ${f1(A)} · |B| = ${f1(B)}<br>A·B = ${f1(dot)}<br>θ = ${th===null?'—':f1(th)+'°'}<br><b>A×B = ${vs(cx,cy,cz)}</b></div>${BI2(['The default values are the torque example: r × F = 2.0 k̂.','القيم الأصلية هي مثال العزم: r × F = 2.0 k̂.'])}`}
+ box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

@@ -1,0 +1,858 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CHEM 100 · Chemical Bonding</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+:root{--e:#3d6fb6;--p:#e0533d;--n:#8a8f8c;--orb-s:#ff5f05;--orb-p:#3d6fb6;--orb-d:#1d7a4c;--orb-f:#9b59b6}
+.chem{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+.box{display:inline-flex;width:30px;height:30px;border:1.5px solid var(--ink);align-items:center;justify-content:center;font:600 15px var(--fm);margin-inline-end:-1.5px;background:var(--surface)}
+.cfg{display:flex;flex-wrap:wrap;gap:14px;direction:ltr}
+.cfg .sub{display:grid;gap:4px;justify-items:center}
+.cfg .sub span{font:600 12px var(--fm);color:var(--muted)}
+.m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px}
+.ltr{unicode-bidi:isolate;direction:ltr}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.door{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--surface);text-decoration:none;color:var(--ink);display:block}
+.door .ic{font-size:44px;line-height:1}
+.door h4{margin:.4em 0 .2em;font:800 1.15rem var(--fd)}
+.door p{margin:.2em 0;color:var(--muted);font-size:.95rem}
+.c3d{width:100%;aspect-ratio:4/3;border-radius:14px;background:radial-gradient(circle at 50% 40%,var(--surface2),var(--surface));touch-action:none;cursor:grab;display:block}
+.ball{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;vertical-align:-.15em;box-shadow:inset -3px -4px 6px rgba(0,0,0,.35),inset 2px 2px 4px rgba(255,255,255,.5)}
+.hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.hand div{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--surface)}
+.hand b.big2{display:block;font:800 2rem var(--fm)}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>const F=s=>'<span class="chem">'+s.replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+\-−])/g,(m,d,sg)=>'<sup>'+d+(sg==='+'?'+':'−')+'</sup>').replace(/->/g,'→')+'</span>';
+const M_=s=>`<span class="m">${s}</span>`;
+window.COURSE={
+id:'chem2',code:'CHEM 100 · CH 3–4',
+kicker:['Chemistry · CHEM 100 · Inorganic chemistry notes · Chapters 3 and 4','الكيمياء · CHEM 100 · مذكرة الكيمياء غير العضوية · الفصلين التالت والرابع'],
+title:['Chemical Bonding','الروابط الكيميائية'],
+lede:['Atoms stick together for one reason: to reach a stable set of electrons, usually eight. Chapter 3 shows the ways they do it (giving, taking, sharing) and how to draw it. Chapter 4 asks what shape the result has, and why: VSEPR, hybrid orbitals and molecular orbitals.',
+      'الذرات بتلزق في بعض لسبب واحد: توصل لعدد إلكترونات مستقر، غالبًا تمانية. الفصل التالت بيوريكي الطرق (إنها تدّي، أو تاخد، أو تشارك) وإزاي ترسميها. والفصل الرابع بيسأل الناتج شكله إيه وليه: نظرية VSEPR، والأوربيتالات المهجنة، والأوربيتالات الجزيئية.'],
+meta:[['<b>9</b> sections: Lewis, ionic, covalent, electronegativity, formal charge, resonance, exceptions, bond enthalpy, shapes, hybridization, MO','<b>9</b> أجزاء: لويس، الأيونية، التساهمية، السالبية، الشحنة الشكلية، الرنين، الاستثناءات، طاقة الرابطة، الأشكال، التهجين، MO'],['<b>3</b> tools: 3D VSEPR shapes, bond-type meter, MO diagram builder','<b>3</b> أدوات: أشكال VSEPR ثلاثية الأبعاد، مقياس نوع الرابطة، بناء مخطط MO'],['<b>20</b> quiz questions','<b>20</b> سؤال']],
+footer:['Based on the CHEM 100 inorganic chemistry notes, Chapter 3 (Chemical Bonding I) and Chapter 4 (Chemical Bonding II).','مبني على مذكرة CHEM 100 للكيمياء غير العضوية، الفصل التالت (الروابط 1) والفصل الرابع (الروابط 2).'],
+sections:[
+{id:'lewis',num:'01',short:['Lewis symbols','رموز لويس'],title:['Lewis dot symbols and the octet','رموز لويس النقطية والثمانية'],
+ intro:['Only <b>valence</b> electrons (the outer shell) take part in bonding. A Lewis symbol is the element’s symbol with one dot per valence electron. For main-group elements, valence electrons = group number.','الإلكترونات اللي بتشارك في الروابط هي إلكترونات <b>التكافؤ</b> بس (المستوى الخارجي). ورمز لويس هو رمز العنصر وحواليه نقطة لكل إلكترون تكافؤ. وفي عناصر المجموعات الرئيسية: إلكترونات التكافؤ = رقم المجموعة.'],
+ blocks:[
+  {t:'table',head:[['Group','المجموعة'],['1A','1A'],['2A','2A'],['3A','3A'],['4A','4A'],['5A','5A'],['6A','6A'],['7A','7A'],['8A','8A']],key:false,rows:[
+   [['Example','مثال'],{m:'Li·'},{m:'·Be·'},{m:'·B̈'},{m:'·Ċ·'},{m:':N̈·'},{m:':Ö·'},{m:':F̈:'},{m:':N̈e:'}],[['Dots','النقط'],{m:'1'},{m:'2'},{m:'3'},{m:'4'},{m:'5'},{m:'6'},{m:'7'},{m:'8'}]]},
+  {t:'note',kind:'key',x:['<b>Octet rule</b>: an atom other than hydrogen tends to form bonds until it is surrounded by eight valence electrons (the noble-gas configuration). Hydrogen needs only two.','<b>قاعدة الثمانية</b>: أي ذرة غير الهيدروجين بتميل تعمل روابط لحد ما يبقى حواليها 8 إلكترونات تكافؤ (توزيع الغاز النبيل). والهيدروجين محتاج 2 بس.']}
+ ]},
+{id:'ionic',num:'02',short:['Ionic bond','الأيونية'],title:['The ionic bond and lattice energy','الرابطة الأيونية وطاقة الشبكة'],
+ intro:['An <b>ionic bond</b> is the electrostatic attraction between oppositely charged ions. It forms when a metal with a low ionization energy (Groups 1A, 2A) gives electrons to a non-metal with a high electron affinity (halogens, oxygen).','<b>الرابطة الأيونية</b> هي التجاذب الكهربي بين أيونات شحناتها مختلفة. وبتتكون لما فلز طاقة تأينه قليلة (المجموعتين 1A و2A) يدّي إلكترونات للافلز ميله الإلكتروني عالي (الهالوجينات والأكسجين).'],
+ blocks:[
+  {t:'flow',steps:[[F('Li')+' (1s²2s¹) loses 1 e⁻ → '+F('Li^+'),F('Li')+' (1s²2s¹) بيفقد إلكترون ← '+F('Li^+')],[F('F')+' (1s²2s²2p⁵) gains 1 e⁻ → '+F('F^-'),F('F')+' (1s²2s²2p⁵) بيكسب إلكترون ← '+F('F^-')],[F('Li^+')+' + '+F('F^-')+' → '+F('LiF'),F('Li^+')+' + '+F('F^-')+' ← '+F('LiF')]]},
+  {t:'list',items:[['Ca + O → Ca²⁺ O²⁻: two electrons move; Ca²⁺ is like argon, O²⁻ like neon (isoelectronic).','Ca + O ← Ca²⁺ O²⁻: إلكترونين بيتنقلوا؛ Ca²⁺ شبه الأرجون، و O²⁻ شبه النيون (متساويين في الإلكترونات).'],['2Li + O → Li₂O; Mg + N → Mg₃N₂: charges are balanced so the compound is neutral.','2Li + O ← Li₂O؛ Mg + N ← Mg₃N₂: الشحنات بتتظبط عشان المركب يبقى متعادل.']]},
+  {t:'defs',items:[
+   {term:['Lattice energy','طاقة الشبكة البلورية'],text:['The energy required to completely separate one mole of a solid ionic compound into gaseous ions. Larger charges and smaller ions → larger lattice energy (Coulomb’s law, E ∝ Q₁Q₂/r) → higher melting point.','الطاقة اللازمة لفصل مول من المركب الأيوني الصلب لأيونات غازية تمامًا. شحنات أكبر وأيونات أصغر ← طاقة شبكة أكبر (قانون كولوم E ∝ Q₁Q₂/r) ← درجة انصهار أعلى.']},
+   {term:['Born–Haber cycle','دورة بورن-هابر'],text:['Lattice energy cannot be measured directly, so it is found with Hess’s law: sublimation + ionization + dissociation + electron affinity + lattice step = ΔH°f. For LiF the lattice energy is about 1017 kJ/mol.','طاقة الشبكة ماينفعش تتقاس مباشرة، فبتتحسب بقانون هس: تسامي + تأين + تفكك + ميل إلكتروني + خطوة الشبكة = ΔH°f. وطاقة شبكة LiF حوالي 1017 kJ/mol.']}]},
+  {t:'flow',steps:[['Li(s) → Li(g) +155','Li(s) ← Li(g) ‏+155'],['½F₂ → F(g) +75','½F₂ ← F(g) ‏+75'],['Li(g) → Li⁺ +520','Li(g) ← Li⁺ ‏+520'],['F + e⁻ → F⁻ −328','F + e⁻ ← F⁻ ‏−328'],['Li⁺ + F⁻ → LiF(s) −U','Li⁺ + F⁻ ← LiF(s) ‏−U'],['Sum = ΔH°f = −594 ⇒ U = 1016 kJ/mol','المجموع = ΔH°f = ‏−594 ⇒ U = ‏1016 kJ/mol']]}
+ ]},
+{id:'cov',num:'03',short:['Covalent & EN','التساهمية والسالبية'],title:['Covalent bonds and electronegativity','الرابطة التساهمية والسالبية الكهربية'],
+ intro:['In a <b>covalent bond</b> two electrons are <b>shared</b> by two atoms. Shared pairs are bonding pairs; unshared pairs are lone pairs. Two shared pairs = double bond (O=C=O), three = triple bond (N≡N). Multiple bonds are shorter and stronger.','في <b>الرابطة التساهمية</b> إلكترونين <b>بيتشاركوا</b> بين ذرتين. الأزواج المشتركة أزواج رابطة؛ والمش مشتركة أزواج حرة. زوجين مشتركين = رابطة مزدوجة (O=C=O)، وتلاتة = ثلاثية (N≡N). والروابط المتعددة أقصر وأقوى.'],
+ blocks:[
+  {t:'table',head:[['','',],['Ionic compounds','المركبات الأيونية'],['Covalent compounds','المركبات التساهمية']],rows:[
+   [['Made of','مكونة من'],['Ions in a 3D lattice','أيونات في شبكة ثلاثية الأبعاد'],['Separate molecules','جزيئات منفصلة']],
+   [['Melting point','درجة الانصهار'],['High (NaCl 801 °C)','عالية (NaCl ‏801°م)'],['Low (CCl₄ −23 °C)','منخفضة (CCl₄ ‏−23°م)']],
+   [['State at room T','الحالة'],['Solid','صلب'],['Often gas or liquid','غالبًا غاز أو سائل']],
+   [['Conducts when molten / dissolved','بيوصّل وهو منصهر/مذاب'],['Yes','أيوه'],['No (usually)','لأ (غالبًا)']]]},
+  {t:'p',x:['<b>Electronegativity</b> (EN) is the ability of an atom in a bond to pull the shared electrons toward itself. It rises across a period and up a group: F (4.0) is the highest, then O (3.5), N and Cl (3.0).','<b>السالبية الكهربية</b> هي قدرة الذرة في الرابطة إنها تشد الإلكترونات المشتركة ناحيتها. بتزيد في الدورة من الشمال لليمين، وفي المجموعة من تحت لفوق: F (4.0) الأعلى، وبعده O (3.5)، و N و Cl (3.0).']},
+  {t:'widget',w:'en'},
+  {t:'example',title:['Classify the bonds','صنّفي الروابط'],q:['Classify (a) the bond in HCl, (b) the bond in KF, (c) the C–C bond in H₃CCH₃.','صنّفي (أ) الرابطة في HCl، (ب) الرابطة في KF، (ج) رابطة C–C في H₃CCH₃.'],
+   steps:[['(a) ΔEN = 3.0 − 2.1 = 0.9 → polar covalent.','(أ) ΔEN = 3.0 − 2.1 = 0.9 ← تساهمية قطبية.'],['(b) ΔEN = 4.0 − 0.8 = 3.2 → ionic.','(ب) ΔEN = 4.0 − 0.8 = 3.2 ← أيونية.'],['(c) Identical atoms, ΔEN = 0 → nonpolar covalent.','(ج) ذرتين زي بعض، ΔEN = 0 ← تساهمية غير قطبية.']]}
+ ]},
+{id:'struct',num:'04',short:['Lewis structures','تراكيب لويس'],title:['Writing Lewis structures, formal charge, resonance','كتابة تراكيب لويس والشحنة الشكلية والرنين'],
+ intro:['Follow the same five steps every time.','امشي على نفس الخمس خطوات كل مرة.'],
+ blocks:[
+  {t:'flow',steps:[['Skeleton: least electronegative atom in the centre (H and F always terminal)','الهيكل: الذرة الأقل سالبية في النص (H و F دايمًا على الأطراف)'],['Count all valence electrons (add 1 per − charge, subtract 1 per + charge)','عِدّي كل إلكترونات التكافؤ (زوّدي 1 لكل شحنة سالبة، وانقصي 1 لكل موجبة)'],['One single bond from the centre to each outer atom','رابطة أحادية من النص لكل ذرة طرفية'],['Complete the octets of the outer atoms, then put leftovers on the centre','كمّلي ثمانيات الذرات الطرفية، والباقي حطيه على الذرة اللي في النص'],['If the centre lacks an octet, make double or triple bonds','لو الذرة اللي في النص ناقصة ثمانية، اعملي روابط مزدوجة أو ثلاثية']]},
+  {t:'example',title:['NF₃ and CO₃²⁻','NF₃ و CO₃²⁻'],q:['Write Lewis structures for NF₃ and the carbonate ion.','اكتبي تركيب لويس لـ NF₃ وأيون الكربونات.'],
+   steps:[['NF₃: 5 + 3×7 = 26 e⁻. N in the centre, three N–F bonds (6 e⁻), 18 e⁻ complete the F octets, the last 2 e⁻ are a lone pair on N.','NF₃: ‏5 + 3×7 = 26 إلكترون. N في النص، وتلات روابط N–F (6 إلكترون)، و18 بيكمّلوا ثمانيات F، وآخر 2 زوج حر على N.'],['CO₃²⁻: 4 + 3×6 + 2 = 24 e⁻. Three C–O bonds, complete the O octets (18 e⁻) → C has only 6.','CO₃²⁻: ‏4 + 3×6 + 2 = 24 إلكترون. تلات روابط C–O، وكمّلي ثمانيات O (18) ← C معاه 6 بس.'],['Move one O lone pair into a C=O double bond. Any of the three O can do it → three resonance structures.','حرّكي زوج حر من O يعمل رابطة C=O مزدوجة. وأي واحدة من التلات O ممكن تعملها ← تلات تراكيب رنين.']]},
+  {t:'formula',eq:'formal charge = (valence e⁻ in the free atom) − (non-bonding e⁻) − ½ (bonding e⁻)',x:['Choose the structure with formal charges closest to zero, with any negative charge on the more electronegative atom; the sum must equal the ion’s charge.','اختاري التركيب اللي شحناته الشكلية أقرب للصفر، والشحنة السالبة على الذرة الأكتر سالبية؛ ومجموعها لازم يساوي شحنة الأيون.']},
+  {t:'example',title:['Formal charges in O₃','الشحنات الشكلية في O₃'],q:['Find the formal charges in O=O–O (ozone).','أوجدي الشحنات الشكلية في O=O–O (الأوزون).'],
+   steps:[['Left O (double bond, 2 lone pairs): 6 − 4 − ½(4) = 0','O الشمال (رابطة مزدوجة وزوجين حرين): 6 − 4 − ½(4) = 0'],['Central O (one lone pair, 3 bonds): 6 − 2 − ½(6) = +1','O النص (زوج حر و3 روابط): 6 − 2 − ½(6) = +1'],['Right O (single bond, 3 lone pairs): 6 − 6 − ½(2) = −1','O اليمين (رابطة أحادية و3 أزواج حرة): 6 − 6 − ½(2) = −1']],ans:['0, +1, −1 (sum 0). Two equivalent resonance structures: O₃ has two identical O–O bonds, in between single and double.','0 و +1 و −1 (المجموع صفر). تركيبين رنين متكافئين: الأوزون فيه رابطتين O–O زي بعض، بين الأحادية والمزدوجة.']},
+  {t:'note',kind:'remember',x:['<b>Resonance</b>: when one Lewis structure cannot describe a molecule, the real molecule is an average (hybrid) of all valid structures, written with ↔. The molecule does NOT flip between them.','<b>الرنين</b>: لما تركيب لويس واحد مايكفيش، الجزيء الحقيقي متوسط (هجين) لكل التراكيب الصحيحة، وبتتكتب بـ ↔. والجزيء مش بيتنقل بينهم.']}
+ ]},
+{id:'exc',num:'05',short:['Exceptions & ΔH','الاستثناءات وطاقة الرابطة'],title:['Exceptions to the octet rule; bond enthalpy','استثناءات قاعدة الثمانية؛ طاقة الرابطة'],
+ intro:['Three kinds of molecules break the octet rule.','فيه تلات أنواع جزيئات بتكسر قاعدة الثمانية.'],
+ blocks:[
+  {t:'table',head:[['Exception','الاستثناء'],['Why','ليه'],['Examples','أمثلة']],rows:[
+   [['Incomplete octet','ثمانية ناقصة'],['Few valence electrons (Be, B, Al)','إلكترونات تكافؤ قليلة (Be، B، Al)'],['BeH₂ (4 e⁻ on Be), BF₃ (6 e⁻ on B); BF₃ + NH₃ forms a coordinate bond','BeH₂ (4 على Be)، BF₃ (6 على B)؛ و BF₃ + NH₃ بيعملوا رابطة تناسقية']],
+   [['Odd-electron molecules','جزيئات عدد إلكتروناتها فردي'],['Odd total can never pair up fully','العدد الفردي عمره ما يتزوج كله'],['NO (11 e⁻), NO₂ (17 e⁻): radicals','NO (11)، NO₂ (17): شقوق حرة']],
+   [['Expanded octet','ثمانية ممتدة'],['Period 3 and below can use empty d orbitals','الدورة التالتة وتحت تقدر تستخدم أوربيتالات d الفاضية'],['PCl₅ (10 e⁻), SF₆ (12 e⁻), XeF₄','PCl₅ (10)، SF₆ (12)، XeF₄']]]},
+  {t:'formula',eq:'ΔH° ≈ ΣBE(bonds broken) − ΣBE(bonds formed)',x:['Breaking bonds costs energy; making bonds releases it. If the new bonds are stronger, the reaction is exothermic.','كسر الروابط بيستهلك طاقة؛ وتكوينها بيطلّع طاقة. ولو الروابط الجديدة أقوى، التفاعل طارد للحرارة.']},
+  {t:'example',title:['H₂ + Cl₂ → 2HCl','H₂ + Cl₂ ← 2HCl'],q:['Estimate ΔH using BE(H–H) = 436, BE(Cl–Cl) = 242, BE(H–Cl) = 431 kJ/mol.','قدّري ΔH باستخدام BE(H–H) = 436 و BE(Cl–Cl) = 242 و BE(H–Cl) = 431 kJ/mol.'],
+   steps:[['Broken: 436 + 242 = 678 kJ','المكسور: 436 + 242 = 678 kJ'],['Formed: 2 × 431 = 862 kJ','المتكون: 2 × 431 = 862 kJ']],ans:['ΔH ≈ 678 − 862 = −184 kJ (exothermic).','ΔH ≈ 678 − 862 = −184 kJ (طارد).']}
+ ]},
+{id:'vsepr',num:'06',short:['Shapes (VSEPR)','الأشكال'],title:['Molecular geometry: the VSEPR model','الشكل الجزيئي: نموذج VSEPR'],
+ intro:['<b>Valence-shell electron-pair repulsion</b>: electron pairs around the central atom push each other as far apart as possible. Count the electron domains (each bond, single or multiple, counts as one; each lone pair counts as one). Lone pairs push harder than bonds, so they squeeze the angles: lone pair–lone pair &gt; lone pair–bond &gt; bond–bond.','<b>تنافر أزواج إلكترونات التكافؤ</b>: الأزواج حوالين الذرة المركزية بتزق بعض لأبعد مسافة ممكنة. عِدّي مناطق الإلكترونات (كل رابطة، أحادية أو متعددة، بتتحسب واحدة؛ وكل زوج حر واحد). والأزواج الحرة بتزق أقوى من الروابط فبتضيّق الزوايا: حر–حر &gt; حر–رابطة &gt; رابطة–رابطة.'],
+ blocks:[
+  {t:'widget',w:'vsepr'},
+  {t:'table',head:[['Domains','المناطق'],['Lone pairs','أزواج حرة'],['Shape','الشكل'],['Angle','الزاوية'],['Example','مثال']],rows:[
+   [{m:'2'},{m:'0'},['Linear','خطي'],{m:'180°'},F('BeCl2')+', '+F('CO2')],
+   [{m:'3'},{m:'0'},['Trigonal planar','مثلث مستوي'],{m:'120°'},F('BF3')],[{m:'3'},{m:'1'},['Bent','منحني'],{m:'<120°'},F('SO2')],
+   [{m:'4'},{m:'0'},['Tetrahedral','رباعي الأوجه'],{m:'109.5°'},F('CH4')],[{m:'4'},{m:'1'},['Trigonal pyramidal','هرم ثلاثي'],{m:'107°'},F('NH3')],[{m:'4'},{m:'2'},['Bent','منحني'],{m:'104.5°'},F('H2O')],
+   [{m:'5'},{m:'0'},['Trigonal bipyramidal','هرم ثلاثي مزدوج'],{m:'90°, 120°'},F('PCl5')],[{m:'5'},{m:'1'},['Seesaw','أرجوحة'],{m:'<90°, <120°'},F('SF4')],[{m:'5'},{m:'2'},['T-shaped','حرف T'],{m:'90°'},F('ClF3')],[{m:'5'},{m:'3'},['Linear','خطي'],{m:'180°'},F('I3^-')],
+   [{m:'6'},{m:'0'},['Octahedral','ثماني الأوجه'],{m:'90°'},F('SF6')],[{m:'6'},{m:'1'},['Square pyramidal','هرم مربع'],{m:'<90°'},F('BrF5')],[{m:'6'},{m:'2'},['Square planar','مربع مستوي'],{m:'90°'},F('XeF4')]]},
+  {t:'note',kind:'tip',x:['In the trigonal bipyramid, lone pairs always go to the <b>equatorial</b> positions (more room: 120°). That is why SF₄ is a seesaw and I₃⁻ is linear.','في الهرم الثلاثي المزدوج، الأزواج الحرة دايمًا بتروح للأماكن <b>الاستوائية</b> (مساحة أكبر: 120°). وعشان كده SF₄ أرجوحة و I₃⁻ خطي.']},
+  {t:'h',x:['Dipole moments: is the molecule polar?','العزم القطبي: الجزيء قطبي ولا لأ؟']},
+  {t:'p',x:['Each polar bond is an arrow (dipole) pointing to the more electronegative atom. Add the arrows as vectors: if they cancel (symmetrical shape) the molecule is nonpolar even with polar bonds. μ = Q × r, in debye (D).','كل رابطة قطبية سهم (ثنائي قطب) بيشاور على الذرة الأكتر سالبية. اجمعي الأسهم كمتجهات: لو لغوا بعض (شكل متماثل) يبقى الجزيء غير قطبي حتى لو روابطه قطبية. μ = Q × r بالديباي (D).']},
+  {t:'table',head:[['Molecule','الجزيء'],['Shape','الشكل'],['Polar?','قطبي؟']],rows:[[F('CO2'),['Linear: arrows cancel','خطي: الأسهم بتلغي بعض'],['No (μ = 0)','لأ (μ = 0)']],[F('H2O'),['Bent','منحني'],['Yes (1.87 D)','أيوه (1.87 D)']],[F('NH3'),['Trigonal pyramidal','هرم ثلاثي'],['Yes','أيوه']],[F('BF3'),['Trigonal planar','مثلث مستوي'],['No','لأ']],[F('CH4')+', '+F('CCl4'),['Tetrahedral, all the same','رباعي، كله زي بعض'],['No','لأ']],[F('CH2Cl2'),['Tetrahedral, mixed','رباعي، مختلط'],['Yes','أيوه']]]}
+ ]},
+{id:'hyb',num:'07',short:['Hybridization','التهجين'],title:['Valence bond theory and hybridization','نظرية رابطة التكافؤ والتهجين'],
+ intro:['<b>Valence bond theory</b>: a bond forms when half-filled atomic orbitals of two atoms <b>overlap</b>. To explain shapes like CH₄’s four identical bonds at 109.5°, atomic orbitals of the central atom first mix (<b>hybridize</b>) into new, equivalent hybrid orbitals. The number of hybrid orbitals = number of atomic orbitals mixed.','<b>نظرية رابطة التكافؤ</b>: الرابطة بتتكون لما أوربيتالات نص مليانة من ذرتين <b>تتداخل</b>. وعشان نفسر أشكال زي الأربع روابط المتساوية في CH₄ بزاوية 109.5°، أوربيتالات الذرة المركزية بتختلط الأول (<b>تتهجن</b>) لأوربيتالات جديدة متكافئة. وعدد الأوربيتالات المهجنة = عدد الأوربيتالات اللي اختلطت.'],
+ blocks:[
+  {t:'table',head:[['Hybrid','التهجين'],['Mixed','المختلط'],['Domains','المناطق'],['Shape','الشكل'],['Example','مثال']],rows:[
+   [{m:'sp'},['s + p','s + p'],{m:'2'},['Linear 180°','خطي 180°'],F('BeCl2')+', '+F('C2H2')],[{m:'sp²'},['s + 2p','s + 2p'],{m:'3'},['Trigonal planar 120°','مثلث مستوي 120°'],F('BF3')+', '+F('C2H4')],[{m:'sp³'},['s + 3p','s + 3p'],{m:'4'},['Tetrahedral 109.5°','رباعي 109.5°'],F('CH4')+', '+F('NH3')+', '+F('H2O')],[{m:'sp³d'},['s + 3p + d','s + 3p + d'],{m:'5'},['Trigonal bipyramidal','هرم ثلاثي مزدوج'],F('PCl5')],[{m:'sp³d²'},['s + 3p + 2d','s + 3p + 2d'],{m:'6'},['Octahedral','ثماني الأوجه'],F('SF6')]]},
+  {t:'note',kind:'key',x:['Shortcut: count the electron domains on the central atom → 2 = sp, 3 = sp², 4 = sp³, 5 = sp³d, 6 = sp³d².','اختصار: عِدّي مناطق الإلكترونات حوالين الذرة المركزية ← 2 = sp، 3 = sp²، 4 = sp³، 5 = sp³d، 6 = sp³d².']},
+  {t:'defs',items:[
+   {term:['σ (sigma) bond','رابطة سيجما σ'],text:['Head-on overlap along the axis between nuclei. Every single bond is σ; every multiple bond contains exactly one σ.','تداخل رأسي على المحور بين النواتين. كل رابطة أحادية σ؛ وكل رابطة متعددة فيها σ واحدة بالظبط.']},
+   {term:['π (pi) bond','رابطة باي π'],text:['Side-by-side overlap of unhybridized p orbitals, above and below the axis. Double bond = 1σ + 1π; triple = 1σ + 2π. π bonds stop rotation.','تداخل جانبي لأوربيتالات p اللي ماتهجنتش، فوق وتحت المحور. المزدوجة = 1σ + 1π؛ والثلاثية = 1σ + 2π. وروابط π بتمنع الدوران.']}]},
+  {t:'example',title:['Ethylene and acetylene','الإيثيلين والأسيتيلين'],q:['Describe the bonding in C₂H₄ and C₂H₂.','وصّفي الروابط في C₂H₄ و C₂H₂.'],
+   steps:[['C₂H₄: each C has 3 domains → sp². Three sp² orbitals make σ bonds (2 C–H, 1 C–C); the leftover 2p orbitals overlap sideways → one π.','C₂H₄: كل C ليها 3 مناطق ← sp². تلات أوربيتالات sp² بيعملوا روابط σ (اتنين C–H وواحدة C–C)؛ وأوربيتالات 2p الباقية بتتداخل جانبي ← π واحدة.'],['C₂H₂: each C has 2 domains → sp. Two sp orbitals make σ bonds; two leftover p orbitals on each C → two π bonds.','C₂H₂: كل C ليها منطقتين ← sp. أوربيتالين sp بيعملوا روابط σ؛ وفي كل C فاضل أوربيتالين p ← رابطتين π.']],ans:['C₂H₄: 5σ + 1π, planar 120°. C₂H₂: 3σ + 2π, linear 180°.','C₂H₄: ‏5σ + 1π، مستوي 120°. C₂H₂: ‏3σ + 2π، خطي 180°.']}
+ ]},
+{id:'mo',num:'08',short:['MO theory','الأوربيتالات الجزيئية'],title:['Molecular orbital theory','نظرية الأوربيتالات الجزيئية'],
+ intro:['Atomic orbitals combine into <b>molecular orbitals</b> that belong to the whole molecule. Adding waves gives a lower-energy <b>bonding</b> MO (σ, π); subtracting gives a higher-energy <b>antibonding</b> MO (σ*, π*). Fill MOs from low to high energy, two electrons each (Pauli), singly first (Hund).','الأوربيتالات الذرية بتتجمع لـ<b>أوربيتالات جزيئية</b> بتاعة الجزيء كله. جمع الموجات بيدّي MO <b>رابط</b> طاقته أقل (σ و π)؛ وطرحها بيدّي MO <b>مضاد للربط</b> طاقته أعلى (σ* و π*). املي من الطاقة الأقل للأعلى، اتنين في كل واحد (باولي)، وفرادى الأول (هوند).'],
+ blocks:[
+  {t:'formula',eq:'bond order = ½ (bonding e⁻ − antibonding e⁻)',x:['Bond order 0 → the molecule does not exist. Higher bond order → stronger, shorter bond. Unpaired electrons → paramagnetic (attracted to a magnet).','رتبة الرابطة 0 ← الجزيء مش موجود. رتبة أعلى ← رابطة أقوى وأقصر. ولو فيه إلكترونات مفردة ← بارامغناطيسي (المغناطيس بيجذبه).']},
+  {t:'widget',w:'mo'},
+  {t:'note',kind:'why',x:['MO theory explains what Lewis cannot: O₂ is <b>paramagnetic</b>. Its two last electrons sit alone in the two π*2p orbitals. The Lewis structure O=O shows all electrons paired.','نظرية MO بتفسر اللي لويس مايقدرش عليه: O₂ <b>بارامغناطيسي</b>. آخر إلكترونين قاعدين فرادى في أوربيتالين π*2p. أما تركيب لويس O=O بيوري كل الإلكترونات متزوجة.']},
+  {t:'note',kind:'remember',x:['Order of MOs: for B₂, C₂, N₂ the π2p orbitals lie <b>below</b> σ2p; for O₂ and F₂, σ2p lies below π2p. <b>Delocalized</b> MOs spread over three or more atoms, as in benzene and the carbonate ion: this is the MO picture of resonance.','ترتيب الأوربيتالات: في B₂ و C₂ و N₂ أوربيتالات π2p <b>تحت</b> σ2p؛ وفي O₂ و F₂ الـ σ2p تحت π2p. والأوربيتالات <b>غير المتمركزة</b> بتنتشر على تلات ذرات أو أكتر، زي البنزين وأيون الكربونات: ودي صورة الرنين في نظرية MO.']}
+ ]}
+],
+quiz:[
+ {q:['How many dots in the Lewis symbol of nitrogen?','كام نقطة في رمز لويس للنيتروجين؟'],o:[['3','3'],['5','5'],['7','7'],['2','2']],a:1,w:['Group 5A → 5 valence electrons.','المجموعة 5A ← 5 إلكترونات تكافؤ.']},
+ {q:['An ionic bond forms between:','الرابطة الأيونية بتتكون بين:'],o:[['Two non-metals','لافلزين'],['A metal of low IE and a non-metal of high EA','فلز طاقة تأينه قليلة ولافلز ميله الإلكتروني عالي'],['Two identical atoms','ذرتين زي بعض'],['Two noble gases','غازين نبيلين']],a:1,w:['Electron transfer, e.g. Na + Cl.','انتقال إلكترون، زي Na + Cl.']},
+ {q:['Which has the largest lattice energy?','أنهي ليه أكبر طاقة شبكة؟'],o:[['NaCl','NaCl'],['KCl','KCl'],['MgO','MgO'],['LiF','LiF']],a:2,w:['Charges 2+ and 2− and small ions.','شحنات 2+ و 2− وأيونات صغيرة.']},
+ {q:['The most electronegative element is:','أعلى عنصر في السالبية:'],o:[['O','O'],['Cl','Cl'],['F','F'],['N','N']],a:2,w:['F = 4.0.','F = 4.0.']},
+ {q:['The bond in KF (ΔEN = 3.2) is:','الرابطة في KF (ΔEN = 3.2):'],o:[['Nonpolar covalent','تساهمية غير قطبية'],['Polar covalent','تساهمية قطبية'],['Ionic','أيونية'],['Metallic','فلزية']],a:2,w:['ΔEN ≥ 2.0 → ionic.','ΔEN ≥ 2.0 ← أيونية.']},
+ {q:['Total valence electrons in CO₃²⁻:','مجموع إلكترونات التكافؤ في CO₃²⁻:'],o:[['22','22'],['24','24'],['26','26'],['20','20']],a:1,w:['4 + 18 + 2.','4 + 18 + 2.']},
+ {q:['The formal charge on the central O in ozone (O=O–O) is:','الشحنة الشكلية على الأكسجين اللي في النص في الأوزون (O=O–O):'],o:[['0','0'],['+1','+1'],['−1','−1'],['+2','+2']],a:1,w:['6 − 2 − ½(6).','6 − 2 − ½(6).']},
+ {q:['Resonance structures mean that:','تراكيب الرنين معناها:'],o:[['The molecule flips between structures','الجزيء بيتنقل بين التراكيب'],['The real molecule is an average of them','الجزيء الحقيقي متوسطهم'],['Only one is correct','واحد بس صح'],['Atoms move position','الذرات بتغير أماكنها']],a:1,w:['Only electrons are drawn differently.','الإلكترونات بس هي اللي بتترسم بشكل مختلف.']},
+ {q:['BF₃ is an example of:','BF₃ مثال على:'],o:[['Expanded octet','ثمانية ممتدة'],['Incomplete octet','ثمانية ناقصة'],['Odd-electron molecule','جزيء فردي الإلكترونات'],['Resonance only','رنين بس']],a:1,w:['B has only 6 electrons.','B معاها 6 بس.']},
+ {q:['SF₆ has how many electrons around S?','SF₆ فيها كام إلكترون حوالين S؟'],o:[['8','8'],['10','10'],['12','12'],['6','6']],a:2,w:['Six bonds: expanded octet.','ست روابط: ثمانية ممتدة.']},
+ {q:['ΔH for H₂ + Cl₂ → 2HCl (436, 242, 431 kJ/mol) is:','ΔH لـ H₂ + Cl₂ ← 2HCl (436 و242 و431):'],o:[['−184 kJ','−184 kJ'],['+184 kJ','+184 kJ'],['−247 kJ','−247 kJ'],['+247 kJ','+247 kJ']],a:0,w:['678 − 862.','678 − 862.']},
+ {q:['The shape of NH₃ is:','شكل NH₃:'],o:[['Trigonal planar','مثلث مستوي'],['Trigonal pyramidal','هرم ثلاثي'],['Tetrahedral','رباعي الأوجه'],['Bent','منحني']],a:1,w:['4 domains, 1 lone pair.','4 مناطق وزوج حر واحد.']},
+ {q:['The bond angle in water is about:','الزاوية في الماء تقريبًا:'],o:[['180°','180°'],['120°','120°'],['109.5°','109.5°'],['104.5°','104.5°']],a:3,w:['Two lone pairs squeeze it below 109.5°.','الزوجين الحرين بيضيّقوها تحت 109.5°.']},
+ {q:['XeF₄ is:','XeF₄ شكله:'],o:[['Tetrahedral','رباعي الأوجه'],['Square planar','مربع مستوي'],['Seesaw','أرجوحة'],['Octahedral','ثماني الأوجه']],a:1,w:['6 domains, 2 lone pairs opposite each other.','6 مناطق وزوجين حرين قصاد بعض.']},
+ {q:['Which molecule is polar?','أنهي جزيء قطبي؟'],o:[['CO₂','CO₂'],['BF₃','BF₃'],['CCl₄','CCl₄'],['H₂O','H₂O']],a:3,w:['Bent shape: dipoles do not cancel.','الشكل المنحني: الأسهم مابتلغيش بعض.']},
+ {q:['The hybridization of C in CH₄ is:','تهجين C في CH₄:'],o:[['sp','sp'],['sp²','sp²'],['sp³','sp³'],['sp³d','sp³d']],a:2,w:['4 domains.','4 مناطق.']},
+ {q:['A triple bond contains:','الرابطة الثلاثية فيها:'],o:[['3σ','3σ'],['2σ + 1π','2σ + 1π'],['1σ + 2π','1σ + 2π'],['3π','3π']],a:2,w:['Only one σ per bond.','σ واحدة بس في كل رابطة.']},
+ {q:['The hybridization of S in SF₆:','تهجين S في SF₆:'],o:[['sp³','sp³'],['sp³d','sp³d'],['sp³d²','sp³d²'],['sp²','sp²']],a:2,w:['6 domains.','6 مناطق.']},
+ {q:['The bond order of He₂ is:','رتبة الرابطة في He₂:'],o:[['0','0'],['½','½'],['1','1'],['2','2']],a:0,w:['2 bonding, 2 antibonding: He₂ does not exist.','2 رابط و2 مضاد: He₂ مش موجود.']},
+ {q:['Why is O₂ paramagnetic?','ليه O₂ بارامغناطيسي؟'],o:[['It has a double bond','فيه رابطة مزدوجة'],['Two unpaired electrons in π*2p','إلكترونين مفردين في π*2p'],['It is ionic','أيوني'],['It has lone pairs','فيه أزواج حرة']],a:1,w:['Only MO theory shows this.','نظرية MO بس هي اللي بتبين ده.']}
+]};
+/* keep math left-to-right inside Arabic text */
+(function(){const AR=/[؀-ۿ]/;
+ function fixAr(str){const tok=str.match(/<[^>]+>|[؀-ۿ،؛؟]+|[^<؀-ۿ،؛؟]+/g)||[];
+  let out='',run=[];const flush=()=>{if(!run.length)return;let a=0,b=run.length;
+   const lead=[],trail=[];
+   while(a<b&&(/^\s+$/.test(run[a])||/^<\//.test(run[a]))){lead.push(run[a]);a++}
+   while(b>a&&(/^\s+$/.test(run[b-1])||(/^<[^/]/.test(run[b-1])))){trail.unshift(run[b-1]);b--}
+   let mid=run.slice(a,b).join('');const ms=mid.match(/^\s*/)[0],me=mid.match(/\s*$/)[0];mid=mid.trim();
+   const opens=(mid.match(/<[a-z][^>]*[^/]>/g)||[]).length,closes=(mid.match(/<\//g)||[]).length;
+   if(mid&&/[A-Za-z0-9∞π]/.test(mid.replace(/<[^>]+>/g,''))&&opens===closes&&!/^[(\[]$/.test(mid))out+=lead.join('')+ms+'<span dir="ltr" class="ltr">'+mid+'</span>'+me+trail.join('');else out+=run.join('');run=[]};
+  for(const t of tok){if(AR.test(t)&&t[0]!=='<'){flush();out+=t}else run.push(t)}flush();return out}
+ const walk=o=>{if(Array.isArray(o)){if(o.length===2&&typeof o[0]==='string'&&typeof o[1]==='string'&&AR.test(o[1]))o[1]=fixAr(o[1]);else o.forEach(walk)}else if(o&&typeof o==='object')Object.values(o).forEach(walk)};
+ walk(window.COURSE.sections);walk(window.COURSE.quiz);})();
+
+
+window.FIG={};window.W={};
+let T3=null;const three=()=>T3||(T3=new Promise((ok,no)=>{if(window.THREE)return ok(window.THREE);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>ok(window.THREE);s.onerror=no;document.head.appendChild(s)}));
+function scene3(cv,THREE){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(40,4/3,.1,200);cam.position.set(0,0,11);
+ sc.add(new THREE.AmbientLight(0xffffff,.55));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(5,8,10);sc.add(dl);const g=new THREE.Group();sc.add(g);
+ let drag=null,rx=.35,ry=.4,auto=true;cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};cv.onpointerup=()=>{drag=null};
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function size(){const w=cv.clientWidth||400;r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(w,w*.75,false)}size();addEventListener('resize',size);
+ (function loop(){if(auto&&!red)ry+=.006;g.rotation.set(rx,ry,0);r.render(sc,cam);requestAnimationFrame(loop)})();return {g,THREE}}
+const ball=(T,c,rad,v,op)=>{const m=new T.Mesh(new T.SphereGeometry(rad,24,18),new T.MeshStandardMaterial({color:c,roughness:.35,transparent:!!op,opacity:op||1}));m.position.copy(v);return m};
+const S3=Math.sqrt(3);
+const GEO={2:[[1,0,0],[-1,0,0]],3:[[1,0,0],[-.5,S3/2,0],[-.5,-S3/2,0]],4:[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]].map(v=>v.map(x=>x/S3)),5:[[0,1,0],[0,-1,0],[1,0,0],[-.5,0,S3/2],[-.5,0,-S3/2]],6:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]};
+const LPI={3:{1:[0]},4:{1:[0],2:[0,1]},5:{1:[2],2:[2,3],3:[2,3,4]},6:{1:[0],2:[0,1]}};
+const SH={'2-0':[['Linear','خطي'],'180°','BeCl₂, CO₂'],'3-0':[['Trigonal planar','مثلث مستوي'],'120°','BF₃'],'3-1':[['Bent','منحني'],'<120°','SO₂'],'4-0':[['Tetrahedral','رباعي الأوجه'],'109.5°','CH₄'],'4-1':[['Trigonal pyramidal','هرم ثلاثي'],'107°','NH₃'],'4-2':[['Bent','منحني'],'104.5°','H₂O'],'5-0':[['Trigonal bipyramidal','هرم ثلاثي مزدوج'],'90°, 120°','PCl₅'],'5-1':[['Seesaw','أرجوحة'],'<90°, <120°','SF₄'],'5-2':[['T-shaped','حرف T'],'90°','ClF₃'],'5-3':[['Linear','خطي'],'180°','I₃⁻'],'6-0':[['Octahedral','ثماني الأوجه'],'90°','SF₆'],'6-1':[['Square pyramidal','هرم مربع'],'<90°','BrF₅'],'6-2':[['Square planar','مربع مستوي'],'90°','XeF₄']};
+const HY={2:'sp',3:'sp²',4:'sp³',5:'sp³d',6:'sp³d²'};
+W.vsepr=(box)=>{const {D,BI2}=window.KIT;let d=4,l=0,S=null;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['VSEPR in 3D: choose domains and lone pairs (drag to spin)','VSEPR ثلاثي الأبعاد: اختاري المناطق والأزواج الحرة (اسحبي للف)'])}</p><div class="seg" id="vd">${[2,3,4,5,6].map(n=>`<button type="button" data-d="${n}">${n} ${D(['domains','مناطق'])}</button>`).join('')}</div><div class="seg" id="vl" style="margin-top:6px"></div><div class="grid2"><canvas class="c3d" aria-label="3D shape"></canvas><div class="out" aria-live="polite"></div></div></div>`;
+ const cv=box.querySelector('canvas'),out=box.querySelector('.out');
+ function draw(){const k=d+'-'+l,s=SH[k];box.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));
+  const maxL={2:0,3:1,4:2,5:3,6:2}[d];box.querySelector('#vl').innerHTML=[...Array(maxL+1).keys()].map(n=>`<button type="button" data-l="${n}" aria-pressed="${n===l}">${n} ${D(['lone pairs','أزواج حرة'])}</button>`).join('');
+  box.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=+b.dataset.l;draw()});
+  out.innerHTML=`<div class="big">${D(s[0])}</div><div style="font-family:var(--fm);direction:ltr;line-height:1.9">AB${d-l>1?'<sub>'+(d-l)+'</sub>':''}${l?'E<sub>'+l+'</sub>':''} · ${s[1]} · ${HY[d]}<br>e.g. ${s[2]}</div>${BI2(l?['Lone pairs (purple clouds) take space but are not counted in the shape name: the shape describes only where the atoms are.','الأزواج الحرة (السحب البنفسجي) بتاخد مكان بس مابتتحسبش في اسم الشكل: الشكل بيوصف أماكن الذرات بس.']:['No lone pairs: the molecular shape is the same as the electron-pair arrangement.','مفيش أزواج حرة: شكل الجزيء هو نفس ترتيب أزواج الإلكترونات.'])}`;
+  if(!S)return;const {g,THREE:T}=S;while(g.children.length)g.remove(g.children[0]);g.add(ball(T,0x333333,.55,new T.Vector3()));const lp=(LPI[d]||{})[l]||[];
+  GEO[d].forEach((v,i)=>{const V=new T.Vector3(...v);if(lp.includes(i)){const c=ball(T,0x9b59b6,.55,V.clone().multiplyScalar(1.3),.45);c.scale.set(1,1,1);const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),V.clone().normalize());c.quaternion.copy(q);c.scale.set(.75,1.4,.75);g.add(c)}else{g.add(ball(T,0x3ddc84,.42,V.clone().multiplyScalar(2.3)));const L=2.3,cy=new T.Mesh(new T.CylinderGeometry(.09,.09,L,12),new T.MeshStandardMaterial({color:0xb8b8b8}));cy.position.copy(V.clone().multiplyScalar(L/2));cy.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),V.clone().normalize());g.add(cy)}})}
+ box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{d=+b.dataset.d;l=0;draw()});draw();
+ three().then(T=>{S=scene3(cv,T);draw()}).catch(()=>{cv.replaceWith(Object.assign(document.createElement('p'),{textContent:'3D needs an internet connection.'}))})};
+const ENV={H:2.1,Li:1.0,Be:1.5,B:2.0,C:2.5,N:3.0,O:3.5,F:4.0,Na:0.9,Mg:1.2,Al:1.5,Si:1.8,P:2.1,S:2.5,Cl:3.0,K:0.8,Ca:1.0,Br:2.8,I:2.5,Cs:0.7};
+W.en=(box)=>{const {D,BI2}=window.KIT;const ks=Object.keys(ENV);const sel=(id,v)=>`<select id="${id}">${ks.map(k=>`<option ${k===v?'selected':''}>${k}</option>`).join('')}</select>`;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Bond-type meter: pick two atoms','مقياس نوع الرابطة: اختاري ذرتين'])}</p><div class="row" style="display:flex;gap:10px;align-items:center;font-family:var(--fm);direction:ltr">${sel('a','H')} — ${sel('b','Cl')}</div><div class="grid2"><div class="bwf"><svg viewBox="0 0 320 120" role="img" aria-label="EN difference"></svg></div><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function upd(){const a=box.querySelector('#a').value,b=box.querySelector('#b').value,d=Math.abs(ENV[a]-ENV[b]);const t=d===0?0:d<2?1:2;const T=[['Nonpolar covalent','تساهمية غير قطبية'],['Polar covalent','تساهمية قطبية'],['Ionic','أيونية']];
+  const x=20+Math.min(d,3.3)/3.3*280;svg.innerHTML=`<defs><linearGradient id="eg"><stop offset="0" stop-color="#3ddc84"/><stop offset=".55" stop-color="#ffcc00"/><stop offset="1" stop-color="#e0533d"/></linearGradient></defs><rect x="20" y="40" width="280" height="22" rx="11" fill="url(#eg)"/><path d="M${x} 32 l-7 -12 h14z" fill="var(--ink)"/><text x="20" y="84" class="tx">0</text><text x="${20+2/3.3*280-6}" y="84" class="tx">2.0</text><text x="290" y="84" class="tx">3.3</text><text x="20" y="108" class="tx">nonpolar · polar</text><text x="210" y="108" class="tx">ionic</text>`;
+  const more=ENV[a]>ENV[b]?a:b;out.innerHTML=`<div class="big">${D(T[t])}</div><div style="font-family:var(--fm);direction:ltr">EN: ${a} ${ENV[a]} · ${b} ${ENV[b]} · Δ = ${d.toFixed(1)}</div>${BI2(t===0?['Electrons are shared equally.','الإلكترونات متقسمة بالتساوي.']:t===1?[`Shared unequally: ${more} pulls harder and gets δ−.`,`متقسمة بشكل غير متساوي: ${more} بيشد أكتر وياخد δ−.`]:[`${more} takes the electron completely: ions form.`,`${more} بياخد الإلكترون كله: بتتكون أيونات.`])}`}
+ box.querySelectorAll('select').forEach(s=>s.onchange=upd);upd()};
+W.mo=(box)=>{const {D,BI2}=window.KIT;const MOL={H2:2,He2:4,Li2:6,Be2:8,B2:10,C2:12,N2:14,O2:16,F2:18,Ne2:20};let m='O2';
+ box.innerHTML=`<div class="wd"><p class="h">${D(['MO diagram builder: pick a diatomic molecule','بناء مخطط MO: اختاري جزيء ثنائي الذرة'])}</p><div class="seg" style="flex-wrap:wrap">${Object.keys(MOL).map(k=>`<button type="button" data-m="${k}">${k.replace(/(\d)/,'<sub>$1</sub>')}</button>`).join('')}</div><div class="grid2"><div class="bwf"><svg viewBox="0 0 260 330" role="img" aria-label="MO diagram"></svg></div><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function show(){box.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));const n=MOL[m],late=['O2','F2','Ne2'].includes(m);
+  let lv=[['σ1s',1,1],['σ*1s',1,0],['σ2s',1,1],['σ*2s',1,0]];lv=lv.concat(late?[['σ2p',1,1],['π2p',2,1]]:[['π2p',2,1],['σ2p',1,1]],[['π*2p',2,0],['σ*2p',1,0]]);
+  let left=n;const fill=lv.map(([nm,k])=>{const cap=2*k,e=Math.min(cap,left);left-=e;const arr=Array(k).fill(0);for(let i=0;i<e;i++){arr[i%k]++}return arr});
+  let h='';lv.forEach(([nm,k,b],i)=>{const y=310-i*36;const xs=k===1?[130]:[95,165];xs.forEach((x,j)=>{h+=`<line x1="${x-24}" y1="${y}" x2="${x+24}" y2="${y}" stroke="${b?'var(--ok)':'var(--bad)'}" stroke-width="3"/>`;const c=fill[i][j];if(c>=1)h+=`<path d="M${x-7} ${y-3} v-20 m-5 7 l5 -7 l5 7" stroke="var(--ink)" stroke-width="2" fill="none"/>`;if(c===2)h+=`<path d="M${x+7} ${y-23} v20 m-5 -7 l5 7 l5 -7" stroke="var(--ink)" stroke-width="2" fill="none"/>`});h+=`<text x="200" y="${y+4}" class="tx">${nm}</text>`});
+  svg.innerHTML=h;let bo=0,un=0;lv.forEach(([nm,k,b],i)=>fill[i].forEach(c=>{bo+=b?c:-c;if(c===1)un++}));bo/=2;
+  out.innerHTML=`<div class="big">${m.replace(/(\d)/,'<sub>$1</sub>')}</div><div style="font-family:var(--fm);direction:ltr;line-height:1.9">${n} e⁻ · bond order = ${bo}<br>${un?un+' unpaired → paramagnetic':'all paired → diamagnetic'}</div>${BI2(bo===0?['Bond order 0: this molecule does not exist.','رتبة الرابطة صفر: الجزيء ده مش موجود.']:[`Green = bonding, red = antibonding. ${late?'For O₂ and F₂ the σ2p sits below π2p.':'For B₂ to N₂ the π2p sits below σ2p.'}`,`الأخضر = رابط، والأحمر = مضاد للربط. ${late?'في O₂ و F₂ الـ σ2p تحت π2p.':'من B₂ لـ N₂ الـ π2p تحت σ2p.'}`])}`}
+ box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;show()});show()};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

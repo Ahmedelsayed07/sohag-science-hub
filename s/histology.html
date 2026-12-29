@@ -1,0 +1,811 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZOOL 100 · Histology</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+/* Cytology — palette from fluorescence microscopy: DAPI blue for nuclei, GFP green, MitoTracker red. */
+:root{
+ --bg:#f3f6fa; --surface:#ffffff; --surface2:#e9eef5; --ink:#0f1b2d; --muted:#55657a; --line:#d5deea;
+ --acc:#2b56c9; --acc2:#0f8a5a; --warn:#c2410c; --ok:#14804a; --bad:#c0262d; --onacc:#ffffff;
+ --fd:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --c-cyto:#eef4fb; --c-mem:#2b56c9; --c-nuc:#7d93e8; --c-nucl:#2b3f99; --c-chrom:#4b63c9; --c-rer:#5aa7d6; --c-ribo:#1b3a6b; --c-ser:#7cc4a9; --c-golgi:#e2a23b;
+ --c-ves:#f0c674; --c-mito:#e0533d; --c-lyso:#9b59b6; --c-cent:#0f8a5a; --c-cysk:#3fb07f; --c-head:#2b56c9; --c-tail:#f2c94c; --c-chol:#e0533d; --c-prot:#9db8f2; --c-carb:#0f8a5a; --c-water:#4aa3df;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0b111b; --surface:#121a27; --surface2:#1a2433; --ink:#e7eef8; --muted:#9aabc2; --line:#263347;
+ --acc:#7ea1ff; --acc2:#41d39a; --warn:#f59e4b; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0b111b;
+ --c-cyto:#16263a; --c-mem:#7ea1ff; --c-nuc:#3e4f99; --c-nucl:#a9b8ff; --c-chrom:#8ea3f5; --c-rer:#3d84b3; --c-ribo:#cfe0ff; --c-ser:#3f8f72; --c-golgi:#d1912d;
+ --c-ves:#b98c33; --c-mito:#ec6a55; --c-lyso:#b47ad0; --c-cent:#41d39a; --c-cysk:#41d39a; --c-head:#7ea1ff; --c-tail:#bfa13a; --c-chol:#ec6a55; --c-prot:#4d66b3; --c-carb:#41d39a; --c-water:#5cb4ee; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0b111b; --surface:#121a27; --surface2:#1a2433; --ink:#e7eef8; --muted:#9aabc2; --line:#263347;
+ --acc:#7ea1ff; --acc2:#41d39a; --warn:#f59e4b; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0b111b;
+ --c-cyto:#16263a; --c-mem:#7ea1ff; --c-nuc:#3e4f99; --c-nucl:#a9b8ff; --c-chrom:#8ea3f5; --c-rer:#3d84b3; --c-ribo:#cfe0ff; --c-ser:#3f8f72; --c-golgi:#d1912d;
+ --c-ves:#b98c33; --c-mito:#ec6a55; --c-lyso:#b47ad0; --c-cent:#41d39a; --c-cysk:#41d39a; --c-head:#7ea1ff; --c-tail:#bfa13a; --c-chol:#ec6a55; --c-prot:#4d66b3; --c-carb:#41d39a; --c-water:#5cb4ee; color-scheme:dark}
+h1,h2{letter-spacing:-.025em}
+:root{--h-cell:#f3d9e4;--h-nuc:#5b3f9a;--h-bm:#c84300;--h-ct:#f6efe0;--h-col:#e7b8c8;--h-ela:#e2a23b;--h-ret:#6b5b95;--h-mus:#d9707a;--h-fat:#fff6d6;--h-myl:#f2c94c;--h-ax:#3d6fb6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--h-cell:#4a2f3c;--h-nuc:#b9a8ff;--h-bm:#ff7a2e;--h-ct:#2b2720;--h-col:#a0607a;--h-ela:#d1912d;--h-ret:#a596d6;--h-mus:#b65560;--h-fat:#4a4430;--h-myl:#bfa13a;--h-ax:#7fa8e6}}
+:root[data-theme="dark"]{--h-cell:#4a2f3c;--h-nuc:#b9a8ff;--h-bm:#ff7a2e;--h-ct:#2b2720;--h-col:#a0607a;--h-ela:#d1912d;--h-ret:#a596d6;--h-mus:#b65560;--h-fat:#4a4430;--h-myl:#bfa13a;--h-ax:#7fa8e6}
+.bwf svg{width:100%;height:auto;display:block}
+.hc{stroke:var(--line);stroke-width:1}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>window.COURSE={
+id:'his',code:'ZOOL 100 · Histology',
+kicker:['Zoology · ZOOL 100 · Part 2: Histology','علم الحيوان · ZOOL 100 · الجزء الثاني: علم الأنسجة'],
+title:['The Four Animal Tissues','الأنسجة الحيوانية الأربعة'],
+lede:['Histology studies the minute structure of tissues. Every organ is built from just four: epithelium covers and lines, connective tissue binds and supports, muscle moves, and nerve controls.','علم الأنسجة بيدرس التركيب الدقيق للأنسجة. وكل عضو مبني من أربعة بس: الطلائي بيغطي ويبطّن، والضام بيربط ويدعم، والعضلي بيحرّك، والعصبي بيتحكم.'],
+meta:[['<b>5</b> sections · notes pp. 42–61','<b>5</b> أجزاء · المذكرة ص 42–61'],['<b>1</b> epithelium builder','<b>1</b> أداة لبناء النسيج الطلائي'],['<b>20</b> quiz questions','<b>20</b> سؤال']],
+footer:['Based on the ZOOL 100 Cytology and Histology notes, Part 2: Histology.','مبني على مذكرة ZOOL 100 علم الخلية والأنسجة، الجزء الثاني: علم الأنسجة.'],
+sections:[
+{id:'intro',num:'01',short:['Overview','مقدمة'],title:['What histology studies','علم الأنسجة بيدرس إيه'],
+ intro:['Histology is the branch of anatomy that deals with the minute structure of tissues, using the light microscope and, for ultrastructure, the electron microscope.','علم الأنسجة فرع من التشريح بيدرس التركيب الدقيق للأنسجة، بالميكروسكوب الضوئي، وبالإلكتروني للتركيب الدقيق جدًا.'],
+ blocks:[
+  {t:'flow',steps:[['Fix','التثبيت'],['Embed','الطمر'],['Cut (microtome)','التقطيع (الميكروتوم)'],['Mount on a slide','التركيب على شريحة'],['Stain','الصبغ'],['Examine','الفحص']]},
+  {t:'table',head:[['Tissue','النسيج'],['Job','الوظيفة'],['Origin','الأصل']],rows:[
+   [['Epithelial','الطلائي'],['Covers surfaces, lines cavities, forms glands','بيغطي الأسطح ويبطّن التجاويف ويكوّن الغدد'],['Ectoderm, mesoderm, endoderm','الإكتوديرم والميزوديرم والإندوديرم']],
+   [['Connective','الضام'],['Binds, supports, protects, stores, transports','بيربط ويدعم ويحمي ويخزّن وينقل'],['Mesoderm','الميزوديرم']],
+   [['Muscular','العضلي'],['Contracts to produce movement','بينقبض فيعمل حركة'],['Mesoderm','الميزوديرم']],
+   [['Nervous','العصبي'],['Starts and carries nerve impulses','بيبدأ وينقل السيالات العصبية'],['Ectoderm','الإكتوديرم']]]}
+ ]},
+{id:'epi',num:'02',short:['Epithelium','الطلائي'],title:['Epithelial tissue','النسيج الطلائي'],
+ intro:['Covers body surfaces, lines cavities and organs, and forms glands. Functions: protection, absorption, secretion, filtration, excretion and sensory reception.','بيغطي أسطح الجسم ويبطّن التجاويف والأعضاء ويكوّن الغدد. وظايفه: الحماية، والامتصاص، والإفراز، والترشيح، والإخراج، والاستقبال الحسي.'],
+ blocks:[
+  {t:'list',items:[
+   ['<b>Avascular</b>: no blood vessels; gets food by diffusion from the connective tissue below.','<b>من غير أوعية دموية</b>: بياخد غذاه بالانتشار من النسيج الضام اللي تحته.'],
+   ['Cells packed tightly (tight junctions) with very little intercellular substance.','الخلايا متلاصقة (اتصالات محكمة) وبينها مادة بين خلوية قليلة جدًا.'],
+   ['Free (apical) surface may carry cilia, microvilli or flagella; the basal surface rests on the <b>basement membrane</b>: basal lamina (made by the epithelium) + reticular lamina (made by connective tissue).','السطح الحر ممكن يبقى عليه أهداب أو زغيبات أو أسواط؛ والسطح القاعدي قاعد على <b>الغشاء القاعدي</b>: الصفيحة القاعدية (من الطلائي) + الصفيحة الشبكية (من الضام).'],
+   ['Regenerates fast: the small-intestine lining is replaced about every five days.','بيتجدد بسرعة: بطانة الأمعاء الدقيقة بتتغير كل حوالي خمس أيام.']]},
+  {t:'widget',w:'epi'},
+  {t:'table',head:[['Type','النوع'],['Cells','الخلايا'],['Where','فين']],rows:[
+   [['Simple squamous','حرشفي بسيط'],['One layer, flat, flattened nucleus; diffusion and filtration','طبقة واحدة مفلطحة ونواة مفلطحة؛ انتشار وترشيح'],['Lung alveoli, capillary walls','الحويصلات الهوائية، جدر الشعيرات']],
+   [['Simple cuboidal','مكعب بسيط'],['Cubes, round central nucleus','مكعبات ونواة مستديرة في النص'],['Kidney tubules, thyroid, salivary glands, pancreas, ovary surface','أنابيب الكلى، الغدة الدرقية، الغدد اللعابية، البنكرياس، سطح المبيض']],
+   [['Simple columnar','عمادي بسيط'],['Tall, oval nucleus; often goblet cells (mucus)','طويلة ونواة بيضاوية؛ وغالبًا فيها خلايا كأسية (مخاط)'],['Stomach, small intestine, uterus','المعدة، الأمعاء الدقيقة، الرحم']],
+   [['Simple ciliated columnar','عمادي مهدب بسيط'],['Columnar with cilia','عمادي بأهداب'],['Fallopian tubes','قناتي فالوب']],
+   [['Pseudostratified ciliated columnar','عمادي مهدب كاذب التطبق'],['One layer that looks like many: ciliated cells + basal cells + goblet cells','طبقة واحدة شكلها كأنها كذا طبقة: خلايا مهدبة + قاعدية + كأسية'],['Trachea','القصبة الهوائية']],
+   [['Stratified squamous','حرشفي مطبق'],['Columnar basal layer → irregular middle → flat surface','طبقة قاعدية عمادية ← وسط غير منتظم ← سطح مفلطح'],['Skin, mouth, oesophagus, throat','الجلد، الفم، المريء، الحلق']],
+   [['Stratified columnar','عمادي مطبق'],['Surface layer columnar','الطبقة السطحية عمادية'],['Conjunctiva of the eye','ملتحمة العين']],
+   [['Transitional','انتقالي'],['Cuboidal ↔ flat as it stretches','مكعب ↔ مفلطح حسب المط'],['Urinary bladder, urethra','المثانة البولية، مجرى البول']]]},
+  {t:'note',kind:'remember',x:['Stratified epithelium is named after the shape of its <b>surface</b> layer, not the basal one.','النسيج المطبق بيتسمى على شكل الطبقة <b>السطحية</b>، مش القاعدية.']},
+  {t:'defs',items:[
+   {term:['Exocrine glands','الغدد الخارجية الإفراز'],text:['Secrete through <b>ducts</b> onto a surface or into a cavity: salivary, sweat, sebaceous, mammary, pancreatic.','بتفرز عن طريق <b>قنوات</b> على سطح أو في تجويف: اللعابية، والعرقية، والدهنية، والثديية، والبنكرياسية.']},
+   {term:['Endocrine glands','الغدد الصماء'],text:['Ductless; secrete <b>hormones</b> straight into the blood: thyroid, adrenal, pituitary.','من غير قنوات؛ بتفرز <b>هرمونات</b> في الدم على طول: الدرقية، والكظرية، والنخامية.']}]}
+ ]},
+{id:'ct',num:'03',short:['Connective','الضام'],title:['Connective tissue','النسيج الضام'],
+ intro:['The most abundant tissue, from mesoderm. Its cells sit in a non-living <b>extracellular matrix</b> = protein <b>fibres</b> + <b>ground substance</b>. Blood supply varies: cartilage none, tendons little, bone good, fat rich.','أكتر نسيج منتشر، وأصله الميزوديرم. خلاياه قاعدة في <b>مادة بين خلوية</b> غير حية = <b>ألياف</b> بروتينية + <b>مادة أساسية</b>. والإمداد الدموي بيختلف: الغضروف مفيش، والأوتار قليل، والعظم كويس، والدهن غني.'],
+ blocks:[
+  {t:'table',head:[['Fibre','الألياف'],['Look','الشكل'],['Protein · property','البروتين · الخاصية']],rows:[
+   [['Collagen (white)','الكولاجين (بيضاء)'],['Wavy, unbranched, in bundles; the most common and strongest','متموجة وغير متفرعة وفي حزم؛ الأكتر انتشارًا والأقوى'],['Collagen, made by fibroblasts · resists pulling (tendons)','كولاجين، بتصنعه الخلايا الليفية · بيقاوم الشد (الأوتار)']],
+   [['Elastic (yellow)','المرنة (صفراء)'],['Single, branched, form a network','مفردة ومتفرعة وبتعمل شبكة'],['Elastin · stretch and recoil (large arteries, external ear)','إيلاستين · بتتمط وترجع (الشرايين الكبيرة، الأذن الخارجية)']],
+   [['Reticular','الشبكية'],['Fine fibres forming a supporting net','ألياف رفيعة بتعمل شبكة دعامة'],['Fine collagen · frame of lymphoid tissue','كولاجين رفيع · هيكل النسيج الليمفاوي']]]},
+  {t:'note',kind:'fix',x:['The notes list “large arteries” with elastic <b>cartilage</b>. Large arteries contain elastic <b>fibres</b>, not cartilage; elastic cartilage is in the external ear, epiglottis and larynx.','المذكرة حاطة “الشرايين الكبيرة” مع <b>الغضروف</b> المرن. الشرايين الكبيرة فيها <b>ألياف</b> مرنة مش غضروف؛ والغضروف المرن في الأذن الخارجية ولسان المزمار والحنجرة.']},
+  {t:'p',x:['<b>Ground substance</b> is the “glue” between cells and fibres: liquid in blood, gel in cartilage, hard in bone.','<b>المادة الأساسية</b> هي “الغرا” بين الخلايا والألياف: سائلة في الدم، وجيلي في الغضروف، وصلبة في العظم.']},
+  {t:'table',head:[['Type','النوع'],['Key features','أهم الصفات'],['Where / job','فين / الوظيفة']],rows:[
+   [['Areolar (loose)','الهلل (مفكك)'],['Much ground substance, few fibres; packing and glue; water and salt reservoir','مادة أساسية كتير وألياف قليلة؛ حشو ولزق؛ مخزن ماء وأملاح'],['Binds skin to organs, fills spaces between muscles, wraps vessels and nerves','بيربط الجلد بالأعضاء، ويملا المسافات بين العضلات، ويلف الأوعية والأعصاب']],
+   [['Adipose (loose)','الدهني (مفكك)'],['Cells store fat droplets','الخلايا بتخزن نقط دهن'],['Under the skin (insulation); around kidneys, heart, eyes; energy reserve','تحت الجلد (عزل)؛ حوالين الكلى والقلب والعين؛ مخزون طاقة']],
+   [['Reticular (loose)','الشبكي (مفكك)'],['Network of reticular fibres','شبكة ألياف شبكية'],['Lymphoid organs','الأعضاء الليمفاوية']],
+   [['Dense','الكثيف'],['Many tightly woven collagen fibres, little ground substance','ألياف كولاجين كتير متشابكة بإحكام ومادة أساسية قليلة'],['Tendons (muscle → bone), ligaments (bone → bone), dermis','الأوتار (عضلة ← عظمة)، والأربطة (عظمة ← عظمة)، والأدمة']],
+   [['Bone','العظم'],['Osteocytes in lacunae; lamellae in rings form the <b>osteon</b>; hard from mineral salts, not brittle thanks to collagen','خلايا عظمية في فجوات؛ صفائح في دواير بتكوّن <b>الأوستيون</b>؛ صلب من الأملاح المعدنية، ومش هش بسبب الكولاجين'],['Support, protection (skull, ribs), muscle attachment, Ca and P store; marrow makes blood cells','دعامة، حماية (الجمجمة والضلوع)، تثبيت العضلات، مخزن كالسيوم وفوسفات؛ والنخاع بيصنع خلايا الدم']],
+   [['Hyaline cartilage','الغضروف الزجاجي'],['Chondrocytes in lacunae; no visible fibres; the most abundant','خلايا غضروفية في فجوات؛ من غير ألياف ظاهرة؛ الأكتر انتشارًا'],['Rib–sternum joints, larynx, trachea, nose, joint surfaces','مفاصل الضلوع مع القص، الحنجرة، القصبة الهوائية، الأنف، أسطح المفاصل']],
+   [['Elastic cartilage','الغضروف المرن'],['Elastic fibres; most flexible','ألياف مرنة؛ الأكتر مرونة'],['External ear, epiglottis','الأذن الخارجية، لسان المزمار']],
+   [['Fibrocartilage','الغضروف الليفي'],['Collagen fibres; cushions','ألياف كولاجين؛ وسائد'],['Discs between vertebrae, knee joint','الأقراص بين الفقرات، مفصل الركبة']],
+   [['Blood','الدم'],['Liquid matrix: plasma; “fibres” are soluble proteins seen in clotting','مادة سائلة: البلازما؛ و“الألياف” بروتينات ذائبة بتبان وقت التجلط'],['RBCs carry O₂ and some CO₂; WBCs fight infection; platelets clot; transport and heat distribution','الكرات الحمرا بتنقل O₂ وشوية CO₂؛ والبيضا بتقاوم العدوى؛ والصفائح بتجلط؛ ونقل وتوزيع حرارة']]]}
+ ]},
+{id:'mus',num:'04',short:['Muscle','العضلي'],title:['Muscle tissue','النسيج العضلي'],
+ intro:['Highly cellular, well supplied with blood, and able to contract.','كثير الخلايا، وإمداده الدموي كويس، وبيقدر ينقبض.'],
+ blocks:[
+  {t:'table',head:[['','',],['Skeletal','الهيكلي'],['Smooth','الأملس'],['Cardiac','القلبي']],rows:[
+   [['Striations','التخطيط'],['Striated','مخطط'],['None','غير مخطط'],['Striated','مخطط']],
+   [['Control','التحكم'],['Voluntary','إرادي'],['Involuntary','لا إرادي'],['Involuntary','لا إرادي']],
+   [['Cells','الخلايا'],['Long cylinders','أسطوانات طويلة'],['Spindle-shaped','مغزلية'],['Branched, joined by <b>intercalated discs</b>','متفرعة ومتصلة بـ<b>أقراص بينية</b>']],
+   [['Where','فين'],['Attached to bones','متصل بالعظام'],['Walls of vessels (not capillaries), bronchioles, stomach, intestine, uterus, bladder','جدر الأوعية (مش الشعيرات)، والشعيبات الهوائية، والمعدة، والأمعاء، والرحم، والمثانة'],['Heart wall only','جدار القلب بس']],
+   [['Job','الوظيفة'],['Moves limbs, face, chewing, breathing, speech','بيحرك الأطراف والوش والمضغ والتنفس والكلام'],['Propels contents; narrows vessels and airways','بيدفع المحتويات؛ ويضيّق الأوعية والممرات الهوائية'],['Pumps blood; discs conduct impulses fast','بيضخ الدم؛ والأقراص بتوصل السيال بسرعة']]]}
+ ]},
+{id:'ner',num:'05',short:['Nervous','العصبي'],title:['Nervous tissue','النسيج العصبي'],
+ intro:['Makes the brain, spinal cord and nerves; develops from ectoderm. Three components: <b>neurons</b>, <b>neuroglia</b> and <b>neurosecretory cells</b> (release chemicals from axons into blood).','بيكوّن المخ والحبل الشوكي والأعصاب؛ وأصله الإكتوديرم. تلات مكونات: <b>الخلايا العصبية</b>، و<b>الخلايا الدبقية</b>، و<b>الخلايا العصبية الإفرازية</b> (بتطلع مواد من المحاور للدم).'],
+ blocks:[
+  {t:'defs',items:[
+   {term:['Cell body','جسم الخلية'],text:['Large nucleus with a prominent nucleolus; <b>Nissl bodies</b> (RER + ribosomes, protein synthesis); neurofilaments and neurotubules.','نواة كبيرة ونوية واضحة؛ <b>أجسام نسل</b> (شبكة خشنة + ريبوسومات، تصنيع بروتين)؛ وخيوط وأنيبيبات عصبية.']},
+   {term:['Dendrites','الزوائد الشجيرية'],text:['Many short branched processes that <b>receive</b> and carry impulses <b>toward</b> the cell body.','زوائد قصيرة متفرعة كتير بـ<b>تستقبل</b> وتنقل السيال <b>ناحية</b> جسم الخلية.']},
+   {term:['Axon','المحور'],text:['One long process carrying impulses <b>away</b> from the cell body; wrapped in a <b>myelin sheath</b> made by Schwann cells (PNS) or oligodendrocytes (CNS).','زائدة واحدة طويلة بتنقل السيال <b>بعيد</b> عن جسم الخلية؛ وملفوفة بـ<b>غمد ميليني</b> بتعمله خلايا شوان (الجهاز الطرفي) أو الخلايا قليلة التغصن (الجهاز المركزي).']},
+   {term:['Neuroglia','الخلايا الدبقية'],text:['Do not conduct impulses but are essential: form myelin, eat debris (phagocytic), feed neurons by linking them to blood vessels.','مابتوصلش سيالات بس ضرورية: بتعمل الميلين، وبتلتهم المخلفات، وبتغذي الخلايا العصبية بربطها بالأوعية الدموية.']}]},
+  {t:'table',head:[['Neuron','الخلية العصبية'],['Processes','الزوائد'],['Example','مثال']],rows:[
+   [['Unipolar','أحادية القطب'],['One process','زائدة واحدة'],['Sensory neurons of the PNS','الخلايا الحسية في الجهاز الطرفي']],
+   [['Bipolar','ثنائية القطب'],['One dendrite + one axon','زائدة شجيرية + محور'],['Retina, cochlea, smell receptors','الشبكية، القوقعة، مستقبلات الشم']],
+   [['Multipolar','متعددة الأقطاب'],['Many dendrites, one axon','زوائد شجيرية كتير ومحور واحد'],['Brain and spinal cord','المخ والحبل الشوكي']]]}
+ ]}
+],
+quiz:[
+ {q:['The correct order of slide preparation is:','الترتيب الصح لتحضير الشريحة:'],o:[['Stain → fix → cut','صبغ ← تثبيت ← تقطيع'],['Fix → embed → cut → mount → stain','تثبيت ← طمر ← تقطيع ← تركيب ← صبغ'],['Cut → fix → stain','تقطيع ← تثبيت ← صبغ'],['Embed → fix → stain','طمر ← تثبيت ← صبغ']],a:1,w:['Then examine under the microscope.','وبعدين الفحص بالميكروسكوب.']},
+ {q:['Epithelium gets its nutrients by:','الطلائي بياخد غذاه عن طريق:'],o:[['Its own capillaries','شعيراته الخاصة'],['Diffusion from the connective tissue below','الانتشار من الضام اللي تحته'],['Nerves','الأعصاب'],['The basement membrane cells','خلايا الغشاء القاعدي']],a:1,w:['Epithelium is avascular.','الطلائي من غير أوعية دموية.']},
+ {q:['The basal lamina is secreted by:','الصفيحة القاعدية بيفرزها:'],o:[['Epithelial cells','الخلايا الطلائية'],['Fibroblasts','الخلايا الليفية'],['Osteocytes','الخلايا العظمية'],['Blood','الدم']],a:0,w:['The reticular lamina comes from the connective tissue.','الصفيحة الشبكية جاية من الضام.']},
+ {q:['Lung alveoli and capillary walls are lined by:','الحويصلات الهوائية وجدر الشعيرات مبطنة بـ:'],o:[['Simple cuboidal','مكعب بسيط'],['Simple squamous','حرشفي بسيط'],['Stratified squamous','حرشفي مطبق'],['Transitional','انتقالي']],a:1,w:['Thin cells allow diffusion and filtration.','الخلايا الرفيعة بتسمح بالانتشار والترشيح.']},
+ {q:['Kidney tubules and the thyroid are lined by:','أنابيب الكلى والغدة الدرقية مبطنة بـ:'],o:[['Simple cuboidal','مكعب بسيط'],['Simple columnar','عمادي بسيط'],['Pseudostratified','كاذب التطبق'],['Stratified columnar','عمادي مطبق']],a:0,w:['Cube-shaped cells with a round central nucleus.','خلايا مكعبة ونواة مستديرة في النص.']},
+ {q:['The trachea is lined by:','القصبة الهوائية مبطنة بـ:'],o:[['Simple squamous','حرشفي بسيط'],['Pseudostratified ciliated columnar','عمادي مهدب كاذب التطبق'],['Transitional','انتقالي'],['Stratified squamous','حرشفي مطبق']],a:1,w:['With goblet cells.','مع خلايا كأسية.']},
+ {q:['The urinary bladder is lined by:','المثانة مبطنة بـ:'],o:[['Transitional epithelium','نسيج انتقالي'],['Simple columnar','عمادي بسيط'],['Simple cuboidal','مكعب بسيط'],['Ciliated columnar','عمادي مهدب']],a:0,w:['It changes shape as it stretches.','بيغير شكله لما يتمط.']},
+ {q:['Stratified epithelium is named after:','النسيج المطبق بيتسمى على حسب:'],o:[['Its basal layer','الطبقة القاعدية'],['Its surface layer','الطبقة السطحية'],['Its thickness','سمكه'],['Its location','مكانه']],a:1,w:['E.g. stratified squamous has flat surface cells.','مثلًا الحرشفي المطبق خلاياه السطحية مفلطحة.']},
+ {q:['Which is an endocrine gland?','أي غدة صماء؟'],o:[['Salivary','اللعابية'],['Sweat','العرقية'],['Thyroid','الدرقية'],['Sebaceous','الدهنية']],a:2,w:['Endocrine glands are ductless and secrete hormones into blood.','الغدد الصماء من غير قنوات وبتفرز هرمونات في الدم.']},
+ {q:['Connective tissue develops from:','النسيج الضام أصله:'],o:[['Ectoderm','الإكتوديرم'],['Mesoderm','الميزوديرم'],['Endoderm','الإندوديرم'],['All three','التلاتة']],a:1,w:['Epithelium comes from all three layers.','الطلائي هو اللي من التلات طبقات.']},
+ {q:['The strongest and most abundant fibre is:','أقوى وأكتر ألياف انتشارًا:'],o:[['Elastic','المرنة'],['Reticular','الشبكية'],['Collagen','الكولاجين'],['Myelin','الميلين']],a:2,w:['White, wavy, in bundles; resists pulling.','بيضاء ومتموجة وفي حزم؛ بتقاوم الشد.']},
+ {q:['Yellow, branched fibres made of elastin are:','الألياف الصفراء المتفرعة من الإيلاستين:'],o:[['Collagen','كولاجين'],['Elastic','مرنة'],['Reticular','شبكية'],['Muscle','عضلية']],a:1,w:['They stretch and recoil.','بتتمط وترجع.']},
+ {q:['Ligaments connect:','الأربطة بتوصل:'],o:[['Muscle to bone','عضلة بعظمة'],['Bone to bone','عظمة بعظمة'],['Skin to muscle','جلد بعضلة'],['Nerve to muscle','عصب بعضلة']],a:1,w:['Tendons connect muscle to bone; both are dense CT.','الأوتار بتوصل العضلة بالعظمة؛ والاتنين ضام كثيف.']},
+ {q:['The structural unit of compact bone is the:','وحدة بناء العظم المصمت:'],o:[['Lacuna','الفجوة'],['Osteon','الأوستيون'],['Chondrocyte','الخلية الغضروفية'],['Lamella only','الصفيحة بس']],a:1,w:['Concentric lamellae around osteocytes in lacunae.','صفائح متحدة المركز حوالين خلايا عظمية في فجوات.']},
+ {q:['Without collagen, bone would be:','من غير كولاجين العظم هيبقى:'],o:[['Soft as rubber','طري زي المطاط'],['Brittle like chalk','هش زي الطباشير'],['Elastic','مرن'],['Unchanged','زي ما هو']],a:1,w:['Minerals give hardness, collagen prevents brittleness.','الأملاح بتدّي الصلابة، والكولاجين بيمنع الهشاشة.']},
+ {q:['Discs between vertebrae are made of:','الأقراص بين الفقرات مكونة من:'],o:[['Hyaline cartilage','غضروف زجاجي'],['Elastic cartilage','غضروف مرن'],['Fibrocartilage','غضروف ليفي'],['Bone','عظم']],a:2,w:['Collagen fibres make cushions.','ألياف الكولاجين بتعمل وسائد.']},
+ {q:['Intercalated discs are found in:','الأقراص البينية موجودة في:'],o:[['Skeletal muscle','العضلات الهيكلية'],['Smooth muscle','العضلات الملساء'],['Cardiac muscle','عضلة القلب'],['Nerves','الأعصاب']],a:2,w:['They conduct impulses rapidly through the heart.','بتوصل السيال بسرعة في القلب.']},
+ {q:['Striated and involuntary describes:','مخطط ولا إرادي ده وصف:'],o:[['Skeletal muscle','العضلات الهيكلية'],['Smooth muscle','العضلات الملساء'],['Cardiac muscle','عضلة القلب'],['Tendon','الوتر']],a:2,w:['Skeletal is striated and voluntary; smooth is non-striated and involuntary.','الهيكلي مخطط وإرادي؛ والأملس غير مخطط ولا إرادي.']},
+ {q:['Myelin in the CNS is made by:','الميلين في الجهاز المركزي بتعمله:'],o:[['Schwann cells','خلايا شوان'],['Oligodendrocytes','الخلايا قليلة التغصن'],['Nissl bodies','أجسام نسل'],['Fibroblasts','الخلايا الليفية']],a:1,w:['Schwann cells do it in the PNS.','خلايا شوان بتعمله في الجهاز الطرفي.']},
+ {q:['Neurons of the retina and cochlea are:','خلايا الشبكية والقوقعة العصبية:'],o:[['Unipolar','أحادية القطب'],['Bipolar','ثنائية القطب'],['Multipolar','متعددة الأقطاب'],['Neuroglia','دبقية']],a:1,w:['One dendrite and one axon.','زائدة شجيرية واحدة ومحور واحد.']}
+]};
+window.FIG={};window.W={};
+const K=()=>window.KIT;
+W.epi=(box)=>{const {D,BI2}=K();
+ const T={'simple-squamous':[['Simple squamous','حرشفي بسيط'],['Alveoli, capillaries: diffusion, filtration','الحويصلات الهوائية والشعيرات: انتشار وترشيح']],'simple-cuboidal':[['Simple cuboidal','مكعب بسيط'],['Kidney tubules, thyroid, glands: secretion, absorption','أنابيب الكلى والدرقية والغدد: إفراز وامتصاص']],'simple-columnar':[['Simple columnar','عمادي بسيط'],['Stomach, intestine, uterus: absorption, mucus (goblet cells)','المعدة والأمعاء والرحم: امتصاص ومخاط (خلايا كأسية)']],
+  'strat-squamous':[['Stratified squamous','حرشفي مطبق'],['Skin, mouth, oesophagus: protection','الجلد والفم والمريء: حماية']],'strat-cuboidal':[['Stratified cuboidal','مكعب مطبق'],['Not in the notes: ducts of sweat glands','مش في المذكرة: قنوات الغدد العرقية']],'strat-columnar':[['Stratified columnar','عمادي مطبق'],['Conjunctiva of the eye','ملتحمة العين']],
+  'pseudo-columnar':[['Pseudostratified ciliated columnar','عمادي مهدب كاذب التطبق'],['Trachea: one layer, nuclei at different levels, cilia + goblet cells','القصبة الهوائية: طبقة واحدة والأنوية في مستويات مختلفة، أهداب + خلايا كأسية']],'trans-x':[['Transitional','انتقالي'],['Urinary bladder: cells flatten when stretched','المثانة: الخلايا بتتفلطح لما تتمط']]};
+ let L='simple',S='squamous';
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Build an epithelium: pick layers and shape','ابني نسيج طلائي: اختار الطبقات والشكل'])}</p><div class="seg" data-g="L">${[['simple',['Simple','بسيط']],['strat',['Stratified','مطبق']],['pseudo',['Pseudostratified','كاذب التطبق']],['trans',['Transitional','انتقالي']]].map(([k,t])=>`<button type="button" data-v="${k}">${D(t)}</button>`).join('')}</div><div class="seg" data-g="S" style="margin-top:6px">${[['squamous',['Squamous','حرشفي']],['cuboidal',['Cuboidal','مكعب']],['columnar',['Columnar','عمادي']]].map(([k,t])=>`<button type="button" data-v="${k}">${D(t)}</button>`).join('')}</div><div class="grid2"><div class="bwf"><svg viewBox="0 0 360 200" role="img" aria-label="Epithelium"></svg></div><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ const cell=(x,y,w,h,nx,ny,nr,ry)=>`<rect class="hc" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="var(--h-cell)"/><ellipse cx="${nx}" cy="${ny}" rx="${nr}" ry="${ry}" fill="var(--h-nuc)"/>`;
+ function draw(){const key=L==='pseudo'?'pseudo-columnar':L==='trans'?'trans-x':L+'-'+S;const base=170;let h=`<rect x="0" y="${base+6}" width="360" height="24" fill="var(--h-ct)"/><rect x="0" y="${base}" width="360" height="6" fill="var(--h-bm)"/><text x="6" y="196" class="tx">connective tissue</text>`;
+  const shp={squamous:[40,12],cuboidal:[30,30],columnar:[22,62]};
+  if(L==='simple'){const [w,hh]=shp[S];for(let x=0;x<360;x+=w)h+=cell(x,base-hh,w,hh,x+w/2,base-hh/2,S==='squamous'?10:S==='cuboidal'?7:5,S==='squamous'?3:S==='cuboidal'?7:10);if(S==='columnar')h+=`<ellipse cx="121" cy="${base-40}" rx="9" ry="16" fill="var(--surface)" stroke="var(--line)"/>`}
+  else if(L==='strat'){let y=base;for(let r=0;r<5;r++){const top=r===4,[w,hh]=top?shp[S]:r===0?[20,24]:[26,18];y-=hh;for(let x=(r%2)*w/2-w/2;x<360;x+=w)h+=cell(x,y,w,hh,x+w/2,y+hh/2,top&&S==='squamous'?9:5,top&&S==='squamous'?2.5:5)}}
+  else if(L==='pseudo'){for(let x=0;x<360;x+=24){h+=cell(x,base-90,24,90,x+12,base-30-((x/24)%3)*18,5,9);for(let c=0;c<5;c++)h+=`<line x1="${x+3+c*4.5}" y1="${base-90}" x2="${x+3+c*4.5}" y2="${base-104}" stroke="var(--h-nuc)" stroke-width="1.2"/>`}h+=`<ellipse cx="108" cy="${base-60}" rx="9" ry="22" fill="var(--surface)" stroke="var(--line)"/>`}
+  else{let y=base;for(let r=0;r<4;r++){const top=r===3,w=top?44:30,hh=top?26:22;y-=hh;for(let x=(r%2)*w/2-w/2;x<360;x+=w)h+=cell(x,y,w,hh,x+w/2,y+hh/2,top?9:6,top?7:6)}h+=`<text x="230" y="20" class="tx">umbrella cells on top</text>`}
+  svg.innerHTML=h;out.innerHTML=`<div class="big">${D(T[key][0])}</div>${BI2(T[key][1])}`;
+  box.querySelectorAll('[data-g="L"] button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===L));box.querySelectorAll('[data-g="S"] button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===S);b.disabled=L==='pseudo'||L==='trans'})}
+ box.querySelectorAll('[data-g="L"] button').forEach(b=>b.onclick=()=>{L=b.dataset.v;draw()});box.querySelectorAll('[data-g="S"] button').forEach(b=>b.onclick=()=>{S=b.dataset.v;draw()});draw()};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

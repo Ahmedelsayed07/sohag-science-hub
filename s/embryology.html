@@ -1,0 +1,1050 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZOOL 100 · Embryology</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+/* Embryology — palette from the H&E stain used on every embryo slide: eosin pink, hematoxylin violet. */
+:root{
+ --bg:#f8f5f8; --surface:#ffffff; --surface2:#f1eaf2; --ink:#25152f; --muted:#6c5a74; --line:#e3d7e6;
+ --acc:#a42f5c; --acc2:#4b3d9c; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#ffffff;
+ --fd:"Gloock",Georgia,"Times New Roman",serif; --fdw:400; --fda:"Noto Naskh Arabic","Amiri",serif; --fdaw:700;
+ --c-sperm:#4b3d9c; --c-egg:#a42f5c; --c-yolk:#e9b949; --c-yolk2:#d9962b; --c-cyto:#f6e7ef; --c-nuc:#6d5bb5; --c-acro:#e06c96;
+ --c-mito:#d9772f; --c-tail:#7b6fbf; --c-cent:#25152f; --c-follicle:#f2b8cc; --c-zona:#fbe9f0; --c-shell:#efe3cf; --c-alb:#eef4fb; --c-pb:#c9b6d6;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#140d18; --surface:#1d1422; --surface2:#271c2e; --ink:#f3e9f5; --muted:#b5a3bb; --line:#3a2b41;
+ --acc:#f27ba7; --acc2:#aa9cf2; --warn:#f2a54d; --ok:#5fd08e; --bad:#ff8a80; --onacc:#140d18;
+ --c-sperm:#aa9cf2; --c-egg:#f27ba7; --c-yolk:#d8a83a; --c-yolk2:#b97f22; --c-cyto:#3b2533; --c-nuc:#8f7ee0; --c-acro:#e06c96;
+ --c-mito:#e08a45; --c-tail:#8f84d8; --c-cent:#f3e9f5; --c-follicle:#7c3b55; --c-zona:#4a2a3a; --c-shell:#4c4234; --c-alb:#22303d; --c-pb:#5b4a68; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#140d18; --surface:#1d1422; --surface2:#271c2e; --ink:#f3e9f5; --muted:#b5a3bb; --line:#3a2b41;
+ --acc:#f27ba7; --acc2:#aa9cf2; --warn:#f2a54d; --ok:#5fd08e; --bad:#ff8a80; --onacc:#140d18;
+ --c-sperm:#aa9cf2; --c-egg:#f27ba7; --c-yolk:#d8a83a; --c-yolk2:#b97f22; --c-cyto:#3b2533; --c-nuc:#8f7ee0; --c-acro:#e06c96;
+ --c-mito:#e08a45; --c-tail:#8f84d8; --c-cent:#f3e9f5; --c-follicle:#7c3b55; --c-zona:#4a2a3a; --c-shell:#4c4234; --c-alb:#22303d; --c-pb:#5b4a68; color-scheme:dark}
+html.print h1{font-size:44pt}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>window.COURSE={
+id:'emb',code:'ZOOL 100 · EMBRYOLOGY',
+kicker:['Zoology · ZOOL 100 · Lecture 1 · Faculty of Science, Sohag University','علم الحيوان · ZOOL 100 · المحاضرة الأولى · كلية العلوم، جامعة سوهاج'],
+title:['An Introduction to Embryology','مقدمة في علم الأجنة'],
+lede:['Every animal starts as one cell. This lecture follows that cell back one step: how the sperm and the egg are made, what each one looks like, and why the amount of yolk in an egg decides so much of what happens next.',
+      'كل حيوان بيبدأ من خلية واحدة. المحاضرة دي بترجع خطوة لورا: إزاي بيتكوّن الحيوان المنوي والبويضة، شكل كل واحد منهم إيه، وليه كمية المح في البويضة بتحدد حاجات كتير هتحصل بعد كده.'],
+meta:[['<b>7</b> sections','<b>7</b> أجزاء'],['<b>5</b> interactive models','<b>5</b> نماذج تفاعلية'],['<b>22</b> quiz questions, many from the lecture itself','<b>22</b> سؤال، كثير منها من أسئلة المحاضرة نفسها']],
+howto:['Each section opens with the idea in plain words, then the details your exam asks for. Questions marked LECTURE are taken from the lecture slides. Diagrams are numbered: cover the legend and name each number before you check.',
+       'كل جزء بيبدأ بالفكرة بكلام بسيط، وبعدها التفاصيل اللي بتيجي في الامتحان. الأسئلة المكتوب جنبها LECTURE مأخوذة من شرائح المحاضرة. الرسومات مرقمة: غطِّ جدول الأسماء وحاول تسمّي كل رقم قبل ما تراجع.'],
+footer:['Based on the ZOOL 100 lecture “An introduction to Embryology”, Lecture 1. Diagrams are simplified schematics drawn for study.','مبني على محاضرة ZOOL 100 «مقدمة في علم الأجنة»، المحاضرة الأولى. الرسومات مبسطة ومرسومة لأغراض المذاكرة.'],
+sections:[
+/* ================= 01 ================= */
+{id:'what',num:'01',short:['Basics','الأساسيات'],title:['What embryology studies','علم الأجنة بيدرس إيه؟'],
+ intro:['The word comes from Greek: <i>embryon</i>, “the unborn”, and <i>-logia</i>, “study”. So embryology is the branch of animal biology that studies embryos and how they develop.',
+        'الكلمة أصلها يوناني: <i>embryon</i> يعني «الجنين اللي لسه ما اتولدش»، و<i>-logia</i> يعني «دراسة». يبقى علم الأجنة هو فرع من بيولوجيا الحيوان بيدرس الأجنة وتطورها.'],
+ blocks:[
+  {t:'defs',items:[
+    {term:['Embryology','علم الأجنة (Embryology)'],text:['Explains what happens to a fertilized egg while the embryo develops. Its main concern is the unborn embryo.','بيشرح اللي بيحصل للبويضة المخصبة أثناء تكوين الجنين. اهتمامه الأساسي هو الجنين قبل الولادة.']},
+    {term:['Developmental biology','بيولوجيا التطور (Developmental biology)'],text:['Covers all the development in an organism, from the embryo all the way to adulthood (البلوغ).','بيغطي كل مراحل التطور في الكائن، من الجنين لحد مرحلة البلوغ.']}]},
+  {t:'note',kind:'key',x:['Embryology stops at birth. Developmental biology keeps going until the animal is an adult. Embryology is one part of developmental biology.','علم الأجنة بيقف عند الولادة. بيولوجيا التطور بتكمل لحد ما الحيوان يبقى بالغ. يعني علم الأجنة جزء من بيولوجيا التطور.']},
+  {t:'h',x:['The life span of an animal','دورة حياة الحيوان']},
+  {t:'p',x:['The whole life span is divided into two phases. In most mammals the first phase, before birth, is split again into three periods. Tap each part of the timeline.','دورة الحياة كلها بتنقسم لمرحلتين. وفي معظم الثدييات المرحلة الأولى (قبل الولادة) بتنقسم كمان لثلاث فترات. اضغط على كل جزء في الخط الزمني.']},
+  {t:'widget',w:'lifespan'},
+  {t:'note',kind:'remember',x:['“Divided into three periods in <b>most</b> mammals”. The lecture asks this exact wording, so watch for “all” or “some” in the options.','«تنقسم لثلاث فترات في <b>معظم</b> الثدييات». المحاضرة بتسأل على الكلمة دي بالظبط، فخلي بالك من «كل» أو «بعض» في الاختيارات.']},
+  {t:'h',x:['Why embryology matters','أهمية علم الأجنة']},
+  {t:'list',items:[
+    ['It explains normal body structure and where malformations (أصل التشوه) and disease conditions come from.','بيفسر التركيب الطبيعي للجسم، وأصل التشوهات والحالات المرضية.'],
+    ['Drug makers need it, for example for fertility and infertility drugs.','شركات الأدوية محتاجاه، زي أدوية الخصوبة وعلاج العقم.'],
+    ['Pesticide makers use it: the goal is to stop the reproductive cycle of the pest.','شركات المبيدات بتعتمد عليه، والهدف إيقاف دورة تكاثر الآفة.'],
+    ['It helps increase breeding of endangered species.','بيساعد في زيادة تكاثر الأنواع المهددة بالانقراض.']]}
+ ]},
+/* ================= 02 ================= */
+{id:'steps',num:'02',short:['Stages','المراحل'],title:['The basic stages of development','المفاهيم الأساسية لعملية التكوين'],
+ intro:['After sexual reproduction, an animal passes through the same ordered steps. This lecture covers the first step in detail; the rest come in the next lectures.',
+        'بعد التكاثر الجنسي، الحيوان بيمر بنفس الخطوات بالترتيب. المحاضرة دي بتشرح الخطوة الأولى بالتفصيل، والباقي في المحاضرات الجاية.'],
+ blocks:[
+  {t:'flow',steps:[['Gametogenesis','تكوين الأمشاج'],['Fertilization','الإخصاب (التلقيح)'],['Cleavage (segmentation)','التفلج (الانقسام)'],['Blastula','تكوين البلاستولا'],['Gastrulation','التبطين'],['Neurulation & organ formation','تكوين الطور العصبي والأعضاء']]},
+  {t:'note',kind:'tip',x:['Learn the order as a story: make the cells (gametes) → join them (fertilization) → divide (cleavage) → hollow ball (blastula) → three layers (gastrulation) → nervous system and organs.','احفظ الترتيب كأنه حكاية: نكوّن الخلايا (الأمشاج) ← ندمجهم (الإخصاب) ← تنقسم (التفلج) ← كرة مجوفة (البلاستولا) ← ثلاث طبقات (التبطين) ← جهاز عصبي وأعضاء.']}
+ ]},
+/* ================= 03 ================= */
+{id:'gameto',num:'03',short:['Gametogenesis','تكوين الأمشاج'],title:['Gametogenesis: making sex cells','تكوين الأمشاج'],
+ intro:['Gametogenesis is the process that produces the male and female gametes (sperms and ova) in the gonads: the testes and the ovaries.',
+        'تكوين الأمشاج هو العملية اللي بتنتج الأمشاج المذكرة والمؤنثة (الحيوانات المنوية والبويضات) في الغدد التناسلية: الخصيتين والمبيضين.'],
+ blocks:[
+  {t:'p',x:['It also halves the chromosome number. Gametes are <b>haploid (n)</b>, so they differ from every other body cell (somatic cell), which is <b>diploid (2n)</b>.','وكمان بتختزل عدد الكروموسومات للنص. الأمشاج <b>أحادية المجموعة (n)</b>، فبتختلف عن كل خلايا الجسم التانية (الخلايا الجسدية) اللي هي <b>ثنائية المجموعة (2n)</b>.']},
+  {t:'widget',w:'ploidy'},
+  {t:'h',x:['Why it matters','أهمية تكوين الأمشاج']},
+  {t:'list',items:[
+    ['It keeps the chromosome number constant from one generation to the next: n + n gives back 2n in the zygote.','بتحافظ على عدد الكروموسومات ثابت من جيل للتاني: n + n بترجّع 2n في الزيجوت.'],
+    ['It passes genetic traits from parents to offspring.','بتنقل الصفات الوراثية من الآباء والأمهات للأبناء.']]},
+  {t:'h',x:['Two processes, the same three phases','عمليتين، بنفس المراحل الثلاث']},
+  {t:'p',x:['Gametogenesis includes <span class="term">spermatogenesis</span> (making sperm) and <span class="term">oogenesis</span> (making ova). Both pass through similar phases in the same order: <b>multiplication → growth → maturation</b>. Sperm and ovum are highly specialized sex cells.','تكوين الأمشاج بيشمل <span class="term">تكوين الحيوانات المنوية</span> و<span class="term">تكوين البويضات</span>. الاتنين بيمروا بمراحل متشابهة بنفس الترتيب: <b>التكاثر ← النمو ← النضج</b>. والحيوان المنوي والبويضة خلايا جنسية متخصصة جدًا.']},
+  {t:'widget',w:'lineage'},
+  {t:'note',kind:'remember',x:['Revise meiosis and the structure of the testis and ovary before this lecture. Gametogenesis is meiosis happening inside those organs.','راجع الانقسام الميوزي (الاختزالي) وتركيب الخصية والمبيض قبل المحاضرة دي. تكوين الأمشاج هو الانقسام الميوزي وهو بيحصل جوه الأعضاء دي.']}
+ ]},
+/* ================= 04 ================= */
+{id:'sperm',num:'04',short:['Spermatogenesis','الحيوانات المنوية'],title:['Spermatogenesis','تكوين الحيوانات المنوية'],
+ intro:['Spermatogenesis forms spermatids and then spermatozoa through a series of mitotic and meiotic divisions. It begins after puberty and continues throughout life.',
+        'تكوين الحيوانات المنوية بيكوّن الطلائع المنوية (spermatids) ثم الحيوانات المنوية، من خلال سلسلة انقسامات ميتوزية وميوزية. بيبدأ بعد البلوغ ويستمر طول الحياة.'],
+ blocks:[
+  {t:'note',kind:'key',x:['Sperm are made all the time, but not every area of the testis makes sperm at the same moment.','الحيوانات المنوية بتتكون باستمرار، لكن مش كل مناطق الخصية بتكوّنها في نفس الوقت.']},
+  {t:'h',x:['Where it happens','بيحصل فين؟']},
+  {t:'list',items:[
+    ['In the <b>seminiferous tubules</b> of the testes.','في <b>الأنيبيبات المنوية</b> في الخصيتين.'],
+    ['The tubules are lined by <b>germinal epithelium</b>, made mostly of cuboidal primordial germ cells (PGCs).','الأنيبيبات مبطنة بـ<b>طلائية جرثومية</b>، معظمها خلايا جرثومية بدائية مكعبة (PGCs).'],
+    ['It also contains tall somatic <b>Sertoli cells</b> (nurse cells). One end sits on the basement membrane and the other reaches the lumen; they protect and feed the developing cells.','وفيها كمان خلايا جسدية طويلة اسمها <b>خلايا سيرتولي</b> (الخلايا المرضعة). طرفها على الغشاء القاعدي والطرف التاني واصل للتجويف، وبتحمي وتغذي الخلايا اللي بتتكوّن.']]},
+  {t:'h',x:['The three phases','المراحل الثلاث']},
+  {t:'table',head:[['Phase','المرحلة'],['What happens','اللي بيحصل'],['Result','الناتج']],rows:[
+    [['Multiplication','التكاثر'],['At sexual maturity, primordial germ cells (stem cells) divide many times by <b>mitosis</b>. Half the spermatogonia stay as stem cells (<b>Type A</b>); the rest go on to form sperm (<b>Type B</b>).','عند النضج الجنسي، الخلايا الجرثومية البدائية (الجذعية) بتنقسم مرات كتير <b>ميتوزيًا</b>. نص أمهات المني بيفضل خلايا جذعية (<b>نوع A</b>)، والباقي بيكمل لتكوين الحيوانات المنوية (<b>نوع B</b>).'],['Spermatogonia (2n)','أمهات المني (2n)']],
+    [['Growth','النمو'],['Type B spermatogonia move toward Sertoli cells, take in nourishment and grow larger.','أمهات المني نوع B بتتحرك ناحية خلايا سيرتولي، وتتغذى وتكبر في الحجم.'],['Primary spermatocyte (2n)','خلية منوية ابتدائية (2n)']],
+    [['Maturation: meiosis I','النضج: الانقسام الميوزي الأول'],['After a rest, primary spermatocytes move toward the lumen. The first division is <b>reductional</b>.','بعد فترة راحة، الخلايا المنوية الابتدائية بتتحرك ناحية التجويف. الانقسام الأول <b>اختزالي</b>.'],['2 secondary spermatocytes (n)','2 خلية منوية ثانوية (n)']],
+    [['Maturation: meiosis II','النضج: الانقسام الميوزي الثاني'],['Both secondary spermatocytes divide again quickly. This second division is <b>equational</b>, like mitosis. Forming spermatids this way is called <b>spermatidogenesis</b>.','الخليتين الثانويتين بينقسموا تاني بسرعة. الانقسام الثاني <b>متساوٍ</b> زي الميتوزي. وتكوين الطلائع المنوية بالطريقة دي اسمه <b>spermatidogenesis</b>.'],['4 spermatids (n)','4 طلائع منوية (n)']],
+    [['Differentiation (spermiogenesis)','التمايز (التحول النطفي)'],['Each round spermatid changes shape into a sperm with a head, neck and tail. <b>No cell division.</b>','كل طليعة منوية كروية بتتغير لشكل حيوان منوي له رأس وعنق وذيل. <b>بدون أي انقسام.</b>'],['4 spermatozoa (n)','4 حيوانات منوية (n)']]]},
+  {t:'note',kind:'fix',x:['The slides call meiosis II “an ordinary mitotic division”. It is still meiosis; it is called equational because, like mitosis, it separates sister chromatids without halving the chromosome number again.','الشرائح بتقول إن الانقسام الميوزي الثاني «انقسام ميتوزي عادي». هو لسه ميوزي، لكن بيتسمّى متساوي لأنه زي الميتوزي بيفصل الكروماتيدات الشقيقة من غير ما يقلل عدد الكروموسومات تاني.']},
+  {t:'h',x:['Who decides the sex?','مين بيحدد الجنس؟']},
+  {t:'p',x:['One pair of the 2n chromosomes in a spermatogonium are the sex chromosomes: one <b>X</b> (female) and one <b>Y</b> (male). During meiosis X goes into some spermatids and Y into others. The sex of the zygote depends on which sperm fertilizes the ovum.','زوج من كروموسومات أمهات المني (2n) هو الكروموسومات الجنسية: <b>X</b> (أنثوي) و<b>Y</b> (ذكري). أثناء الانقسام الميوزي X بيروح لبعض الطلائع المنوية وY لبعضها التاني. وجنس الزيجوت بيتحدد حسب الحيوان المنوي اللي هيخصّب البويضة.']},
+  {t:'h',x:['Spermiogenesis: from spermatid to sperm','التحول النطفي: من طليعة منوية لحيوان منوي']},
+  {t:'p',x:['Spermiogenesis (also called spermateliosis) is the last stage of spermatogenesis. A round, non-motile spermatid becomes a motile sperm. There is no cell division, only changes in shape and structure.','التحول النطفي (ويسمى كمان spermateliosis) هو آخر مرحلة في تكوين الحيوانات المنوية. الطليعة المنوية الكروية غير المتحركة بتتحول لحيوان منوي متحرك. مفيش انقسام، فيه بس تغيرات في الشكل والتركيب.']},
+  {t:'flow',steps:[['Acrosome forms from a Golgi vesicle','تكوين الأكروسوم من حويصلة جولجي'],['Nucleus condenses and elongates','تكثيف النواة واستطالتها'],['Flagellum grows from the basal body','تكوين الذيل من الجسم القاعدي'],['Mitochondria wrap the middle piece','الميتوكوندريا تلتف حول القطعة الوسطى'],['Extra cytoplasm shed as residual bodies','التخلص من السيتوبلازم الزائد (أجسام متبقية)']]},
+  {t:'note',kind:'remember',x:['The residual bodies are eaten (phagocytosed) by Sertoli cells.','الأجسام المتبقية بتبتلعها خلايا سيرتولي.']},
+  {t:'h',x:['Structure of the sperm','تركيب الحيوان المنوي']},
+  {t:'explorer',figs:['sperm']},
+  {t:'note',kind:'key',x:['A sheath called the <b>manchette</b> covers the back half of the nucleus, the neck and the middle piece. The middle piece is the “powerhouse of the sperm”.','غلاف اسمه <b>manchette</b> بيغطي النص الخلفي من النواة والعنق والقطعة الوسطى. والقطعة الوسطى هي «محطة طاقة الحيوان المنوي».']},
+  {t:'p',x:['Sperm shape differs between animal groups, but the plan (head, neck, middle piece, tail) is the same idea.','شكل الحيوان المنوي بيختلف من مجموعة حيوانية لأخرى، لكن الفكرة واحدة: رأس، عنق، قطعة وسطى، ذيل.']}
+ ]},
+/* ================= 05 ================= */
+{id:'oo',num:'05',short:['Oogenesis','البويضات'],title:['Oogenesis','تكوين البويضات'],
+ intro:['Oogenesis forms the female gametes (ova) in the ovaries. Unlike spermatogenesis, it <b>begins inside the fetus before birth</b>: every step up to the primary oocyte happens before the female is born.',
+        'تكوين البويضات بيكوّن الأمشاج المؤنثة في المبايض. وعلى عكس تكوين الحيوانات المنوية، <b>بيبدأ جوه الجنين قبل الولادة</b>: كل الخطوات لحد الخلية البيضية الابتدائية بتحصل قبل ما الأنثى تتولد.'],
+ blocks:[
+  {t:'table',head:[['Phase','المرحلة'],['What happens','اللي بيحصل'],['Result','الناتج']],rows:[
+    [['Multiplication','التكاثر'],['In the fetus, larger cells of the ovary’s germinal epithelium divide by mitosis into a couple of million oogonia per ovary, often in groups (nests of oogonia). <b>No new oogonia are added after birth.</b> Each oogonium is surrounded by flat follicular cells.','في الجنين، خلايا أكبر في الطلائية الجرثومية للمبيض بتنقسم ميتوزيًا وتدّي حوالي مليونين من أمهات البيض في كل مبيض، وغالبًا بتكون في مجموعات (أعشاش أمهات البيض). <b>مفيش أمهات بيض جديدة بتتكون بعد الولادة.</b> وكل أم بيض بيحيط بيها طبقة خلايا حويصلية مفلطحة.'],['Oogonia (2n)','أمهات البيض (2n)']],
+    [['Growth','النمو'],['Very long, sometimes many years. Oogonia store food and grow into primary oocytes, which rest in prophase of meiosis I until ovulation; some wait up to 40 years. Follicular cells multiply into stratified cuboidal <b>granulosa cells</b>: oocyte + granulosa = <b>primary follicle</b>.','طويلة جدًا، ممكن سنين. أمهات البيض بتخزن غذاء وتكبر وتبقى خلايا بيضية ابتدائية، بتفضل خاملة في الطور التمهيدي للانقسام الميوزي الأول لحد التبويض، وبعضها بيستنى لحد 40 سنة. الخلايا الحويصلية بتتكاثر وتبقى طبقات مكعبة اسمها <b>الخلايا المحببة</b>: البويضة + الخلايا المحببة = <b>الحويصلة الابتدائية</b>.'],['Primary oocyte (2n)','خلية بيضية ابتدائية (2n)']],
+    [['Maturation: meiosis I','النضج: الانقسام الميوزي الأول'],['The primary oocyte divides into two <b>very unequal</b> cells.','الخلية البيضية الابتدائية بتنقسم لخليتين <b>مختلفتين جدًا في الحجم</b>.'],['Large secondary oocyte (n) + small 1st polar body (n)','خلية بيضية ثانوية كبيرة (n) + جسم قطبي أول صغير (n)']],
+    [['Maturation: meiosis II','النضج: الانقسام الميوزي الثاني'],['Completed after ovulation, during fertilization in most females. The secondary oocyte divides unequally again; the first polar body may divide into two.','بيكتمل بعد التبويض، وأثناء الإخصاب في معظم الإناث. الخلية البيضية الثانوية بتنقسم تاني بشكل غير متساوٍ، والجسم القطبي الأول ممكن ينقسم لاتنين.'],['Large ootid (n) + 2nd polar body (n)','طليعة بيضية كبيرة (n) + جسم قطبي ثاني (n)']],
+    [['Result','النتيجة'],['The ootid grows into a functional haploid ovum. The polar bodies take no part in reproduction and degenerate.','الطليعة البيضية بتكبر وتبقى بويضة ناضجة أحادية. الأجسام القطبية مالهاش دور في التكاثر وبتتحلل.'],['1 ovum + 3 polar bodies','بويضة واحدة + 3 أجسام قطبية']]]},
+  {t:'note',kind:'key',x:['Between birth and puberty most follicles degenerate. At puberty only <b>60,000–80,000 primary follicles</b> are left in each ovary.','من الولادة لحد البلوغ معظم الحويصلات بتتحلل. عند البلوغ بيفضل حوالي <b>60,000–80,000 حويصلة ابتدائية</b> بس في كل مبيض.']},
+  {t:'p',x:['As the follicle grows, a central fluid-filled space called the <b>antrum</b> appears among the granulosa cells.','ومع نمو الحويصلة، بتظهر مسافة في النص مليانة سائل اسمها <b>التجويف (antrum)</b> بين الخلايا المحببة.']},
+  {t:'note',kind:'fix',x:['The slides place the antrum “between the granulosa cells and the oocyte”. In fact it forms among the granulosa cells, and the oocyte stays attached to one side of the follicle, still wrapped in a few granulosa layers.','الشرائح بتقول إن التجويف «بين الخلايا المحببة والبويضة». الحقيقة إنه بيتكوّن بين الخلايا المحببة نفسها، والبويضة بتفضل ملزوقة في جنب من الحويصلة ومحاطة بكام طبقة من الخلايا المحببة.']},
+  {t:'note',kind:'fix',x:['One slide says oogonia “multiply by mitosis forming the primary oocytes”. The Arabic slides are clearer: oogonia multiply by mitosis, then <b>grow</b> into primary oocytes in the growth phase.','شريحة بتقول إن أمهات البيض «تتكاثر ميتوزيًا لتكوين الخلايا البيضية الابتدائية». الشرائح العربي أوضح: أمهات البيض بتتكاثر ميتوزيًا، وبعدين <b>بتنمو</b> وتبقى خلايا بيضية ابتدائية في مرحلة النمو.']},
+  {t:'h',x:['Spermatogenesis vs oogenesis','مقارنة بين تكوين الحيوانات المنوية والبويضات']},
+  {t:'table',head:[['Point','وجه المقارنة'],['Spermatogenesis','تكوين الحيوانات المنوية'],['Oogenesis','تكوين البويضات']],rows:[
+    [['Where','المكان'],['Seminiferous tubules of the testis','الأنيبيبات المنوية في الخصية'],['Ovary','المبيض']],
+    [['Starts','بداية العملية'],['After puberty, continues for life','بعد البلوغ، ويستمر طول الحياة'],['Before birth, in the fetus','قبل الولادة، في الجنين']],
+    [['New stem cells after birth','خلايا جذعية جديدة بعد الولادة'],['Yes: Type A spermatogonia keep renewing','أيوه: أمهات المني نوع A بتتجدد باستمرار'],['No new oogonia after birth','مفيش أمهات بيض جديدة بعد الولادة']],
+    [['Growth phase','مرحلة النمو'],['Short','قصيرة'],['Very long (years)','طويلة جدًا (سنين)']],
+    [['Divisions','الانقسامات'],['Equal: 4 cells of the same size','متساوية: 4 خلايا بنفس الحجم'],['Unequal: one large cell and small polar bodies','غير متساوية: خلية كبيرة وأجسام قطبية صغيرة']],
+    [['Product of one cell','ناتج الخلية الواحدة'],['4 functional sperms','4 حيوانات منوية فعالة'],['1 ovum + 3 polar bodies','بويضة واحدة + 3 أجسام قطبية']],
+    [['Differentiation stage','مرحلة التمايز'],['Yes: spermiogenesis','موجودة: التحول النطفي'],['No; the ootid simply grows into the ovum','مش موجودة؛ الطليعة البيضية بتكبر وتبقى بويضة']],
+    [['Supporting cells','الخلايا المساعدة'],['Sertoli cells','خلايا سيرتولي'],['Follicular (granulosa) cells','الخلايا الحويصلية (المحببة)']]]}
+ ]},
+/* ================= 06 ================= */
+{id:'ovum',num:'06',short:['The ovum','البويضة'],title:['The ovum and its membranes','تركيب البويضة وأغشيتها'],
+ intro:['The ovum differs between animal groups, and between invertebrates and vertebrates, but the plan is the same: a nucleus, cytoplasm around it, and a cell membrane around both. Many ova also store food as yolk (vitellus) granules.',
+        'البويضة بتختلف من مجموعة حيوانية لأخرى، وبين اللافقاريات والفقاريات، لكن الفكرة واحدة: نواة، وسيتوبلازم حواليها، وغشاء خلوي حوالين الاتنين. وكتير من البويضات بتخزن غذاء على هيئة حبيبات مح (vitellus).'],
+ blocks:[
+  {t:'list',items:[
+    ['Usually spherical, with a round nucleus.','غالبًا كروية، ونواتها مستديرة.'],
+    ['Large: about 200 µm in a mammal’s ovary, compared with a sperm of about 5 µm.','كبيرة: حوالي 200 ميكرون في مبيض الثدييات، مقارنة بالحيوان المنوي حوالي 5 ميكرون.'],
+    ['Two poles: the <b>animal pole</b> (upper half) and the <b>vegetal pole</b> (lower half).','ليها قطبين: <b>القطب الحيواني</b> (النص العلوي) و<b>القطب الخضري</b> (النص السفلي).'],
+    ['<b>Cortical granules</b> collect just under the membrane and act during fertilization; they are the egg’s counterpart of the sperm’s acrosome.','<b>حبيبات القشرة</b> بتتجمع تحت الغشاء مباشرة وبتشتغل أثناء الإخصاب، وهي بتقابل الأكروسوم في الحيوان المنوي.']]},
+  {t:'h',x:['Three kinds of egg membranes','ثلاث أنواع من أغشية البويضة']},
+  {t:'table',head:[['Membrane','الغشاء'],['Made by','بيفرزه'],['Examples','أمثلة']],rows:[
+    [['Primary','الابتدائي'],['The oocyte itself','البويضة نفسها'],['<b>Plasmalemma</b>; <b>vitelline membrane</b>: thin, transparent, close to the plasmalemma, becomes the fertilization membrane after the sperm enters. Present in most animals, absent in mammals.','<b>الغشاء البلازمي</b>؛ و<b>غشاء المح</b>: رقيق وشفاف وقريب من الغشاء البلازمي، وبيتحول لغشاء الإخصاب بعد دخول الحيوان المنوي. موجود في معظم الحيوانات، وغائب في الثدييات.']],
+    [['Secondary','الثانوي'],['Follicle cells in the ovary (mammals only)','الخلايا الحويصلية في المبيض (في الثدييات بس)'],['<b>Zona pellucida</b>: clear, thick, secreted by granulosa cells as a jelly coat round the primary oocyte. <b>Corona radiata</b>: follicle cells around the secondary oocyte after ovulation; they disperse after fertilization, before implantation.','<b>المنطقة الرائقة</b>: شفافة وسميكة، بتفرزها الخلايا المحببة كغلاف جيلاتيني حوالين البويضة الابتدائية. <b>الإكليل المشع</b>: خلايا حويصلية حوالين البويضة الثانوية بعد التبويض، وبتتفرق بعد الإخصاب وقبل الانغراس.']],
+    [['Tertiary','الثالثي'],['Glands of the oviduct (absent in mammals)','غدد قناة البيض (غائبة في الثدييات)'],['<b>Jelly coat</b> of amphibian eggs; <b>albumen</b> and leathery or hard <b>shells</b> of reptiles and birds.','<b>الغلاف الجيلاتيني</b> في بيض البرمائيات؛ و<b>الزلال</b> و<b>القشرة</b> الجلدية أو الصلبة في الزواحف والطيور.']]]},
+  {t:'explorer',figs:['oocyte','henegg'],labels:[['Mammalian oocyte','بويضة الثدييات'],['Hen’s egg','بيضة الدجاجة']]},
+  {t:'note',kind:'key',x:['<b>Ovum ≠ egg.</b> The ovum is the cell formed in the ovary. It becomes an <b>egg</b> in the oviduct once membranes are added around it. In a hen’s egg the ovum is the yolk; the albumen, shell membranes and shell are added later.','<b>البويضة ≠ البيضة.</b> البويضة هي الخلية اللي اتكونت في المبيض، وبتبقى <b>بيضة</b> في قناة البيض لما الأغشية تتضاف حواليها. في بيضة الدجاجة البويضة هي الصفار، والزلال وأغشية القشرة والقشرة بيتضافوا بعدين.']}
+ ]},
+/* ================= 07 ================= */
+{id:'types',num:'07',short:['Egg types','أنواع البويضات'],title:['Types of ova and the role of yolk','أنواع البويضات ودور المح'],
+ intro:['Eggs are classified in two ways: by <b>how much</b> yolk they hold compared with their cytoplasm, and by <b>where</b> that yolk sits.',
+        'البويضات بتتقسم بطريقتين: حسب <b>كمية</b> المح مقارنة بالسيتوبلازم، وحسب <b>مكان</b> المح جوه البويضة.'],
+ blocks:[
+  {t:'widget',w:'yolk'},
+  {t:'note',kind:'fix',x:['The slide says “there are three types of egg” by yolk amount, then lists four: alecithal, microlecithal, mesolecithal and macrolecithal. Learn all four.','الشريحة بتقول «فيه ثلاث أنواع» حسب كمية المح، وبعدين بتعد أربعة: عديمة المح، وقليلة المح، ومتوسطة المح، وكثيرة المح. احفظ الأربعة.']},
+  {t:'note',kind:'remember',x:['Alternative names: microlecithal = oligolecithal; mesolecithal = medialecithal; macrolecithal = megalecithal = polylecithal; isolecithal = homolecithal.','أسماء بديلة: قليلة المح = oligolecithal؛ متوسطة المح = medialecithal؛ كثيرة المح = megalecithal = polylecithal؛ متجانسة المح = homolecithal.']},
+  {t:'h',x:['What yolk does','وظائف المح']},
+  {t:'list',items:[
+    ['Supplies energy and raw materials to build the embryo’s body.','بيوفر الطاقة والمواد اللازمة لبناء جسم الجنين.'],
+    ['Affects the size of the ovum.','بيأثر على حجم البويضة.'],
+    ['Influences how the ooplasm differentiates.','بيأثر على تمايز سيتوبلازم البويضة.'],
+    ['Decides the pattern of cleavage.','بيحدد نمط التفلج.'],
+    ['Affects how blastomeres move during gastrulation.','بيأثر على حركة الفلجات أثناء التبطين.'],
+    ['Decides whether development is direct or indirect.','بيحدد نوع النمو: مباشر ولا غير مباشر.']]}
+ ]}
+],
+/* ================= QUIZ ================= */
+quiz:[
+ {src:1,q:['…… deals with all the developments that occur in organisms from embryo development to adulthood.','…… يهتم بكل التطورات اللي بتحصل في الكائن من تكوين الجنين لحد البلوغ.'],o:[['Embryology','علم الأجنة'],['Developmental biology','بيولوجيا التطور'],['Biology','علم الأحياء'],['Fetal period','الفترة الجنينية المتأخرة']],a:1,w:['Developmental biology continues to adulthood; embryology stops at birth.','بيولوجيا التطور بتكمل للبلوغ، وعلم الأجنة بيقف عند الولادة.']},
+ {src:1,q:['…… is a branch of animal biology concerned with the study of embryos and their development.','…… فرع من بيولوجيا الحيوان يهتم بدراسة الأجنة وتطورها.'],o:[['Embryology','علم الأجنة'],['Developmental biology','بيولوجيا التطور'],['Biology','علم الأحياء'],['Fetal period','الفترة الجنينية المتأخرة']],a:0,w:['Embryon = the unborn; -logia = study.','Embryon = الجنين، و-logia = دراسة.']},
+ {src:1,q:['The period that begins after fertilization and continues until the blastula forms and is fully implanted in the uterus.','الفترة اللي بتبدأ بعد الإخصاب وتستمر لحد تكوين البلاستولا وانغراسها بالكامل في الرحم.'],o:[['Pre-embryonic (germinal) period','الفترة الجرثومية (قبل الجنينية)'],['Embryonic period','الفترة الجنينية'],['Prenatal developmental phase','مرحلة التطور قبل الولادة'],['Fetal period','الفترة الجنينية المتأخرة (الحميلية)']],a:0,w:['That is the germinal period, the first of the three prenatal periods.','دي الفترة الجرثومية، أول فترة من الفترات الثلاث قبل الولادة.']},
+ {src:1,q:['The period in which the implanted blastula divides rapidly through gastrulation to form three germ layers.','الفترة اللي فيها البلاستولا بعد الانغراس بتنقسم بسرعة بعملية التبطين لتكوين ثلاث طبقات جرثومية.'],o:[['Pre-embryonic (germinal) period','الفترة الجرثومية'],['Embryonic period','الفترة الجنينية'],['Prenatal developmental phase','مرحلة التطور قبل الولادة'],['Fetal period','الفترة الحميلية']],a:1,w:['Gastrulation and cell differentiation belong to the embryonic period.','التبطين وتمايز الخلايا بيحصلوا في الفترة الجنينية.']},
+ {src:1,q:['The period that begins once cell differentiation is mostly complete and includes early body systems such as the developing brain and lungs.','الفترة اللي بتبدأ لما تمايز الخلايا يكون اكتمل تقريبًا، وفيها أجهزة الجسم الأولى زي المخ والرئتين.'],o:[['Pre-embryonic (germinal) period','الفترة الجرثومية'],['Embryonic period','الفترة الجنينية'],['Prenatal developmental phase','مرحلة التطور قبل الولادة'],['Fetal period','الفترة الحميلية']],a:3,w:['The fetal period comes last, after differentiation.','الفترة الحميلية هي الأخيرة، بعد التمايز.']},
+ {src:1,q:['The main developmental changes that occur before birth (fertilization, cleavage, …).','التغيرات التطورية الأساسية اللي بتحصل قبل الولادة (الإخصاب، التفلج، …).'],o:[['Pre-embryonic (germinal) period','الفترة الجرثومية'],['Embryonic period','الفترة الجنينية'],['Prenatal developmental phase','مرحلة التطور قبل الولادة'],['Postnatal developmental phase','مرحلة التطور بعد الولادة']],a:2,w:['“Before birth” = prenatal.','«قبل الولادة» = prenatal.']},
+ {src:1,q:['Which statement about the prenatal developmental phase is true?','أي عبارة صحيحة عن مرحلة التطور قبل الولادة؟'],o:[['It is divided into three periods in all mammals.','بتنقسم لثلاث فترات في كل الثدييات.'],['It is divided into three periods in most mammals.','بتنقسم لثلاث فترات في معظم الثدييات.'],['It is divided into three periods in some mammals.','بتنقسم لثلاث فترات في بعض الثدييات.'],['It is divided into two periods in most mammals.','بتنقسم لفترتين في معظم الثدييات.']],a:1,w:['The lecture says “in most mammals”.','المحاضرة بتقول «في معظم الثدييات».']},
+ {src:1,q:['The germinal period is a part of ……','الفترة الجرثومية جزء من ……'],o:[['Prenatal developmental phase','مرحلة التطور قبل الولادة'],['Postnatal developmental phase','مرحلة التطور بعد الولادة'],['Adulthood phase','مرحلة البلوغ'],['A long life span of an animal','دورة حياة طويلة للحيوان']],a:0,w:['It is the first of the three prenatal periods.','هي أول فترة من فترات ما قبل الولادة.']},
+ {src:1,q:['The main changes occurring after birth until adulthood.','التغيرات الأساسية اللي بتحصل بعد الولادة لحد البلوغ.'],o:[['Pre-embryonic period','الفترة الجرثومية'],['Life span','دورة الحياة'],['Prenatal developmental phase','مرحلة التطور قبل الولادة'],['Postnatal developmental phase','مرحلة التطور بعد الولادة']],a:3,w:['After birth = postnatal.','بعد الولادة = postnatal.']},
+ {src:1,q:['…… is the process by which male and female sex cells (gametes) are produced.','…… هي العملية اللي بتتكون بيها الخلايا الجنسية المذكرة والمؤنثة (الأمشاج).'],o:[['Spermatogenesis','تكوين الحيوانات المنوية'],['Gametogenesis','تكوين الأمشاج'],['Oogenesis','تكوين البويضات'],['Spermiogenesis','التحول النطفي']],a:1,w:['Gametogenesis covers both sexes; the others are parts of it.','تكوين الأمشاج بيشمل الجنسين، والباقي أجزاء منه.']},
+ {src:1,q:['Spermatogenesis begins in the male ……, and continues throughout life.','تكوين الحيوانات المنوية بيبدأ في الذكر ……، ويستمر طول الحياة.'],o:[['After puberty','بعد البلوغ'],['Before puberty','قبل البلوغ'],['During puberty','أثناء البلوغ'],['Before birth','قبل الولادة']],a:0,w:['Oogenesis starts before birth; spermatogenesis after puberty.','تكوين البويضات بيبدأ قبل الولادة، وتكوين الحيوانات المنوية بعد البلوغ.']},
+ {src:1,q:['The multiplication phase of spermatogenesis results in:','مرحلة التكاثر في تكوين الحيوانات المنوية بينتج عنها:'],o:[['Secondary spermatocytes','خلايا منوية ثانوية'],['Spermatogonia','أمهات المني'],['Spermatids','طلائع منوية'],['Primary spermatocytes','خلايا منوية ابتدائية']],a:1,w:['Stem cells divide by mitosis into many spermatogonia.','الخلايا الجذعية بتنقسم ميتوزيًا لعدد كبير من أمهات المني.']},
+ {src:1,q:['Cells randomly scattered throughout the seminiferous tubules that provide nutrients to the developing cells.','خلايا منتشرة في الأنيبيبات المنوية بتغذي الخلايا اللي بتتكوّن.'],o:[['Follicular cells','الخلايا الحويصلية'],['Sertoli cells','خلايا سيرتولي'],['Primordial germ cells','الخلايا الجرثومية البدائية'],['Primary spermatocytes','خلايا منوية ابتدائية']],a:1,w:['Sertoli = nurse cells. Follicular cells are in the ovary.','سيرتولي = الخلايا المرضعة. الخلايا الحويصلية في المبيض.']},
+ {src:1,q:['The process of forming spermatids from secondary spermatocytes is called:','عملية تكوين الطلائع المنوية من الخلايا المنوية الثانوية اسمها:'],o:[['Spermatogenesis','تكوين الحيوانات المنوية'],['Spermatogonia','أمهات المني'],['Spermatidogenesis','Spermatidogenesis'],['Spermiogenesis','التحول النطفي']],a:2,w:['Spermiogenesis is the next step: spermatid → spermatozoon.','التحول النطفي هو الخطوة اللي بعدها: طليعة منوية ← حيوان منوي.']},
+ {src:1,q:['True or false: both spermatogenesis and oogenesis pass through similar phases of sequential changes.','صح ولا غلط: تكوين الحيوانات المنوية والبويضات بيمروا بمراحل متتابعة متشابهة.'],o:[['True','صح'],['False','غلط']],a:0,w:['Multiplication, growth, maturation in both.','التكاثر والنمو والنضج في الاتنين.']},
+ {q:['Which structure of the sperm enters the egg and takes part in the first cleavage of the zygote?','أي جزء من الحيوان المنوي بيدخل البويضة ويشارك في أول تفلج للزيجوت؟'],o:[['Acrosome','الأكروسوم'],['Distal centriole','الجسيم المركزي البعيد'],['Proximal centriole','الجسيم المركزي القريب'],['Annulus','الحلقة (annulus)']],a:2,w:['The distal centriole forms the axial filament and disappears after the axoneme is built.','الجسيم المركزي البعيد بيكوّن الخيط المحوري وبيختفي بعد تكوين الـ axoneme.']},
+ {q:['Hyaluronidase that helps the sperm penetrate the egg is stored in the:','إنزيم الهيالورونيديز اللي بيساعد الحيوان المنوي يخترق البويضة بيتخزن في:'],o:[['Middle piece','القطعة الوسطى'],['Acrosome','الأكروسوم'],['Nucleus','النواة'],['End piece','القطعة الطرفية']],a:1,w:['The acrosome forms from the Golgi body and holds the spermlysins.','الأكروسوم بيتكوّن من جهاز جولجي وفيه إنزيمات الـ spermlysins.']},
+ {q:['One primary oocyte finally gives:','الخلية البيضية الابتدائية الواحدة في الآخر بتدّي:'],o:[['4 ova','4 بويضات'],['2 ova + 2 polar bodies','بويضتين + جسمين قطبيين'],['1 ovum + 3 polar bodies','بويضة واحدة + 3 أجسام قطبية'],['1 ovum + 1 polar body','بويضة واحدة + جسم قطبي واحد']],a:2,w:['Unequal divisions keep almost all the cytoplasm in one cell.','الانقسامات غير المتساوية بتحتفظ بمعظم السيتوبلازم في خلية واحدة.']},
+ {q:['At puberty, each ovary still holds about:','عند البلوغ، كل مبيض بيكون فيه حوالي:'],o:[['2 million oogonia','2 مليون أم بيض'],['60,000–80,000 primary follicles','60,000–80,000 حويصلة ابتدائية'],['400 primary follicles','400 حويصلة ابتدائية'],['One mature ovum','بويضة ناضجة واحدة']],a:1,w:['Most follicles degenerate between birth and puberty.','معظم الحويصلات بتتحلل بين الولادة والبلوغ.']},
+ {q:['The zona pellucida is secreted by:','المنطقة الرائقة بتفرزها:'],o:[['The oviduct glands','غدد قناة البيض'],['The oocyte only','البويضة بس'],['Follicle (granulosa) cells','الخلايا الحويصلية (المحببة)'],['Sertoli cells','خلايا سيرتولي']],a:2,w:['That makes it a secondary membrane.','ده اللي بيخليها غشاء ثانوي.']},
+ {q:['A bird’s egg has a huge amount of yolk gathered at one pole. It is:','بيضة الطيور فيها كمية مح ضخمة متجمعة عند قطب واحد. هي:'],o:[['Alecithal and isolecithal','عديمة المح ومتجانسة'],['Macrolecithal and telolecithal','كثيرة المح وطرفية المح'],['Mesolecithal and centrolecithal','متوسطة المح ومركزية المح'],['Microlecithal and isolecithal','قليلة المح ومتجانسة']],a:1,w:['Birds, reptiles, teleost fish and monotremes lay macrolecithal, telolecithal eggs.','الطيور والزواحف والأسماك العظمية والثدييات البيّاضة بيضها كثير المح وطرفي المح.']},
+ {q:['Many arthropod eggs have the nucleus in the middle of a large yolk mass with a thin layer of cytoplasm around it. They are:','بيض كتير من مفصليات الأرجل فيه النواة في نص كتلة مح كبيرة وحواليها طبقة رفيعة من السيتوبلازم. ده بيض:'],o:[['Telolecithal','طرفي المح'],['Isolecithal','متجانس المح'],['Centrolecithal','مركزي المح'],['Alecithal','عديم المح']],a:2,w:['Yolk in the centre = centrolecithal.','المح في المركز = مركزي المح.']}
+]
+};
+
+/* ================= FIGURES ================= */
+window.FIG={};
+const E=(...a)=>svgEl(...a);
+FIG.sperm={vb:'0 0 780 250',cap:['Fig. 4.1 · Human spermatozoon (schematic)','شكل 4.1 · الحيوان المنوي في الإنسان (رسم تخطيطي)'],
+ parts:[
+  {k:'acro',c:'var(--c-acro)',at:[70,40],from:[78,104],en:['Acrosome','A thick cap over about two-thirds of the head, formed from the spermatid’s Golgi body. It holds hyaluronidase and other proteolytic enzymes (spermlysins) used to penetrate the egg.'],ar:['الأكروسوم (الجسم القمي)','غطاء سميك على حوالي ثلثي الرأس، بيتكوّن من جهاز جولجي في الطليعة المنوية. فيه إنزيم الهيالورونيديز وإنزيمات محللة للبروتين (spermlysins) بتساعد على اختراق البويضة.']},
+  {k:'nuc',c:'var(--c-nuc)',at:[118,210],from:[118,135],en:['Nucleus','The large posterior part of the head. Its DNA is tightly condensed, so the head is small and streamlined.'],ar:['النواة','الجزء الخلفي الكبير من الرأس. الـ DNA فيه متكثف جدًا، فالرأس بيبقى صغير وانسيابي.']},
+  {k:'pc',c:'var(--c-cent)',at:[196,40],from:[188,110],en:['Proximal centriole','Lies just behind the nucleus in the neck. It enters the egg at fertilization and helps in the first cleavage of the zygote.'],ar:['الجسيم المركزي القريب','موجود ورا النواة مباشرة في العنق. بيدخل البويضة أثناء الإخصاب وبيساعد في أول تفلج للزيجوت.']},
+  {k:'dc',c:'var(--c-cent)',at:[226,210],from:[208,128],en:['Distal centriole','Also in the neck. It builds the axial filament of the tail and disappears after the axoneme is assembled.'],ar:['الجسيم المركزي البعيد','في العنق برضه. بيكوّن الخيط المحوري للذيل وبيختفي بعد تكوين الـ axoneme.']},
+  {k:'mito',c:'var(--c-mito)',at:[290,40],from:[280,108],en:['Middle piece: mitochondrial spiral','Mitochondria coil round the axial filament. They supply the energy for movement, so this is the “powerhouse of the sperm”.'],ar:['القطعة الوسطى: اللولب الميتوكوندري','الميتوكوندريا بتلتف حوالين الخيط المحوري، وبتوفر الطاقة للحركة، عشان كده بتتسمى «محطة طاقة الحيوان المنوي».']},
+  {k:'ann',c:'var(--acc)',at:[372,210],from:[368,138],en:['Ring centriole (annulus)','At the end of the middle piece. It forms a diffusion barrier between the middle piece and the main piece and keeps the tail rigid.'],ar:['الجسيم المركزي الحلقي (annulus)','في آخر القطعة الوسطى. بيعمل حاجز انتشار بين القطعة الوسطى والقطعة الرئيسية، وبيثبّت صلابة الذيل.']},
+  {k:'main',c:'var(--c-tail)',at:[520,40],from:[505,106],en:['Main piece','The longest part of the tail. The axial filament here is covered by a thin layer of cytoplasm, the cell membrane and a fibrous sheath.'],ar:['القطعة الرئيسية','أطول جزء في الذيل. الخيط المحوري هنا مغطى بطبقة رفيعة من السيتوبلازم والغشاء الخلوي وغلاف ليفي.']},
+  {k:'ax',c:'var(--ink)',at:[600,210],from:[600,125],en:['Axoneme (axial filament)','Microtubules running the length of the tail. Their wave-like beating makes the sperm swim.'],ar:['الخيط المحوري (axoneme)','أنيبيبات دقيقة بطول الذيل، وحركتها الموجية بتخلّي الحيوان المنوي يعوم.']},
+  {k:'end',c:'var(--c-tail)',at:[730,40],from:[722,121],en:['End piece','The last part of the tail: the naked axial filament alone.'],ar:['القطعة الطرفية','آخر جزء في الذيل: الخيط المحوري عاري لوحده.']}],
+ build(svg,g){
+  // region labels
+  const R=[[22,162,'HEAD','الرأس'],[164,222,'NECK','العنق'],[222,368,'MIDDLE PIECE','القطعة الوسطى'],[368,770,'TAIL','الذيل']];
+  R.forEach(([a,b,en,ar])=>{E('line',{x1:a+2,y1:70,x2:b-2,y2:70,stroke:'var(--muted)','stroke-width':1},svg);E('line',{x1:a+2,y1:66,x2:a+2,y2:74,stroke:'var(--muted)'},svg);E('line',{x1:b-2,y1:66,x2:b-2,y2:74,stroke:'var(--muted)'},svg);
+    const t=E('text',{x:(a+b)/2,y:88,'text-anchor':'middle',class:'tx'},svg);t.textContent=en});
+  // tail path (wavy)
+  const wave=(x0,x1,amp)=>{let d=`M${x0} 125`;for(let x=x0;x<=x1;x+=4){const y=125+amp(x)*Math.sin((x-x0)/38)};for(let x=x0+4;x<=x1;x+=4)d+=` L${x} ${(125+amp(x)*Math.sin((x-x0)/38)).toFixed(1)}`;return d};
+  svg.appendChild(g.main);svg.appendChild(g.end);
+  E('path',{d:wave(368,700,x=>4+ (x-368)/30),fill:'none',stroke:'var(--c-tail)','stroke-width':9,'stroke-linecap':'round'},g.main);
+  E('path',{d:'M700 '+(125+(4+(700-368)/30)*Math.sin((700-368)/38)).toFixed(1)+' Q735 118 760 121',fill:'none',stroke:'var(--c-tail)','stroke-width':3,'stroke-linecap':'round'},g.end);
+  svg.appendChild(g.ax);
+  E('path',{d:wave(222,700,x=>x<368?0:4+(x-368)/30),fill:'none',stroke:'var(--ink)','stroke-width':1.6,'stroke-dasharray':'5 3'},g.ax);
+  // middle piece sheath + mito
+  svg.appendChild(g.mito);
+  E('rect',{x:222,y:113,width:146,height:24,rx:10,style:'fill:var(--c-cyto);stroke:var(--line)'},g.mito);
+  for(let x=226;x<364;x+=10)E('ellipse',{cx:x+4,cy:125,rx:5,ry:11,transform:`rotate(22 ${x+4} 125)`,style:'fill:var(--c-mito);stroke:var(--surface);stroke-width:1'},g.mito);
+  svg.appendChild(g.ann);E('rect',{x:364,y:111,width:8,height:28,rx:3},g.ann);
+  // neck
+  E('rect',{x:160,y:116,width:62,height:18,rx:6,style:'fill:var(--c-cyto);stroke:var(--line)'},svg);
+  svg.appendChild(g.pc);svg.appendChild(g.dc);
+  E('rect',{x:181,y:113,width:9,height:20,rx:2},g.pc);
+  E('rect',{x:198,y:120,width:22,height:9,rx:2},g.dc);
+  // head
+  svg.appendChild(g.nuc);svg.appendChild(g.acro);
+  E('ellipse',{cx:98,cy:125,rx:74,ry:40},g.nuc);
+  E('path',{d:'M128 87 C 80 78 30 90 24 125 C 30 160 80 172 128 163 C 92 158 66 146 64 125 C 66 104 92 92 128 87 Z'},g.acro);
+ }};
+FIG.oocyte={vb:'0 0 520 440',cap:['Fig. 6.1 · Mammalian secondary oocyte after ovulation','شكل 6.1 · بويضة ثانوية في الثدييات بعد التبويض'],
+ parts:[
+  {k:'corona',c:'var(--c-follicle)',at:[40,40],from:[120,92],en:['Corona radiata','Follicle cells that surround the secondary oocyte after ovulation. They gradually disperse after fertilization, before implantation.'],ar:['الإكليل المشع','خلايا حويصلية بتحيط بالبويضة الثانوية بعد التبويض، وبتتفرق تدريجيًا بعد الإخصاب وقبل الانغراس.']},
+  {k:'zona',c:'var(--c-zona)',at:[480,60],from:[388,124],en:['Zona pellucida','A clear, thick secondary membrane secreted by the granulosa cells as a jelly coat around the oocyte.'],ar:['المنطقة الرائقة','غشاء ثانوي شفاف وسميك بتفرزه الخلايا المحببة كغلاف جيلاتيني حوالين البويضة.']},
+  {k:'pb',c:'var(--c-pb)',at:[480,180],from:[372,170],en:['First polar body','The small cell from meiosis I, lying just inside the zona pellucida.'],ar:['الجسم القطبي الأول','الخلية الصغيرة الناتجة من الانقسام الميوزي الأول، موجودة جوه المنطقة الرائقة.']},
+  {k:'pm',c:'var(--acc)',at:[480,300],from:[343,272],en:['Plasmalemma','The cell membrane of the oocyte: a primary membrane.'],ar:['الغشاء البلازمي','الغشاء الخلوي للبويضة: غشاء ابتدائي.']},
+  {k:'cg',c:'var(--acc2)',at:[300,410],from:[280,318],en:['Cortical granules','Granules gathered just under the membrane. They act during fertilization; they match the sperm’s acrosome.'],ar:['حبيبات القشرة','حبيبات متجمعة تحت الغشاء مباشرة، وبتشتغل أثناء الإخصاب، وبتقابل أكروسوم الحيوان المنوي.']},
+  {k:'cyto',c:'var(--c-cyto)',at:[40,400],from:[190,290],en:['Cytoplasm (ooplasm)','Surrounds the nucleus. In many animals it holds yolk granules as stored food.'],ar:['السيتوبلازم','بيحيط بالنواة. وفي حيوانات كتير بيكون فيه حبيبات مح كغذاء مخزّن.']},
+  {k:'nuc',c:'var(--c-nuc)',at:[40,220],from:[220,210],en:['Nucleus','Holds the haploid (n) set of chromosomes.'],ar:['النواة','فيها مجموعة الكروموسومات الأحادية (n).']}],
+ build(svg,g){const cx=260,cy=215;const R=rng(4);
+  svg.appendChild(g.corona);for(let i=0;i<46;i++){const a=i/46*Math.PI*2+R()*.05,r=150+R()*18;E('ellipse',{cx:cx+r*Math.cos(a),cy:cy+r*Math.sin(a),rx:15,ry:10,transform:`rotate(${a*180/Math.PI} ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)})`,style:'stroke:var(--surface);stroke-width:1'},g.corona)}
+  svg.appendChild(g.zona);E('circle',{cx,cy,r:136,style:'stroke:var(--line)'},g.zona);
+  E('circle',{cx,cy,r:112,style:'fill:var(--surface);stroke:none'},svg);
+  svg.appendChild(g.cyto);E('circle',{cx,cy,r:104},g.cyto);
+  svg.appendChild(g.pm);E('circle',{cx,cy,r:104,style:'fill:none;stroke:var(--acc);stroke-width:3'},g.pm);
+  svg.appendChild(g.cg);for(let i=0;i<40;i++){const a=i/40*Math.PI*2;E('circle',{cx:cx+95*Math.cos(a),cy:cy+95*Math.sin(a),r:3.2},g.cg)}
+  svg.appendChild(g.nuc);E('circle',{cx:cx-20,cy:cy-8,r:34},g.nuc);E('circle',{cx:cx-12,cy:cy-14,r:8,style:'fill:var(--surface);opacity:.6'},g.nuc);
+  svg.appendChild(g.pb);E('circle',{cx:cx+108,cy:cy-46,r:16,style:'stroke:var(--line)'},g.pb);
+ }};
+FIG.henegg={vb:'0 0 560 420',cap:['Fig. 6.2 · Hen’s egg: the ovum (yolk) with added membranes','شكل 6.2 · بيضة الدجاجة: البويضة (الصفار) والأغشية المضافة'],
+ parts:[
+  {k:'shell',c:'var(--c-shell)',at:[30,60],from:[106,120],en:['Calcareous shell','A tertiary membrane added by the oviduct glands.'],ar:['القشرة الكلسية','غشاء ثالثي بتضيفه غدد قناة البيض.']},
+  {k:'sm',c:'var(--muted)',at:[30,200],from:[78,210],en:['Double shell membrane','Two thin membranes under the shell, also tertiary.'],ar:['غشاء القشرة المزدوج','غشاءين رفيعين تحت القشرة، وهما كمان ثالثيين.']},
+  {k:'air',c:'var(--surface2)',at:[530,60],from:[470,150],en:['Air cell','Air space between the two shell membranes at the blunt end.'],ar:['الغرفة الهوائية','مسافة هوائية بين غشاءي القشرة عند الطرف العريض.']},
+  {k:'alb',c:'var(--c-alb)',at:[530,320],from:[440,270],en:['Albumen (egg white)','Secreted around the yolk by the oviduct; a tertiary membrane.'],ar:['الزلال (بياض البيض)','بتفرزه قناة البيض حوالين الصفار، وهو غشاء ثالثي.']},
+  {k:'chal',c:'var(--muted)',at:[530,200],from:[400,212],en:['Chalazae','Twisted cords of albumen that hold the yolk in the middle.'],ar:['الكلازا','حبال ملفوفة من الزلال بتثبّت الصفار في النص.']},
+  {k:'vm',c:'var(--acc)',at:[260,30],from:[262,108],en:['Vitelline membrane','The primary membrane around the ovum (yolk).'],ar:['غشاء المح','الغشاء الابتدائي حوالين البويضة (الصفار).']},
+  {k:'yolk',c:'var(--c-yolk)',at:[270,390],from:[270,290],en:['Yolk = the ovum','The actual female cell made in the ovary, packed with yolk.'],ar:['الصفار = البويضة','ده الخلية الأنثوية الحقيقية اللي اتكونت في المبيض، ومليانة مح.']},
+  {k:'gd',c:'var(--surface)',at:[160,30],from:[232,124],en:['Germinal disc','A small pale spot of cytoplasm and nucleus at the animal pole, on top of the yolk.'],ar:['القرص الجرثومي','بقعة صغيرة فاتحة من السيتوبلازم والنواة عند القطب الحيواني فوق الصفار.']}],
+ build(svg,g){const egg='M280 40 C 400 40 500 120 500 215 C 500 320 400 390 280 390 C 140 390 60 320 60 215 C 60 110 160 40 280 40 Z';
+  svg.appendChild(g.shell);E('path',{d:egg,style:'stroke:var(--muted);stroke-width:1'},g.shell);
+  svg.appendChild(g.sm);E('path',{d:egg,transform:'translate(28 16) scale(.9)',style:'fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 3'},g.sm);
+  svg.appendChild(g.alb);E('path',{d:egg,transform:'translate(39 24) scale(.86)'},g.alb);
+  svg.appendChild(g.air);E('path',{d:'M455 120 C 485 150 492 185 492 215 C 470 205 452 180 445 150 Z',style:'stroke:var(--muted)'},g.air);
+  svg.appendChild(g.chal);E('path',{d:'M150 215 q -20 -8 -40 0 q -18 8 -34 0 M370 215 q 20 -8 40 0 q 18 8 34 0',style:'fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round'},g.chal);
+  svg.appendChild(g.yolk);E('circle',{cx:262,cy:215,r:100},g.yolk);E('circle',{cx:262,cy:215,r:70,style:'fill:var(--c-yolk2);opacity:.35'},g.yolk);
+  svg.appendChild(g.vm);E('circle',{cx:262,cy:215,r:102,style:'fill:none;stroke:var(--acc);stroke-width:2.5'},g.vm);
+  svg.appendChild(g.gd);E('ellipse',{cx:236,cy:130,rx:18,ry:8,style:'stroke:var(--muted)'},g.gd);
+ }};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ================= WIDGETS ================= */
+window.W={};
+(function(){
+const {D,BI,BI2}=window.KIT||{};
+const K=()=>window.KIT;
+/* --- life span timeline --- */
+W.lifespan=(box,PRINT)=>{const {D,BI2}=K();
+ const segs=[
+  {k:'germ',x:0,w:150,c:'var(--c-pb)',t:['Pre-embryonic (germinal)','الفترة الجرثومية'],d:['From fertilization until the blastula forms and is fully implanted (الزرع) in the uterine tissue.','من الإخصاب لحد تكوين البلاستولا وانغراسها بالكامل في نسيج الرحم.']},
+  {k:'emb',x:150,w:150,c:'var(--acc2)',t:['Embryonic','الفترة الجنينية'],d:['The implanted blastula divides rapidly through gastrulation into three germ layers (ectoderm, mesoderm, endoderm), and cells differentiate.','البلاستولا بعد الانغراس بتنقسم بسرعة بعملية التبطين لثلاث طبقات جرثومية (إكتودرم، ميزودرم، إندودرم)، والخلايا بتتمايز.']},
+  {k:'fet',x:300,w:170,c:'var(--acc)',t:['Fetal','الفترة الحميلية'],d:['Begins once differentiation is mostly complete. Early body systems and structures develop: brain, sex organs, lungs…','بتبدأ لما التمايز يكون اكتمل تقريبًا. أجهزة الجسم الأولى بتتكون: المخ، والأعضاء التناسلية، والرئتين…']},
+  {k:'post',x:490,w:190,c:'var(--ok)',t:['Postnatal phase','مرحلة ما بعد الولادة'],d:['All changes after birth until the animal reaches adulthood (البلوغ).','كل التغيرات بعد الولادة لحد ما الحيوان يوصل للبلوغ.']}];
+ box.innerHTML=`<div class="wd"><svg viewBox="0 0 700 150" role="img" aria-label="Life span timeline"></svg><div class="out" aria-live="polite"></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ const t=(x,y,s,cls='tx',anchor='middle')=>{const e=svgEl('text',{x,y,class:cls,'text-anchor':anchor},svg);e.textContent=s;return e};
+ svgEl('path',{d:'M10 64 h470 M490 64 h196',stroke:'var(--line)','stroke-width':2},svg);
+ svgEl('line',{x1:10,y1:30,x2:470,y2:30,stroke:'var(--muted)'},svg);t(240,22,'PRENATAL PHASE · مرحلة ما قبل الولادة');
+ svgEl('line',{x1:490,y1:30,x2:690,y2:30,stroke:'var(--muted)'},svg);t(590,22,'POSTNATAL · بعد الولادة');
+ svgEl('line',{x1:480,y1:36,x2:480,y2:110,stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'4 3'},svg);t(480,126,'BIRTH · الولادة','txi');
+ const rects=segs.map(s=>{const g=svgEl('g',{tabindex:0,role:'button',style:'cursor:pointer'},svg);
+   svgEl('rect',{x:10+s.x,y:44,width:s.w-6,height:40,rx:8,style:`fill:${s.c};opacity:.9`},g);
+   const tx=svgEl('text',{x:10+s.x+(s.w-6)/2,y:69,'text-anchor':'middle',style:'fill:var(--surface);font:600 12px var(--fb)'},g);tx.textContent=s.t[0];
+   g.onclick=()=>sel(s);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(s)}};return [g,s]});
+ t(14,104,'fertilization →','tx','start');t(686,104,'→ adulthood','tx','end');
+ function sel(s){rects.forEach(([g,x])=>g.style.opacity=x===s?1:.45);out.innerHTML=`<b>${D(s.t)}</b>${BI2(s.d)}`}
+ if(PRINT){out.innerHTML=segs.map(s=>`<div style="margin-bottom:1.5mm"><b>${D(s.t)}</b>${BI2(s.d)}</div>`).join('');return}
+ out.innerHTML=`<span class="en">Tap a period to read what happens in it.</span><span class="ar">اضغط على أي فترة لتقرأ اللي بيحصل فيها.</span>`;
+};
+/* --- ploidy --- */
+W.ploidy=(box,PRINT)=>{const {D}=K();
+ box.innerHTML=`<div class="wd"><svg viewBox="0 0 640 170" role="img" aria-label="n plus n equals 2n"></svg></div>`;const svg=box.querySelector('svg');
+ const cell=(x,y,r,fill,lab,sub)=>{svgEl('circle',{cx:x,cy:y,r,style:`fill:${fill};stroke:var(--line)`},svg);const a=svgEl('text',{x,y:y+6,'text-anchor':'middle',style:'fill:var(--surface);font:700 18px var(--fm)'},svg);a.textContent=lab;const b=svgEl('text',{x,y:y+r+22,'text-anchor':'middle',class:'tx'},svg);b.textContent=sub};
+ cell(80,70,40,'var(--c-sperm)','n','SPERM · 23');cell(250,70,55,'var(--c-egg)','n','EGG · 23');cell(520,70,58,'var(--ok)','2n','ZYGOTE · 46');
+ [['+',160],['=',380]].forEach(([s,x])=>{const t=svgEl('text',{x,y:82,'text-anchor':'middle',style:'fill:var(--ink);font:700 32px var(--fm)'},svg);t.textContent=s});
+ const c=svgEl('text',{x:320,y:162,'text-anchor':'middle',class:'tx'},svg);c.textContent='Human: each gamete 23 chromosomes; every body (somatic) cell 46';
+};
+/* --- gametogenesis lineage --- */
+W.lineage=(box,PRINT)=>{const {D,BI2}=K();
+ const ST=[
+  {lab:['Start','البداية'],t:['Primordial germ cell (2n)','خلية جرثومية بدائية (2n)']},
+  {lab:['Multiplication','التكاثر'],t:['Mitosis makes many spermatogonia / oogonia (2n). In the male, Type A stay as stem cells; Type B go on.','الانقسام الميتوزي بيكوّن عدد كبير من أمهات المني / أمهات البيض (2n). في الذكر، النوع A بيفضل خلايا جذعية والنوع B بيكمل.']},
+  {lab:['Growth','النمو'],t:['The cell takes in food and grows into a primary spermatocyte / primary oocyte, still 2n. The oocyte grows much more, inside its follicle.','الخلية بتتغذى وتكبر وتبقى خلية منوية ابتدائية / خلية بيضية ابتدائية، ولسه 2n. والبويضة بتكبر أكتر بكتير جوه الحويصلة بتاعتها.']},
+  {lab:['Meiosis I','ميوزي أول'],t:['Reductional division: 2n → n. Male: two equal secondary spermatocytes. Female: one large secondary oocyte + a small first polar body.','انقسام اختزالي: 2n ← n. الذكر: خليتين منويتين ثانويتين متساويتين. الأنثى: خلية بيضية ثانوية كبيرة + جسم قطبي أول صغير.']},
+  {lab:['Meiosis II','ميوزي ثانٍ'],t:['Equational division. Male: 4 spermatids. Female: a large ootid + a second polar body; the first polar body may split into two.','انقسام متساوٍ. الذكر: 4 طلائع منوية. الأنثى: طليعة بيضية كبيرة + جسم قطبي ثاني، والجسم القطبي الأول ممكن ينقسم لاتنين.']},
+  {lab:['Final product','الناتج النهائي'],t:['Male: spermiogenesis turns 4 spermatids into 4 sperms. Female: 1 ovum; the 3 polar bodies degenerate.','الذكر: التحول النطفي بيحوّل 4 طلائع منوية لـ 4 حيوانات منوية. الأنثى: بويضة واحدة، والأجسام القطبية الثلاثة بتتحلل.']}];
+ const Y=[40,110,185,265,345,425];
+ function tree(svg,sex,upto){svg.innerHTML='';const M=sex==='m';
+  const col=M?'var(--c-sperm)':'var(--c-egg)';
+  const lab=(x,y,s,cls='tx halo')=>{const t=svgEl('text',{x,y,'text-anchor':'middle',class:cls},svg);t.textContent=s};
+  const C=(x,y,r,f,txt,op=1)=>{svgEl('circle',{cx:x,cy:y,r,style:`fill:${f};stroke:var(--surface);stroke-width:1.5;opacity:${op}`},svg);if(txt){const t=svgEl('text',{x,y:y+4,'text-anchor':'middle',style:`fill:var(--surface);font:600 ${r>14?11:9}px var(--fm);opacity:${op}`},svg);t.textContent=txt}};
+  const LG=svgEl('g',{},svg);const L=(x1,y1,x2,y2)=>svgEl('line',{x1,y1,x2,y2,stroke:'var(--line)','stroke-width':2},LG);
+  ST.forEach((s,i)=>{if(i>upto)return;const t=svgEl('text',{x:8,y:Y[i]+4,class:'tx'},svg);t.textContent=s.lab[0].toUpperCase()});
+  if(M){
+   const xs=[[300],[300],[300],[230,370],[195,265,335,405],[195,265,335,405]];
+   if(upto>=0)C(300,Y[0],16,'var(--muted)','2n');
+   if(upto>=1){L(300,Y[0],300,Y[1]);C(300,Y[1],16,col,'2n');C(380,Y[1],12,col,'A',.6);svgEl('path',{d:`M316 ${Y[1]} C 340 ${Y[1]-30} 380 ${Y[1]-30} 380 ${Y[1]-13}`,fill:'none',stroke:'var(--muted)','stroke-dasharray':'3 3'},svg);lab(380,Y[1]+28,'TYPE A (stem)');lab(300,Y[1]+30,'TYPE B')}
+   if(upto>=2){L(300,Y[1],300,Y[2]);C(300,Y[2],24,col,'2n');lab(300,Y[2]+38,'1ry spermatocyte')}
+   if(upto>=3){xs[3].forEach(x=>{L(300,Y[2],x,Y[3]);C(x,Y[3],18,col,'n')});lab(300,Y[3]+34,'2ry spermatocytes')}
+   if(upto>=4){xs[4].forEach((x,i)=>{L(xs[3][i>>1],Y[3],x,Y[4]);C(x,Y[4],13,col,'n')});lab(300,Y[4]+30,'4 spermatids')}
+   if(upto>=5){xs[5].forEach((x,i)=>{L(x,Y[4],x,Y[5]-12);svgEl('ellipse',{cx:x,cy:Y[5],rx:7,ry:10,style:`fill:${col}`},svg);svgEl('path',{d:`M${x} ${Y[5]+10} q 6 10 0 18 q -6 8 0 16`,fill:'none',stroke:col,'stroke-width':2.5},svg)});lab(300,Y[5]+50,'4 sperms (n)')}
+  }else{
+   if(upto>=0)C(300,Y[0],16,'var(--muted)','2n');
+   if(upto>=1){L(300,Y[0],300,Y[1]);C(300,Y[1],18,col,'2n');lab(300,Y[1]+32,'oogonium')}
+   if(upto>=2){L(300,Y[1],300,Y[2]);svgEl('circle',{cx:300,cy:Y[2],r:38,style:'fill:var(--c-follicle);opacity:.6'},svg);C(300,Y[2],28,col,'2n');lab(300,Y[2]+52,'1ry oocyte in follicle')}
+   if(upto>=3){L(300,Y[2],270,Y[3]);L(300,Y[2],390,Y[3]);C(270,Y[3],28,col,'n');C(390,Y[3],9,'var(--c-pb)','');lab(270,Y[3]+42,'2ry oocyte');lab(420,Y[3]+22,'1st PB')}
+   if(upto>=4){L(270,Y[3],250,Y[4]);L(270,Y[3],340,Y[4]);L(390,Y[3],390,Y[4]);L(390,Y[3],430,Y[4]);C(250,Y[4],28,col,'n');[340,390,430].forEach(x=>C(x,Y[4],9,'var(--c-pb)',''));lab(250,Y[4]+42,'ootid');lab(390,Y[4]+26,'polar bodies')}
+   if(upto>=5){L(250,Y[4],250,Y[5]);C(250,Y[5],30,col,'n');[340,390,430].forEach(x=>{L(x,Y[4],x,Y[5]);C(x,Y[5],8,'var(--c-pb)','',.35)});lab(250,Y[5]+44,'1 ovum (n)');lab(390,Y[5]+24,'3 PBs degenerate')}
+  }}
+ if(PRINT){box.innerHTML=`<div class="wd"><div class="grid2"><div><p class="h">${D(['Spermatogenesis','تكوين الحيوانات المنوية'])}</p><svg viewBox="0 0 470 480"></svg></div><div><p class="h">${D(['Oogenesis','تكوين البويضات'])}</p><svg viewBox="0 0 470 480"></svg></div></div></div>`;
+   const s=box.querySelectorAll('svg');tree(s[0],'m',5);tree(s[1],'f',5);return}
+ box.innerHTML=`<div class="wd"><div class="row"><div class="seg" role="group"><button type="button" data-sex="m" aria-pressed="true">${D(['Spermatogenesis','الحيوانات المنوية'])}</button><button type="button" data-sex="f" aria-pressed="false">${D(['Oogenesis','البويضات'])}</button></div>
+  <button class="btn ghost" type="button" data-prev>${D(['← Back','← رجوع'])}</button><button class="btn" type="button" data-nx>${D(['Next phase →','المرحلة التالية ←'])}</button></div>
+  <div class="grid2"><svg viewBox="0 0 470 480" role="img" aria-label="Gametogenesis lineage"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');let sex='m',st=0;
+ function upd(){tree(svg,sex,st);out.innerHTML=`<p class="h">${D(ST[st].lab)} <span class="tx">· ${st+1}/6</span></p>${BI2(ST[st].t)}`;
+   box.querySelector('[data-prev]').disabled=st===0;box.querySelector('[data-nx]').disabled=st===5;
+   box.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sex===sex))}
+ box.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{sex=b.dataset.sex;upd()});
+ box.querySelector('[data-prev]').onclick=()=>{st=Math.max(0,st-1);upd()};box.querySelector('[data-nx]').onclick=()=>{st=Math.min(5,st+1);upd()};upd();
+};
+/* --- yolk classifier --- */
+W.yolk=(box,PRINT)=>{const {D,BI2}=K();
+ const AM=[
+  {k:'a',n:['Alecithal','عديمة المح'],d:['No yolk.','مفيش مح.'],ex:['Eutherian (placental) mammals, e.g. horse, rat','الثدييات المشيمية، زي الحصان والفأر'],y:0,dist:'iso'},
+  {k:'mi',n:['Microlecithal (oligolecithal)','قليلة المح'],d:['Yolk much less than cytoplasm; very small eggs.','المح أقل بكتير من السيتوبلازم، والبيض صغير جدًا.'],ex:['Amphioxus','الرميح (Amphioxus)'],y:.18,dist:'iso'},
+  {k:'me',n:['Mesolecithal (medialecithal)','متوسطة المح'],d:['Moderate yolk, clearly unequally distributed.','كمية مح متوسطة، وتوزيعها غير متساوٍ بوضوح.'],ex:['Sharks, ganoid fishes, many amphibians','القروش، والأسماك الغانويدية، وكثير من البرمائيات'],y:.5,dist:'telo'},
+  {k:'ma',n:['Macrolecithal (polylecithal, megalecithal)','كثيرة المح'],d:['Enormous yolk, several times the cytoplasm.','كمية مح ضخمة، أضعاف السيتوبلازم.'],ex:['Teleost fishes, reptiles, birds, monotremes','الأسماك العظمية، والزواحف، والطيور، والثدييات البيّاضة'],y:.9,dist:'telo'}];
+ const DI=[
+  {k:'iso',n:['Isolecithal (homolecithal)','متجانسة المح'],d:['Yolk spread evenly through the cytoplasm.','المح منتشر بالتساوي في السيتوبلازم.'],ex:['Amphioxus, many invertebrates, mammals including man','الرميح، وكثير من اللافقاريات، والثدييات ومنها الإنسان'],y:.25,dist:'iso'},
+  {k:'telo',n:['Telolecithal','طرفية المح'],d:['More yolk, gathered toward the vegetal pole.','مح أكتر، ومتجمع ناحية القطب الخضري.'],ex:['Amphibians (moderate), birds and reptiles (extreme)','البرمائيات (متوسط)، والطيور والزواحف (شديد)'],y:.7,dist:'telo'},
+  {k:'centro',n:['Centrolecithal','مركزية المح'],d:['Large, elongated eggs; the nucleus sits in the middle of a big yolk mass covered by a thin layer of cytoplasm.','بيض كبير ومستطيل، والنواة في نص كتلة مح كبيرة مغطاة بطبقة سيتوبلازم رفيعة.'],ex:['Many arthropods, some coelenterates','كثير من مفصليات الأرجل، وبعض الجوفمعويات'],y:.8,dist:'centro'}];
+ function egg(it){const s=svgEl('svg',{viewBox:'0 0 140 120',role:'img','aria-label':it.n[0]});const cx=70,cy=60;
+  if(it.dist==='centro'){svgEl('ellipse',{cx,cy,rx:60,ry:38,style:'fill:var(--c-cyto);stroke:var(--line)'},s);svgEl('ellipse',{cx,cy,rx:52,ry:31,style:'fill:var(--c-yolk)'},s);
+    const R=rng(9);for(let i=0;i<40;i++)svgEl('circle',{cx:cx-46+R()*92,cy:cy-24+R()*48,r:2,style:'fill:var(--c-yolk2);opacity:.6'},s);
+    svgEl('circle',{cx,cy,r:9,style:'fill:var(--c-nuc)'},s);return s}
+  svgEl('circle',{cx,cy,r:48,style:'fill:var(--c-cyto);stroke:var(--line)'},s);
+  const R=rng(3);const n=Math.round(it.y*160);
+  if(it.dist==='iso'){for(let i=0;i<n;i++){const a=R()*6.283,r=Math.sqrt(R())*44;svgEl('circle',{cx:cx+r*Math.cos(a),cy:cy+r*Math.sin(a),r:2.4,style:'fill:var(--c-yolk2)'},s)}svgEl('circle',{cx,cy,r:9,style:'fill:var(--c-nuc)'},s)}
+  else{const h=it.y; // yolk fills bottom fraction
+    const yTop=cy+48-96*h;const clip=svgEl('clipPath',{id:'cp'+it.k+Math.round(h*100)},s);svgEl('circle',{cx,cy,r:47},clip);
+    svgEl('rect',{x:0,y:yTop,width:140,height:120,'clip-path':`url(#${clip.id})`,style:'fill:var(--c-yolk)'},s);
+    svgEl('circle',{cx,cy:Math.max(cy-38,yTop-14),r:7,style:'fill:var(--c-nuc)'},s)}
+  const t1=svgEl('text',{x:cx,y:10,'text-anchor':'middle',class:'tx',style:'font-size:8px'},s);t1.textContent=it.dist==='telo'?'ANIMAL POLE':'';
+  return s}
+ function cards(list){return `<div class="defs">${list.map((it,i)=>`<div class="def" data-i="${i}"><div class="eg"></div><h4>${D(it.n)}</h4>${BI2(it.d)}<p style="margin-top:6px;font-size:.88rem"><b>${D(['e.g.','أمثلة:'])}</b> <span class="en">${it.ex[0]}</span><span class="ar">${it.ex[1]}</span></p></div>`).join('')}</div>`}
+ function fill(host,list){host.querySelectorAll('.def').forEach((d,i)=>{const g=d.querySelector('.eg');g.style.maxWidth='140px';g.appendChild(egg(list[i]))})}
+ if(PRINT){box.innerHTML=`<div class="wd"><p class="h">${D(['A. By amount of yolk','أ. حسب كمية المح'])}</p><div class="am">${cards(AM)}</div><p class="h">${D(['B. By distribution of yolk','ب. حسب توزيع المح'])}</p><div class="di">${cards(DI)}</div></div>`;
+   fill(box.querySelector('.am'),AM);fill(box.querySelector('.di'),DI);box.querySelectorAll('.defs').forEach(d=>d.style.gridTemplateColumns='repeat(4,1fr)');return}
+ box.innerHTML=`<div class="wd"><div class="seg" role="group"><button type="button" data-m="am" aria-pressed="true">${D(['By amount','حسب الكمية'])}</button><button type="button" data-m="di" aria-pressed="false">${D(['By distribution','حسب التوزيع'])}</button></div><div class="host"></div></div>`;
+ const host=box.querySelector('.host');
+ function show(m){const list=m==='am'?AM:DI;host.innerHTML=cards(list);fill(host,list);box.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+ box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>show(b.dataset.m));show('am');
+};
+})();
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

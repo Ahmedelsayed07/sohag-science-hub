@@ -1,0 +1,948 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CHEM 100 · Atoms and Electrons</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+:root{--e:#3d6fb6;--p:#e0533d;--n:#8a8f8c;--orb-s:#ff5f05;--orb-p:#3d6fb6;--orb-d:#1d7a4c;--orb-f:#9b59b6}
+.chem{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+.box{display:inline-flex;width:30px;height:30px;border:1.5px solid var(--ink);align-items:center;justify-content:center;font:600 15px var(--fm);margin-inline-end:-1.5px;background:var(--surface)}
+.cfg{display:flex;flex-wrap:wrap;gap:14px;direction:ltr}
+.cfg .sub{display:grid;gap:4px;justify-items:center}
+.cfg .sub span{font:600 12px var(--fm);color:var(--muted)}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>const F=s=>'<span class="chem">'+s.replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+\-−])/g,(m,d,sg)=>'<sup>'+d+(sg==='+'?'+':'−')+'</sup>').replace(/->/g,'→')+'</span>';
+const M_=s=>`<span class="m">${s}</span>`;
+const NUC=(A,Z,X)=>`<span class="chem" style="display:inline-grid;grid-template-columns:auto auto;line-height:1;vertical-align:middle;gap:0 1px"><span style="font-size:.7em;text-align:right">${A}</span><span style="grid-row:span 2;align-self:center;font-size:1.15em">${X}</span><span style="font-size:.7em;text-align:right">${Z}</span></span>`;
+window.COURSE={
+id:'chem',code:'CHEM 100 · CH 1–2',
+kicker:['Chemistry · CHEM 100 · Inorganic chemistry notes · Chapters 1 and 2','الكيمياء · CHEM 100 · مذكرة الكيمياء غير العضوية · الفصلين الأول والثاني'],
+title:['Atoms, Ions and Electrons','الذرات والأيونات والإلكترونات'],
+lede:['Chapter 1 builds the atom from its particles and teaches you to write and name what atoms make. Chapter 2 asks where the electrons are, and answers with energy levels, quantum numbers and electron configurations.',
+      'الفصل الأول بيبني الذرة من جسيماتها، وبيعلّمك تكتب وتسمّي المركبات اللي الذرات بتكوّنها. والفصل التاني بيسأل الإلكترونات فين، والإجابة: مستويات الطاقة وأعداد الكم والتوزيع الإلكتروني.'],
+meta:[['<b>2</b> chapters, <b>10</b> sections','<b>2</b> فصول، <b>10</b> أجزاء'],['<b>6</b> interactive tools: atom counter, formula builder, hydrogen spectrum, quantum numbers, configuration builder, photon calculator','<b>6</b> أدوات تفاعلية: عدّاد الذرة، بنّاء الصيغ، طيف الهيدروجين، أعداد الكم، التوزيع الإلكتروني، حاسبة الفوتون'],['<b>9</b> worked examples, <b>24</b> quiz questions','<b>9</b> أمثلة محلولة، <b>24</b> سؤال']],
+footer:['Based on the CHEM 100 inorganic chemistry notes (Chapters 1–2). Constants and worked answers were re-checked; corrections are marked.','مبني على مذكرة CHEM 100 للكيمياء غير العضوية (الفصلين 1 و2). الثوابت والحلول اتراجعت، والتصحيحات متعلّم عليها.'],
+sections:[
+/* 01 */
+{id:'dalton',num:'01',short:['Atomic theory','النظرية الذرية'],title:['Dalton’s atomic theory','نظرية دالتون الذرية'],
+ intro:['In the 5th century b.c. Democritus said matter is made of tiny indivisible particles, <i>atomos</i>. In 1808 John Dalton turned the idea into a precise theory, which began modern chemistry.','في القرن الخامس قبل الميلاد ديموقريطس قال إن المادة مكونة من جسيمات صغيرة جدًا لا تتجزأ اسمها <i>atomos</i>. وسنة 1808 جون دالتون حوّل الفكرة لنظرية دقيقة، وكانت دي بداية الكيمياء الحديثة.'],
+ blocks:[
+  {t:'list',items:[
+   ['<b>1.</b> Elements are made of extremely small particles called <b>atoms</b>.','<b>1.</b> العناصر مكونة من جسيمات صغيرة جدًا اسمها <b>الذرات</b>.'],
+   ['<b>2.</b> All atoms of one element are identical in size, mass and chemical properties, and differ from the atoms of every other element.','<b>2.</b> كل ذرات العنصر الواحد متطابقة في الحجم والكتلة والخواص الكيميائية، ومختلفة عن ذرات أي عنصر تاني.'],
+   ['<b>3.</b> Compounds contain atoms of more than one element, in a whole-number or simple-fraction ratio.','<b>3.</b> المركبات فيها ذرات من أكتر من عنصر، بنسبة أعداد صحيحة أو كسر بسيط.'],
+   ['<b>4.</b> A chemical reaction only separates, combines or rearranges atoms; it never creates or destroys them.','<b>4.</b> التفاعل الكيميائي بس بيفصل أو يربط أو يعيد ترتيب الذرات؛ عمره ما بيخلقها أو يفنيها.']]},
+  {t:'table',head:[['Law','القانون'],['Statement','نصه'],['Supported by','بيدعمه']],rows:[
+   [['Definite proportions (Proust, 1799)','النسب الثابتة (بروست، 1799)'],['Different samples of the same compound always contain its elements in the same proportion by mass (e.g. C : O in CO<sub>2</sub> from any source).','العينات المختلفة من نفس المركب دايمًا فيها نفس نسبة العناصر بالكتلة (زي نسبة C إلى O في CO<sub>2</sub> من أي مصدر).'],['Hypothesis 3','الفرض 3']],
+   [['Multiple proportions','النسب المتضاعفة'],['If two elements form more than one compound, the masses of one that combine with a fixed mass of the other are in small whole-number ratios: O in CO : O in CO<sub>2</sub> = 1 : 2.','لو عنصرين كوّنوا أكتر من مركب، كتل العنصر الأول اللي بتتحد مع كتلة ثابتة من التاني بتكون بنسبة أعداد صحيحة صغيرة: O في CO إلى O في CO<sub>2</sub> = 1 : 2.'],['Hypothesis 3','الفرض 3']],
+   [['Conservation of mass','بقاء الكتلة'],['Matter can be neither created nor destroyed.','المادة لا تفنى ولا تُستحدث.'],['Hypothesis 4','الفرض 4']]]},
+  {t:'note',kind:'key',x:['Strictly, Einstein showed mass and energy are one thing, so a reaction that releases energy loses a tiny mass. In chemical (not nuclear) reactions the change is far too small to detect, so mass is conserved for all practical purposes.','بالدقة، أينشتاين وضّح إن الكتلة والطاقة حاجة واحدة، فالتفاعل اللي بيطلّع طاقة بيخسر كتلة صغيرة جدًا. لكن في التفاعلات الكيميائية (مش النووية) التغيير ده أصغر من إنه يتقاس، فالكتلة محفوظة عمليًا.']}
+ ]},
+/* 02 */
+{id:'struct',num:'02',short:['Inside the atom','جوه الذرة'],title:['The structure of the atom','تركيب الذرة'],
+ intro:['An atom is the basic unit of an element that can enter into chemical combination. Experiments from the 1850s on showed it has an internal structure: electrons, protons and neutrons.','الذرة هي الوحدة الأساسية للعنصر اللي تقدر تدخل في اتحاد كيميائي. التجارب من خمسينيات القرن التسعتاشر وضّحت إن ليها تركيب داخلي: إلكترونات وبروتونات ونيوترونات.'],
+ blocks:[
+  {t:'widget',w:'timeline'},
+  {t:'table',head:[['Particle','الجسيم'],['Mass (g)','الكتلة (جم)'],['Charge (C)','الشحنة (كولوم)'],['Charge unit','وحدة الشحنة']],rows:[
+   [['Electron','الإلكترون'],{m:'9.10938 × 10<sup>−28</sup>'},{m:'−1.6022 × 10<sup>−19</sup>'},{m:'−1'}],
+   [['Proton','البروتون'],{m:'1.67262 × 10<sup>−24</sup>'},{m:'+1.6022 × 10<sup>−19</sup>'},{m:'+1'}],
+   [['Neutron','النيوترون'],{m:'1.67493 × 10<sup>−24</sup>'},{m:'0'},{m:'0'}]]},
+  {t:'note',kind:'fix',x:['Table 1.1 in the notes prints the proton’s charge as −1.6022 × 10<sup>−19</sup> C. The proton is <b>positive</b>: +1.6022 × 10<sup>−19</sup> C, equal in size and opposite in sign to the electron.','جدول 1.1 في المذكرة كاتب شحنة البروتون −1.6022 × 10<sup>−19</sup> كولوم. البروتون <b>موجب</b>: +1.6022 × 10<sup>−19</sup> كولوم، نفس مقدار شحنة الإلكترون وعكس إشارتها.']},
+  {t:'defs',items:[
+   {term:['Cathode rays → electrons','أشعة المهبط ← الإلكترونات'],text:['Rays from the negative plate bend toward a positive plate and away from a negative one, so they are negative particles. Thomson measured e/m = −1.76 × 10<sup>8</sup> C/g; Millikan’s oil drops gave e = −1.6022 × 10<sup>−19</sup> C, so m = 9.10 × 10<sup>−28</sup> g.','الأشعة الخارجة من اللوح السالب بتنحني ناحية اللوح الموجب وبعيد عن السالب، يبقى جسيمات سالبة. طومسون قاس e/m = −1.76 × 10<sup>8</sup> كولوم/جم؛ ونقط الزيت عند ميليكان أدّت e = −1.6022 × 10<sup>−19</sup> كولوم، فالكتلة 9.10 × 10<sup>−28</sup> جم.']},
+   {t:0,term:['Radioactivity','النشاط الإشعاعي'],text:['Röntgen found X rays (1895, uncharged). Becquerel found uranium darkens wrapped plates on its own; Marie Curie named it radioactivity. Decay gives α (positive particles), β (electrons) and γ (uncharged, high-energy rays).','رونتجن اكتشف أشعة X (1895، غير مشحونة). بيكريل لاحظ إن اليورانيوم بيسوّد الألواح الملفوفة لوحده، وماري كوري سمّته النشاط الإشعاعي. التحلل بيدّي ألفا (جسيمات موجبة)، وبيتا (إلكترونات)، وجاما (أشعة عالية الطاقة غير مشحونة).']},
+   {term:['Thomson’s model','نموذج طومسون'],text:['A uniform positive sphere with electrons embedded “like raisins in a cake”: the plum-pudding model.','كرة موجبة متجانسة والإلكترونات مغروسة فيها «زي الزبيب في الكيكة»: نموذج البودنج بالزبيب.']},
+   {term:['Rutherford’s gold foil (1910)','رقاقة الذهب عند رذرفورد (1910)'],text:['Most α particles passed straight through, a few were deflected strongly, and some bounced back. So the atom is mostly empty space with a tiny, dense, positive <b>nucleus</b> holding the protons.','معظم جسيمات ألفا عدّت على طول، وقليل انحرف بزاوية كبيرة، وبعضها رجع. يبقى الذرة معظمها فراغ، وفيها <b>نواة</b> صغيرة جدًا وكثيفة وموجبة فيها البروتونات.']},
+   {term:['Chadwick’s neutron (1932)','نيوترون شادويك (1932)'],text:['He : H mass ratio is 4 : 1, not 2 : 1. Bombarding beryllium with α particles released neutral particles slightly heavier than protons: neutrons.','نسبة كتلة الهيليوم للهيدروجين 4 : 1 مش 2 : 1. ولما قذف البريليوم بجسيمات ألفا طلعت جسيمات متعادلة أتقل شوية من البروتون: النيوترونات.']},
+   {term:['Size','الحجم'],text:['A typical atom has a radius of about 100 pm (1 pm = 10<sup>−12</sup> m); the nucleus about 5 × 10<sup>−3</sup> pm and only ~1/10<sup>13</sup> of the volume. If the atom were a stadium, the nucleus would be a marble.','نصف قطر الذرة حوالي 100 بيكومتر (1 بيكومتر = 10<sup>−12</sup> م)؛ والنواة حوالي 5 × 10<sup>−3</sup> بيكومتر وحجمها حوالي 1/10<sup>13</sup> من حجم الذرة. لو الذرة استاد، النواة تبقى بلية.']}]},
+  {t:'note',kind:'remember',x:['A proton is about 1840 times heavier than an electron, so almost all the mass of an atom is in its nucleus.','البروتون أتقل من الإلكترون بحوالي 1840 مرة، فتقريبًا كل كتلة الذرة في النواة.']}
+ ]},
+/* 03 */
+{id:'iso',num:'03',short:['Isotopes','النظائر'],title:['Atomic number, mass number and isotopes','العدد الذري والعدد الكتلي والنظائر'],
+ intro:['Every atom is identified by its protons and neutrons.','كل ذرة بتتعرف بعدد البروتونات والنيوترونات فيها.'],
+ blocks:[
+  {t:'formula',eq:'<i>A</i> = <i>Z</i> + <i>N</i> &nbsp;&nbsp;⇒&nbsp;&nbsp; <i>N</i> = <i>A</i> − <i>Z</i>',x:['Z (atomic number) = protons = electrons in a neutral atom. A (mass number) = protons + neutrons.','Z (العدد الذري) = البروتونات = الإلكترونات في الذرة المتعادلة. A (العدد الكتلي) = البروتونات + النيوترونات.']},
+  {t:'note',kind:'fix',x:['The notes print “mass number = number of protons <b>×</b> number of neutrons”. It is a <b>sum</b>: A = Z + N. Their own example (boron, A = 12, Z = 5 → 7 neutrons) only works with addition.','المذكرة كاتبة «العدد الكتلي = عدد البروتونات <b>×</b> عدد النيوترونات». هو <b>مجموع</b>: A = Z + N. ومثالهم نفسه (البورون، A = 12 و Z = 5 ← 7 نيوترونات) مايمشيش غير بالجمع.']},
+  {t:'p',x:['<b>Isotopes</b> have the same atomic number but different mass numbers. Hydrogen has three: '+NUC(1,1,'H')+' hydrogen, '+NUC(2,1,'H')+' deuterium and '+NUC(3,1,'H')+' tritium. Other isotopes are named by mass number: '+NUC(235,92,'U')+' uranium-235 (used in reactors) and '+NUC(238,92,'U')+' uranium-238.','<b>النظائر</b> ليها نفس العدد الذري وأعداد كتلية مختلفة. الهيدروجين ليه تلاتة: '+NUC(1,1,'H')+' الهيدروجين، '+NUC(2,1,'H')+' الديوتيريوم، '+NUC(3,1,'H')+' التريتيوم. وباقي النظائر بتتسمى بالعدد الكتلي: '+NUC(235,92,'U')+' يورانيوم-235 (في المفاعلات) و '+NUC(238,92,'U')+' يورانيوم-238.']},
+  {t:'note',kind:'key',x:['Chemistry depends on protons and electrons; neutrons take no part in ordinary reactions. So isotopes of one element react alike.','الكيمياء معتمدة على البروتونات والإلكترونات؛ النيوترونات مالهاش دور في التفاعلات العادية. عشان كده نظائر العنصر الواحد بتتفاعل زي بعض.']},
+  {t:'widget',w:'atom'},
+  {t:'example',tag:['Example 1.1','مثال 1.1'],title:['Counting particles','عدّ الجسيمات'],q:['Give the protons, neutrons and electrons in (a) '+NUC(11,5,'B')+', (b) '+NUC(199,80,'Hg')+', (c) '+NUC(200,80,'Hg')+'.','احسب البروتونات والنيوترونات والإلكترونات في (أ) '+NUC(11,5,'B')+'، (ب) '+NUC(199,80,'Hg')+'، (ج) '+NUC(200,80,'Hg')+'.'],
+   steps:[['(a) Z = 5 → 5 p, 5 e; '+M_('N = 11 − 5 = 6'),'(أ) Z = 5 ← 5 بروتون و5 إلكترون؛ '+M_('N = 11 − 5 = 6')],['(b) Z = 80 → 80 p, 80 e; '+M_('N = 199 − 80 = 119'),'(ب) Z = 80 ← 80 بروتون و80 إلكترون؛ '+M_('N = 199 − 80 = 119')],['(c) '+M_('N = 200 − 80 = 120')+'; still 80 p and 80 e.','(ج) '+M_('N = 200 − 80 = 120')+'؛ ولسه 80 بروتون و80 إلكترون.']],
+   ans:['Mercury-199 and mercury-200 are isotopes: same 80 protons, different neutrons (119 and 120).','الزئبق-199 والزئبق-200 نظائر: نفس الـ 80 بروتون، ونيوترونات مختلفة (119 و120).']}
+ ]},
+/* 04 */
+{id:'pt',num:'04',short:['Periodic table','الجدول الدوري'],title:['The periodic table','الجدول الدوري'],
+ intro:['Elements are arranged by atomic number in horizontal <b>periods</b> and vertical <b>groups</b> (families) of similar properties. Across a period, properties change gradually from metallic to non-metallic.','العناصر مرتبة بالعدد الذري في <b>دورات</b> أفقية و<b>مجموعات</b> (عائلات) رأسية خواصها متشابهة. وعلى طول الدورة الخواص بتتغير تدريجيًا من فلزية لغير فلزية.'],
+ blocks:[
+  {t:'defs',items:[
+   {term:['Metal','فلز'],text:['Good conductor of heat and electricity. Most elements are metals.','موصل جيد للحرارة والكهرباء. معظم العناصر فلزات.']},
+   {term:['Non-metal','لا فلز'],text:['Usually a poor conductor. Only 17 elements.','غالبًا موصل ضعيف. 17 عنصر بس.']},
+   {term:['Metalloid','شبه فلز'],text:['Properties between metals and non-metals. 8 elements.','خواصه بين الفلزات واللافلزات. 8 عناصر.']}]},
+  {t:'table',head:[['Group','المجموعة'],['Name','الاسم'],['Members','العناصر']],rows:[
+   [{m:'1A'},['Alkali metals','الفلزات القلوية'],{m:'Li, Na, K, Rb, Cs, Fr'}],
+   [{m:'2A'},['Alkaline earth metals','الفلزات القلوية الأرضية'],{m:'Be, Mg, Ca, Sr, Ba, Ra'}],
+   [{m:'7A'},['Halogens','الهالوجينات'],{m:'F, Cl, Br, I, At'}],
+   [{m:'8A'},['Noble (rare) gases','الغازات النبيلة (الخاملة)'],{m:'He, Ne, Ar, Kr, Xe, Rn'}]]}
+ ]},
+/* 05 */
+{id:'mol',num:'05',short:['Molecules & ions','الجزيئات والأيونات'],title:['Molecules, ions and formulas','الجزيئات والأيونات والصيغ'],
+ intro:['Only the six noble gases exist in nature as single atoms (monatomic gases). Everything else is molecules or ions.','الغازات النبيلة الستة بس هي اللي موجودة في الطبيعة كذرات منفردة (غازات أحادية الذرة). وكل حاجة تانية جزيئات أو أيونات.'],
+ blocks:[
+  {t:'defs',items:[
+   {term:['Molecule','الجزيء'],text:['At least two atoms in a definite arrangement held by chemical bonds. Neutral. A molecule is not necessarily a compound: H<sub>2</sub> is an element.','ذرتين على الأقل بترتيب محدد ومربوطين بروابط كيميائية. متعادل. والجزيء مش لازم يكون مركب: H<sub>2</sub> عنصر.']},
+   {term:['Diatomic','ثنائي الذرة'],text:['Two atoms: H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub>, and also HCl, CO.','ذرتين: H<sub>2</sub>، N<sub>2</sub>، O<sub>2</sub>، F<sub>2</sub>، Cl<sub>2</sub>، Br<sub>2</sub>، I<sub>2</sub>، وكمان HCl و CO.']},
+   {term:['Polyatomic molecule','جزيء متعدد الذرات'],text:['More than two atoms: O<sub>3</sub>, H<sub>2</sub>O, NH<sub>3</sub>.','أكتر من ذرتين: O<sub>3</sub>، H<sub>2</sub>O، NH<sub>3</sub>.']},
+   {term:['Cation / anion','كاتيون / أنيون'],text:['A cation has lost electrons (Na → Na<sup>+</sup>: 11 p, 10 e). An anion has gained electrons (Cl → Cl<sup>−</sup>: 17 p, 18 e). Metals usually form cations; non-metals form anions.','الكاتيون فقد إلكترونات (Na ← Na<sup>+</sup>: 11 بروتون و10 إلكترون). والأنيون اكتسب إلكترونات (Cl ← Cl<sup>−</sup>: 17 بروتون و18 إلكترون). الفلزات غالبًا بتكوّن كاتيونات، واللافلزات أنيونات.']},
+   {term:['Polyatomic ion','أيون متعدد الذرات'],text:['A charged group of atoms: OH<sup>−</sup> hydroxide, CN<sup>−</sup> cyanide, NH<sub>4</sub><sup>+</sup> ammonium.','مجموعة ذرات مشحونة: OH<sup>−</sup> هيدروكسيد، CN<sup>−</sup> سيانيد، NH<sub>4</sub><sup>+</sup> أمونيوم.']},
+   {term:['Allotropes','المتآصلات'],text:['Different forms of one element: O<sub>2</sub> and O<sub>3</sub>; diamond and graphite.','أشكال مختلفة لنفس العنصر: O<sub>2</sub> و O<sub>3</sub>؛ الألماس والجرافيت.']}]},
+  {t:'note',kind:'fix',x:['The notes list “N<sup>3+</sup>” and “NH<sup>+</sup> (ammonium)”. Nitrogen gains three electrons to form the nitride ion <b>N<sup>3−</sup></b>, and ammonium is <b>NH<sub>4</sub><sup>+</sup></b>.','المذكرة كاتبة «N<sup>3+</sup>» و«NH<sup>+</sup> (أمونيوم)». النيتروجين بيكتسب 3 إلكترونات ويبقى أيون النيتريد <b>N<sup>3−</sup></b>، والأمونيوم هو <b>NH<sub>4</sub><sup>+</sup></b>.']},
+  {t:'table',head:[['Formula type','نوع الصيغة'],['Tells you','بتقولك'],['Example','مثال']],rows:[
+   [['Molecular','الجزيئية'],['The exact number of each atom in one molecule','العدد الفعلي لكل ذرة في الجزيء'],[F('H2O2')+', '+F('N2H4'),F('H2O2')+'، '+F('N2H4')]],
+   [['Empirical','الأولية (الأبسط)'],['The simplest whole-number ratio of atoms','أبسط نسبة أعداد صحيحة بين الذرات'],[F('HO')+', '+F('NH2'),F('HO')+'، '+F('NH2')]],
+   [['Structural','البنائية'],['How the atoms are bonded','الذرات مربوطة ببعض إزاي'],['H–O–H','H–O–H']]]},
+  {t:'p',x:['For many molecules the two are the same: H<sub>2</sub>O, NH<sub>3</sub>, CO<sub>2</sub>, CH<sub>4</sub>. <b>Ball-and-stick</b> models show 3-D arrangement clearly but exaggerate distances; <b>space-filling</b> models show true relative sizes but hide the 3-D positions.','في جزيئات كتير الصيغتين واحد: H<sub>2</sub>O، NH<sub>3</sub>، CO<sub>2</sub>، CH<sub>4</sub>. نماذج <b>الكور والعصيان</b> بتوضح الترتيب الثلاثي الأبعاد كويس لكنها بتكبّر المسافات؛ ونماذج <b>ملء الفراغ</b> بتوضح الأحجام النسبية الحقيقية لكنها بتخبي الأماكن الثلاثية الأبعاد.']},
+  {t:'h',x:['Formulas of ionic compounds','صيغ المركبات الأيونية']},
+  {t:'p',x:['Ionic solids have no discrete molecules (each Na<sup>+</sup> in NaCl is held by six Cl<sup>−</sup>), so their formulas are empirical. The charges must add to zero: <b>the cation’s subscript equals the anion’s charge, and the anion’s subscript equals the cation’s charge</b>, then reduce.','الجوامد الأيونية مافيهاش جزيئات منفصلة (كل Na<sup>+</sup> في NaCl محاط بست Cl<sup>−</sup>)، فصيغها أولية. ومجموع الشحنات لازم يساوي صفر: <b>رقم الكاتيون = شحنة الأنيون، ورقم الأنيون = شحنة الكاتيون</b>، وبعدين نختصر.']},
+  {t:'widget',w:'ionic'}
+ ]},
+/* 06 */
+{id:'name',num:'06',short:['Naming','التسمية'],title:['Naming compounds','تسمية المركبات'],
+ intro:['There are over 20 million known compounds, so chemists use a system of rules. First split <b>inorganic</b> from <b>organic</b> compounds (carbon with hydrogen, oxygen, nitrogen, sulfur).','فيه أكتر من 20 مليون مركب معروف، عشان كده الكيميائيين بيستخدموا نظام قواعد. الأول افصل المركبات <b>غير العضوية</b> عن <b>العضوية</b> (كربون مع هيدروجين وأكسجين ونيتروجين وكبريت).'],
+ blocks:[
+  {t:'table',head:[['Type','النوع'],['Rule','القاعدة'],['Examples','أمثلة']],rows:[
+   [['Ionic, fixed-charge metal','أيوني، فلز شحنته ثابتة'],['Name the cation (the metal), then the anion with “-ide” for a monatomic anion','اسم الكاتيون (الفلز) وبعده الأنيون بنهاية «-ide» لو أحادي الذرة'],['NaCl sodium chloride; KBr potassium bromide; ZnI<sub>2</sub> zinc iodide; Al<sub>2</sub>O<sub>3</sub> aluminum oxide','NaCl كلوريد الصوديوم؛ KBr بروميد البوتاسيوم؛ ZnI<sub>2</sub> يوديد الخارصين؛ Al<sub>2</sub>O<sub>3</sub> أكسيد الألومنيوم']],
+   [['Ionic, variable-charge metal (transition metals)','أيوني، فلز شحنته متغيرة (الفلزات الانتقالية)'],['Stock system: Roman numeral for the charge. Older names: “-ous” = lower, “-ic” = higher charge','نظام ستوك: رقم روماني للشحنة. والتسمية القديمة: «-ous» للأقل و«-ic» للأعلى'],['FeCl<sub>2</sub> iron(II) chloride (ferrous); FeCl<sub>3</sub> iron(III) chloride (ferric)','FeCl<sub>2</sub> كلوريد الحديد(II) (حديدوز)؛ FeCl<sub>3</sub> كلوريد الحديد(III) (حديديك)']],
+   [['Molecular (two non-metals)','جزيئي (لافلزين)'],['Greek prefixes for the number of atoms; “mono” is dropped on the first element','بادئات يونانية لعدد الذرات؛ وكلمة «mono» بتتشال من أول عنصر'],['CO carbon monoxide; CO<sub>2</sub> carbon dioxide; SO<sub>3</sub> sulfur trioxide; N<sub>2</sub>O<sub>4</sub> dinitrogen tetroxide; AsF<sub>3</sub> arsenic trifluoride','CO أول أكسيد الكربون؛ CO<sub>2</sub> ثاني أكسيد الكربون؛ SO<sub>3</sub> ثالث أكسيد الكبريت؛ N<sub>2</sub>O<sub>4</sub> رابع أكسيد ثنائي النيتروجين؛ AsF<sub>3</sub> ثلاثي فلوريد الزرنيخ']],
+   [['Binary acids','الأحماض الثنائية'],['“hydro- … -ic acid” in water','«hydro- … -ic acid» في الماء'],['HCl hydrochloric acid; HF hydrofluoric acid','HCl حمض الهيدروكلوريك؛ HF حمض الهيدروفلوريك']]]},
+  {t:'table',head:[['Prefix','البادئة'],['Number','العدد']],key:false,rows:[[{m:'mono · di · tri · tetra · penta'},{m:'1 · 2 · 3 · 4 · 5'}],[{m:'hexa · hepta · octa · nona · deca'},{m:'6 · 7 · 8 · 9 · 10'}]]},
+  {t:'h',x:['Oxoacids and oxoanions','الأحماض الأكسجينية وأنيوناتها']},
+  {t:'p',x:['Start from the reference “-ic” acid and count oxygens: one more O → “per…-ic”; one fewer → “…-ous”; two fewer → “hypo…-ous”. For the anion, “-ic” becomes “-ate” and “-ous” becomes “-ite”.','ابدأ من الحمض المرجعي اللي آخره «-ic» وعدّ الأكسجين: أكسجين زيادة ← «per…-ic»؛ أكسجين أقل ← «…-ous»؛ اتنين أقل ← «hypo…-ous». وفي الأنيون «-ic» بتبقى «-ate» و«-ous» بتبقى «-ite».']},
+  {t:'table',head:[['Acid','الحمض'],['Name','الاسم'],['Anion','الأنيون'],['Name','الاسم']],rows:[
+   [F('HClO4'),['perchloric acid','حمض البيركلوريك'],F('ClO4^-'),['perchlorate','بيركلورات']],
+   [F('HClO3'),['chloric acid (reference)','حمض الكلوريك (المرجع)'],F('ClO3^-'),['chlorate','كلورات']],
+   [F('HClO2'),['chlorous acid','حمض الكلوروز'],F('ClO2^-'),['chlorite','كلوريت']],
+   [F('HClO'),['hypochlorous acid','حمض الهيبوكلوروز'],F('ClO^-'),['hypochlorite','هيبوكلوريت']],
+   [F('HNO3')+' / '+F('HNO2'),['nitric / nitrous acid','حمض النيتريك / النيتروز'],F('NO3^-')+' / '+F('NO2^-'),['nitrate / nitrite','نترات / نيتريت']],
+   [F('H2SO4')+' / '+F('H2SO3'),['sulfuric / sulfurous acid','حمض الكبريتيك / الكبريتوز'],F('SO4^2-')+' / '+F('SO3^2-'),['sulfate / sulfite','كبريتات / كبريتيت']]]},
+  {t:'note',kind:'tip',x:['Anions that still carry H add “hydrogen”: HSO<sub>4</sub><sup>−</sup> hydrogen sulfate, HCO<sub>3</sub><sup>−</sup> hydrogen carbonate (bicarbonate), H<sub>2</sub>PO<sub>4</sub><sup>−</sup> dihydrogen phosphate.','الأنيونات اللي لسه فيها هيدروجين بنزوّد كلمة «hydrogen»: HSO<sub>4</sub><sup>−</sup> كبريتات هيدروجينية، HCO<sub>3</sub><sup>−</sup> كربونات هيدروجينية (بيكربونات)، H<sub>2</sub>PO<sub>4</sub><sup>−</sup> فوسفات ثنائية الهيدروجين.']},
+  {t:'h',x:['Introduction to organic compounds','مقدمة في المركبات العضوية']},
+  {t:'p',x:['The simplest organic compounds are <b>hydrocarbons</b> (only C and H). The straight-chain <b>alkanes</b>, C<sub>n</sub>H<sub>2n+2</sub>, end in “-ane”; from C<sub>5</sub> on, the Greek prefixes give the number of carbons. Replacing an H by a functional group (–OH, –NH<sub>2</sub>, –COOH) gives other families.','أبسط المركبات العضوية هي <b>الهيدروكربونات</b> (كربون وهيدروجين بس). و<b>الألكانات</b> مستقيمة السلسلة، C<sub>n</sub>H<sub>2n+2</sub>، آخرها «-ane»؛ ومن C<sub>5</sub> البادئات اليونانية بتحدد عدد الكربون. ولو استبدلنا H بمجموعة وظيفية (–OH، –NH<sub>2</sub>، –COOH) بتطلع عائلات تانية.']},
+  {t:'table',head:[['n','n'],['Name','الاسم'],['Formula','الصيغة']],rows:[[{m:'1'},['methane','ميثان'],F('CH4')],[{m:'2'},['ethane','إيثان'],F('C2H6')],[{m:'3'},['propane','بروبان'],F('C3H8')],[{m:'4'},['butane','بيوتان'],F('C4H10')],[{m:'5'},['pentane','بنتان'],F('C5H12')],[{m:'6'},['hexane','هكسان'],F('C6H14')],[{m:'7'},['heptane','هبتان'],F('C7H16')],[{m:'8'},['octane','أوكتان'],F('C8H18')],[{m:'9'},['nonane','نونان'],F('C9H20')],[{m:'10'},['decane','ديكان'],F('C10H22')]]}
+ ]},
+/* 07 */
+{id:'quantum',num:'07',short:['Quantum theory','نظرية الكم'],title:['From classical physics to quantum theory','من الفيزياء الكلاسيكية لنظرية الكم'],
+ intro:['Classical physics could not explain how atoms emit light. In 1900 Max Planck proposed that atoms emit energy only in whole-number multiples of a smallest packet, the <b>quantum</b>.','الفيزياء الكلاسيكية ماقدرتش تفسر الذرات بتطلّع ضوء إزاي. سنة 1900 ماكس بلانك اقترح إن الذرات بتطلّع طاقة بمضاعفات صحيحة بس من أصغر كمية، اسمها <b>الكم</b>.'],
+ blocks:[
+  {t:'formula',eq:'<i>u</i> = λ · ν',x:['A wave’s speed = wavelength × frequency. For light in vacuum, u = c = 3.00 × 10<sup>8</sup> m/s. Frequency unit: 1 Hz = 1 cycle/s.','سرعة الموجة = الطول الموجي × التردد. وللضوء في الفراغ u = c = 3.00 × 10<sup>8</sup> م/ث. ووحدة التردد: 1 هرتز = 1 دورة/ث.']},
+  {t:'formula',eq:'<i>E</i> = <i>h</i>ν = <i>hc</i>/λ',x:['Energy of one quantum (photon). h = 6.63 × 10<sup>−34</sup> J·s, Planck’s constant. Higher frequency, shorter wavelength → more energy.','طاقة الكم الواحد (الفوتون). h = 6.63 × 10<sup>−34</sup> جول·ث، ثابت بلانك. تردد أعلى، طول موجي أقصر ← طاقة أكبر.']},
+  {t:'example',tag:['Example','مثال'],title:['Green traffic light','إشارة المرور الخضرا'],q:['The wavelength of the green light from a traffic signal is 522 nm. What is its frequency?','الطول الموجي للضوء الأخضر في إشارة المرور 522 نانومتر. احسب تردده.'],
+   steps:[[M_('λ = 522 nm = 522 × 10⁻⁹ m'),M_('λ = 522 nm = 522 × 10⁻⁹ m')],[M_('ν = c/λ = 3.00×10⁸ / 522×10⁻⁹')+'',M_('ν = c/λ = 3.00×10⁸ / 522×10⁻⁹')]],ans:['ν = 5.75 × 10<sup>14</sup> s<sup>−1</sup> (Hz)','ν = 5.75 × 10<sup>14</sup> ث<sup>−1</sup> (هرتز)']},
+  {t:'h',x:['The photoelectric effect (Einstein, 1905)','التأثير الكهروضوئي (أينشتاين، 1905)']},
+  {t:'p',x:['Light shining on a metal ejects electrons only if its frequency is above a <b>threshold</b>, however bright the light. Einstein explained it by treating light as particles, <b>photons</b>, each with energy hν. The photon spends W (the binding energy, or work function) to free the electron; the rest becomes kinetic energy.','الضوء لما يقع على فلز بيطلّع إلكترونات بس لو تردده أعلى من <b>حد معين</b>، مهما كان الضوء قوي. أينشتاين فسّر ده بإن الضوء جسيمات اسمها <b>فوتونات</b>، كل واحد طاقته hν. الفوتون بيصرف W (طاقة الربط أو دالة الشغل) عشان يحرر الإلكترون، والباقي بيبقى طاقة حركة.']},
+  {t:'formula',eq:'<i>h</i>ν = KE + <i>W</i> &nbsp;⇒&nbsp; KE = <i>h</i>ν − <i>W</i>',x:['A brighter beam (same frequency) means more photons, so more electrons, but not faster ones.','الضوء الأقوى (بنفس التردد) يعني فوتونات أكتر، فإلكترونات أكتر، لكن مش أسرع.']},
+  {t:'widget',w:'photon'},
+  {t:'example',tag:['Example','مثال'],title:['Caesium metal','فلز السيزيوم'],q:['The work function of caesium is 3.42 × 10<sup>−19</sup> J. (a) Find the minimum frequency to release electrons. (b) Find the kinetic energy of the ejected electron with light of 1.00 × 10<sup>15</sup> s<sup>−1</sup>.','دالة الشغل للسيزيوم 3.42 × 10<sup>−19</sup> جول. (أ) احسب أقل تردد يحرر إلكترونات. (ب) احسب طاقة حركة الإلكترون مع ضوء تردده 1.00 × 10<sup>15</sup> ث<sup>−1</sup>.'],
+   steps:[['(a) At threshold KE = 0: '+M_('ν = W/h = 3.42×10⁻¹⁹ / 6.63×10⁻³⁴ = 5.16×10¹⁴ s⁻¹'),'(أ) عند الحد KE = 0: '+M_('ν = W/h = 3.42×10⁻¹⁹ / 6.63×10⁻³⁴ = 5.16×10¹⁴ s⁻¹')],['(b) '+M_('KE = hν − W = (6.63×10⁻³⁴)(1.00×10¹⁵) − 3.42×10⁻¹⁹'),'(ب) '+M_('KE = hν − W = (6.63×10⁻³⁴)(1.00×10¹⁵) − 3.42×10⁻¹⁹')],[M_('= 6.63×10⁻¹⁹ − 3.42×10⁻¹⁹ = 3.21×10⁻¹⁹ J'),M_('= 6.63×10⁻¹⁹ − 3.42×10⁻¹⁹ = 3.21×10⁻¹⁹ J')]],ans:['(a) 5.16 × 10<sup>14</sup> s<sup>−1</sup>; (b) 3.21 × 10<sup>−19</sup> J','(أ) 5.16 × 10<sup>14</sup> ث<sup>−1</sup>؛ (ب) 3.21 × 10<sup>−19</sup> جول']}
+ ]},
+/* 08 */
+{id:'bohr',num:'08',short:['Bohr model','نموذج بور'],title:['Bohr’s theory of the hydrogen atom','نظرية بور لذرة الهيدروجين'],
+ intro:['Heated gases do not give a continuous rainbow; they give bright <b>lines</b> at particular wavelengths, a fingerprint of each element. In 1913 Bohr explained hydrogen’s lines: the electron can only have certain energies.','الغازات لما تتسخن مابتدّيش قوس قزح متصل؛ بتدّي <b>خطوط</b> منورة عند أطوال موجية معينة، زي بصمة لكل عنصر. سنة 1913 بور فسّر خطوط الهيدروجين: الإلكترون ليه طاقات معينة بس.'],
+ blocks:[
+  {t:'formula',eq:'<i>E</i><sub>n</sub> = −<i>R</i><sub>H</sub>(1/<i>n</i>²)',x:['R<sub>H</sub> = 2.18 × 10<sup>−18</sup> J (Rydberg constant); n = 1, 2, 3… is the principal quantum number. n = 1 is the most stable, the <b>ground state</b>; higher n are <b>excited states</b>. The minus sign means the bound electron is lower in energy than a free one.','R<sub>H</sub> = 2.18 × 10<sup>−18</sup> جول (ثابت ريدبرج)؛ و n = 1، 2، 3… هو عدد الكم الرئيسي. n = 1 هو الأثبت، <b>الحالة الأرضية</b>؛ والأعلى <b>حالات مثارة</b>. والإشارة السالبة معناها إن الإلكترون المرتبط طاقته أقل من الحر.']},
+  {t:'formula',eq:'Δ<i>E</i> = <i>h</i>ν = <i>R</i><sub>H</sub>(1/<i>n</i><sub>i</sub>² − 1/<i>n</i><sub>f</sub>²)',x:['When the electron falls from n<sub>i</sub> to a lower n<sub>f</sub>, ΔE is negative and a photon of energy |ΔE| is emitted.','لما الإلكترون ينزل من n<sub>i</sub> لـ n<sub>f</sub> أقل، ΔE بتبقى سالبة وبيطلع فوتون طاقته |ΔE|.']},
+  {t:'widget',w:'spectrum'},
+  {t:'table',head:[['Series','السلسلة'],['n<sub>f</sub>','n<sub>f</sub>'],['n<sub>i</sub>','n<sub>i</sub>'],['Region','المنطقة']],rows:[[['Lyman','ليمان'],{m:'1'},{m:'2, 3, 4…'},['Ultraviolet','فوق البنفسجية']],[['Balmer','بالمر'],{m:'2'},{m:'3, 4, 5…'},['Visible and UV','المرئية وفوق البنفسجية']],[['Paschen','باشن'],{m:'3'},{m:'4, 5, 6…'},['Infrared','تحت الحمراء']],[['Brackett','براكت'],{m:'4'},{m:'5, 6, 7…'},['Infrared','تحت الحمراء']]]},
+  {t:'example',tag:['Example','مثال'],title:['n = 5 → n = 2','n = 5 ← n = 2'],q:['What is the wavelength of the photon emitted when the electron in a hydrogen atom falls from n = 5 to n = 2?','احسب الطول الموجي للفوتون الخارج لما إلكترون ذرة الهيدروجين ينزل من n = 5 لـ n = 2.'],
+   steps:[[M_('ΔE = 2.18×10⁻¹⁸ (1/25 − 1/4) = 2.18×10⁻¹⁸ × (−0.21)'),M_('ΔE = 2.18×10⁻¹⁸ (1/25 − 1/4) = 2.18×10⁻¹⁸ × (−0.21)')],[M_('ΔE = −4.58×10⁻¹⁹ J')+' (energy given out)',M_('ΔE = −4.58×10⁻¹⁹ J')+' (طاقة خارجة)'],[M_('λ = hc/|ΔE| = (6.63×10⁻³⁴)(3.00×10⁸) / 4.58×10⁻¹⁹'),M_('λ = hc/|ΔE| = (6.63×10⁻³⁴)(3.00×10⁸) / 4.58×10⁻¹⁹')]],ans:['λ = 4.34 × 10<sup>−7</sup> m = 434 nm: a violet line of the Balmer series.','λ = 4.34 × 10<sup>−7</sup> م = 434 نانومتر: خط بنفسجي من سلسلة بالمر.']},
+  {t:'h',x:['The electron as a wave','الإلكترون كموجة']},
+  {t:'formula',eq:'λ = <i>h</i> / (<i>m</i><i>u</i>)',x:['de Broglie (1924): any moving particle has a wavelength. In Bohr’s atom the electron is a standing wave, so 2πr = nλ; that is why only certain orbits are allowed. Davisson, Germer and G. P. Thomson confirmed electron diffraction.','دي برولي (1924): أي جسيم متحرك ليه طول موجي. وفي ذرة بور الإلكترون موجة واقفة، فـ 2πr = nλ؛ وعشان كده مدارات معينة بس هي المسموحة. ودافيسون وجيرمر وج. ب. طومسون أثبتوا حيود الإلكترونات.']},
+  {t:'example',tag:['Example','مثال'],title:['Tennis ball vs electron','كورة تنس مقابل إلكترون'],q:['Find the de Broglie wavelength of (a) a 6.0 × 10<sup>−2</sup> kg tennis ball at 68 m/s, (b) an electron (9.1094 × 10<sup>−31</sup> kg) at 68 m/s.','احسب طول موجة دي برولي لـ (أ) كورة تنس كتلتها 6.0 × 10<sup>−2</sup> كجم بسرعة 68 م/ث، (ب) إلكترون (9.1094 × 10<sup>−31</sup> كجم) بسرعة 68 م/ث.'],
+   steps:[['(a) '+M_('λ = 6.63×10⁻³⁴ / (0.060 × 68) = 1.6×10⁻³⁴ m'),'(أ) '+M_('λ = 6.63×10⁻³⁴ / (0.060 × 68) = 1.6×10⁻³⁴ m')],['(b) '+M_('λ = 6.63×10⁻³⁴ / (9.1094×10⁻³¹ × 68) = 1.1×10⁻⁵ m'),'(ب) '+M_('λ = 6.63×10⁻³⁴ / (9.1094×10⁻³¹ × 68) = 1.1×10⁻⁵ m')]],ans:['The ball’s wavelength is far too small to observe; the electron’s (≈ 1.1 × 10<sup>4</sup> nm, infrared range) is measurable. Wave behaviour matters only for tiny particles.','طول موجة الكورة أصغر بكتير من إنه يتشاف؛ أما الإلكترون (≈ 1.1 × 10<sup>4</sup> نانومتر، مدى تحت الحمراء) فيتقاس. السلوك الموجي بيفرق بس مع الجسيمات الصغيرة جدًا.']},
+  {t:'h',x:['Quantum mechanics','ميكانيكا الكم']},
+  {t:'list',items:[
+   ['Bohr’s model works only for hydrogen; it fails for atoms with more than one electron.','نموذج بور بيشتغل مع الهيدروجين بس؛ وبيفشل مع الذرات اللي فيها أكتر من إلكترون.'],
+   ['<b>Heisenberg uncertainty principle</b>: it is impossible to know both the momentum and the position of a particle exactly: Δx · Δp ≥ h/4π. So an electron cannot move on a well-defined orbit.','<b>مبدأ عدم التأكد لهايزنبرج</b>: مستحيل نعرف كمية الحركة والموضع لجسيم بدقة في نفس الوقت: Δx · Δp ≥ h/4π. يعني الإلكترون مايقدرش يمشي على مدار محدد.'],
+   ['<b>Schrödinger equation</b> (1926) treats the electron with both mass (particle) and a wave function ψ. ψ<sup>2</sup> gives the <b>probability</b> of finding the electron in a region: the electron density.','<b>معادلة شرودنجر</b> (1926) بتتعامل مع الإلكترون بكتلة (جسيم) ودالة موجية ψ. و ψ<sup>2</sup> بتدّي <b>احتمال</b> وجود الإلكترون في منطقة: الكثافة الإلكترونية.'],
+   ['An <b>atomic orbital</b> is the wave function of an electron: the region where it is most likely found.','<b>الأوربيتال الذري</b> هو الدالة الموجية للإلكترون: المنطقة اللي غالبًا بيكون فيها.']]}
+ ]},
+/* 09 */
+{id:'qn',num:'09',short:['Quantum numbers','أعداد الكم'],title:['Quantum numbers and orbitals','أعداد الكم والأوربيتالات'],
+ intro:['Three quantum numbers come from Schrödinger’s equation and describe an orbital; a fourth describes the spin of one electron.','تلات أعداد كم طالعين من معادلة شرودنجر وبيوصفوا الأوربيتال؛ والرابع بيوصف دوران الإلكترون الواحد.'],
+ blocks:[
+  {t:'table',head:[['Number','العدد'],['Allowed values','القيم المسموحة'],['Tells you','بيحدد']],rows:[
+   [['Principal, n','الرئيسي n'],{m:'1, 2, 3, …'},['Energy (in H) and size: larger n, farther from the nucleus. Same n = a <b>shell</b>.','الطاقة (في الهيدروجين) والحجم: n أكبر، أبعد عن النواة. نفس n = <b>غلاف</b>.']],
+   [['Angular momentum, ℓ','الثانوي (الزخم الزاوي) ℓ'],{m:'0 … n − 1'},['Shape: 0 = s, 1 = p, 2 = d, 3 = f. Same n and ℓ = a <b>subshell</b>.','الشكل: 0 = s، 1 = p، 2 = d، 3 = f. نفس n و ℓ = <b>غلاف فرعي</b>.']],
+   [['Magnetic, m<sub>ℓ</sub>','المغناطيسي m<sub>ℓ</sub>'],{m:'−ℓ … 0 … +ℓ'},['Orientation in space. 2ℓ + 1 values = number of orbitals in the subshell.','الاتجاه في الفراغ. عدد القيم 2ℓ + 1 = عدد الأوربيتالات في الغلاف الفرعي.']],
+   [['Spin, m<sub>s</sub>','المغزلي m<sub>s</sub>'],{m:'+½ or −½'},['The two spin directions of an electron (it acts like a tiny magnet).','اتجاهين لدوران الإلكترون (بيتصرف زي مغناطيس صغير).']]]},
+  {t:'note',kind:'remember',x:['s, p, d, f come from spectral lines that were <b>s</b>harp, <b>p</b>rincipal, <b>d</b>iffuse and <b>f</b>undamental.','الحروف s و p و d و f جاية من وصف خطوط الطيف: <b>s</b>harp (حاد)، و<b>p</b>rincipal (رئيسي)، و<b>d</b>iffuse (منتشر)، و<b>f</b>undamental (أساسي).']},
+  {t:'widget',w:'qn'},
+  {t:'defs',items:[
+   {term:['s orbitals','أوربيتالات s'],text:['Spherical; one per shell. Size grows with n (1s < 2s < 3s).','كروية؛ واحد في كل غلاف. وحجمها بيكبر مع n (1s < 2s < 3s).']},
+   {term:['p orbitals','أوربيتالات p'],text:['From n = 2. Three dumbbell-shaped orbitals, p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>, along the three axes; equal energy.','من n = 2. تلات أوربيتالات شكلها زي الدمبل، p<sub>x</sub> و p<sub>y</sub> و p<sub>z</sub> على المحاور التلاتة؛ ونفس الطاقة.']},
+   {term:['d and f orbitals','أوربيتالات d و f'],text:['From n = 3 there are five d orbitals; from n = 4 seven f orbitals. More complex shapes.','من n = 3 فيه خمس أوربيتالات d؛ ومن n = 4 سبعة f. أشكالها أعقد.']},
+   {term:['Orbital energies','طاقات الأوربيتالات'],text:['In hydrogen, energy depends only on n (2s = 2p). In many-electron atoms it also depends on ℓ: 1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p…','في الهيدروجين الطاقة بتعتمد على n بس (2s = 2p). وفي الذرات متعددة الإلكترونات بتعتمد كمان على ℓ: 1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p…']}]},
+  {t:'note',kind:'key',x:['A shell n holds n<sup>2</sup> orbitals and at most 2n<sup>2</sup> electrons: n = 1 → 2, n = 2 → 8, n = 3 → 18.','الغلاف n فيه n<sup>2</sup> أوربيتال وبيشيل لحد 2n<sup>2</sup> إلكترون: n = 1 ← 2، n = 2 ← 8، n = 3 ← 18.']}
+ ]},
+/* 10 */
+{id:'config',num:'10',short:['Configurations','التوزيع الإلكتروني'],title:['Electron configuration and the building-up principle','التوزيع الإلكتروني ومبدأ البناء'],
+ intro:['The electron configuration shows how electrons are distributed among the orbitals: 1s<sup>2</sup> means two electrons in the 1s orbital. Three rules decide it.','التوزيع الإلكتروني بيوضح الإلكترونات متوزعة إزاي على الأوربيتالات: 1s<sup>2</sup> يعني إلكترونين في أوربيتال 1s. وتلات قواعد بتحدده.'],
+ blocks:[
+  {t:'defs',items:[
+   {term:['Aufbau (building-up) principle','مبدأ البناء (أوفباو)'],text:['Electrons fill orbitals from the lowest energy upward, as protons are added one by one.','الإلكترونات بتملا الأوربيتالات من الأقل طاقة للأعلى، مع إضافة البروتونات واحد واحد.']},
+   {term:['Pauli exclusion principle','مبدأ الاستبعاد لباولي'],text:['No two electrons in an atom can have the same four quantum numbers. So one orbital holds at most two electrons, with opposite spins.','مفيش إلكترونين في الذرة ليهم نفس أعداد الكم الأربعة. يعني الأوربيتال الواحد بيشيل إلكترونين بالكتير، بغزلين متعاكسين.']},
+   {term:['Hund’s rule','قاعدة هوند'],text:['In orbitals of equal energy, electrons spread out with parallel spins before pairing: the most stable arrangement has the most parallel spins. Nitrogen 2p<sup>3</sup> = ↑ ↑ ↑.','في الأوربيتالات المتساوية الطاقة، الإلكترونات بتتوزع فرادى بغزل متوازي قبل ما تتزاوج: الترتيب الأثبت فيه أكبر عدد غزل متوازي. النيتروجين 2p<sup>3</sup> = ↑ ↑ ↑.']},
+   {term:['Para- vs diamagnetic','بارا مقابل دايا مغناطيسي'],text:['Unpaired electrons → <b>paramagnetic</b> (attracted to a magnet). All paired → <b>diamagnetic</b> (slightly repelled).','إلكترونات منفردة ← <b>بارامغناطيسي</b> (بينجذب للمغناطيس). كلها متزاوجة ← <b>دايامغناطيسي</b> (بيتنافر شوية).']}]},
+  {t:'widget',w:'config'},
+  {t:'note',kind:'remember',x:['Filling order: 1s 2s 2p 3s 3p <b>4s 3d</b> 4p 5s 4d 5p 6s 4f 5d 6p. Exceptions to learn: Cr = [Ar]4s<sup>1</sup>3d<sup>5</sup> and Cu = [Ar]4s<sup>1</sup>3d<sup>10</sup>, because half-filled and filled d subshells are extra stable.','ترتيب الملء: 1s 2s 2p 3s 3p <b>4s 3d</b> 4p 5s 4d 5p 6s 4f 5d 6p. استثناءات لازم تحفظها: Cr = [Ar]4s<sup>1</sup>3d<sup>5</sup> و Cu = [Ar]4s<sup>1</sup>3d<sup>10</sup>، لأن الغلاف الفرعي d النص ممتلئ أو الممتلئ ثابت أكتر.']},
+  {t:'p',x:['<b>Noble-gas core</b>: write the previous noble gas in brackets, then the outer electrons. Na = [Ne]3s<sup>1</sup>; K = [Ar]4s<sup>1</sup>; Fe = [Ar]4s<sup>2</sup>3d<sup>6</sup>.','<b>قلب الغاز النبيل</b>: اكتب الغاز النبيل اللي قبله بين أقواس، وبعدين الإلكترونات الخارجية. Na = [Ne]3s<sup>1</sup>؛ K = [Ar]4s<sup>1</sup>؛ Fe = [Ar]4s<sup>2</sup>3d<sup>6</sup>.']}
+ ]}
+],
+quiz:[
+ {q:['Which of Dalton’s hypotheses is another statement of the law of conservation of mass?','أي فرض من فروض دالتون هو صيغة تانية لقانون بقاء الكتلة؟'],o:[['Elements are made of atoms','العناصر مكونة من ذرات'],['Atoms of one element are identical','ذرات العنصر الواحد متطابقة'],['Compounds have whole-number ratios','المركبات ليها نسب أعداد صحيحة'],['Reactions only rearrange atoms','التفاعلات بتعيد ترتيب الذرات بس']],a:3,w:['Atoms are neither created nor destroyed, so mass is conserved.','الذرات لا بتتخلق ولا بتفنى، فالكتلة محفوظة.']},
+ {q:['CO and CO<sub>2</sub> illustrate the law of:','CO و CO<sub>2</sub> بيوضحوا قانون:'],o:[['Definite proportions','النسب الثابتة'],['Multiple proportions','النسب المتضاعفة'],['Conservation of mass','بقاء الكتلة'],['Octaves','الثمانيات']],a:1,w:['O per fixed C is 1 : 2.','الأكسجين لكل كمية كربون ثابتة 1 : 2.']},
+ {q:['Cathode rays bend toward the positive plate. They are:','أشعة المهبط بتنحني ناحية اللوح الموجب. يبقى هي:'],o:[['Protons','بروتونات'],['Neutrons','نيوترونات'],['Electrons','إلكترونات'],['γ rays','أشعة جاما']],a:2,w:['Negative particles are attracted to the positive plate.','الجسيمات السالبة بتنجذب للوح الموجب.']},
+ {q:['Who measured the charge of the electron with oil drops?','مين قاس شحنة الإلكترون بنقط الزيت؟'],o:[['Thomson','طومسون'],['Millikan','ميليكان'],['Rutherford','رذرفورد'],['Chadwick','شادويك']],a:1,w:['Thomson measured e/m; Millikan measured e.','طومسون قاس e/m؛ وميليكان قاس e.']},
+ {q:['Which radiation is NOT deflected by an electric field?','أي إشعاع مابينحرفش في المجال الكهربي؟'],o:[['α','ألفا'],['β','بيتا'],['γ','جاما'],['Cathode rays','أشعة المهبط']],a:2,w:['γ rays carry no charge.','أشعة جاما مالهاش شحنة.']},
+ {q:['A few α particles bounced back from gold foil. This showed that:','قليل من جسيمات ألفا رجعت من رقاقة الذهب. ده وضّح إن:'],o:[['Electrons are in a cloud','الإلكترونات في سحابة'],['Positive charge is concentrated in a tiny nucleus','الشحنة الموجبة متركزة في نواة صغيرة'],['Atoms are indivisible','الذرات لا تتجزأ'],['Neutrons exist','النيوترونات موجودة']],a:1,w:['Most passed through (empty space); a few hit the dense nucleus.','معظمها عدّى (فراغ)؛ وقليل خبط في النواة الكثيفة.']},
+ {q:['How many neutrons are in ²³⁵₉₂U?','كام نيوترون في ²³⁵₉₂U؟'],o:[['92','92'],['143','143'],['235','235'],['327','327']],a:1,w:['N = A − Z = 235 − 92.','N = A − Z = 235 − 92.']},
+ {q:['Isotopes of an element have the same:','نظائر العنصر ليها نفس:'],o:[['Mass number','العدد الكتلي'],['Number of neutrons','عدد النيوترونات'],['Atomic number','العدد الذري'],['Mass','الكتلة']],a:2,w:['Same protons, different neutrons.','نفس البروتونات، ونيوترونات مختلفة.']},
+ {q:['The Group 7A elements are called:','عناصر المجموعة 7A اسمها:'],o:[['Alkali metals','الفلزات القلوية'],['Halogens','الهالوجينات'],['Noble gases','الغازات النبيلة'],['Alkaline earth metals','القلوية الأرضية']],a:1,w:['F, Cl, Br, I, At.','F، Cl، Br، I، At.']},
+ {q:['How many electrons does S<sup>2−</sup> have (Z = 16)?','كام إلكترون في S<sup>2−</sup> (Z = 16)؟'],o:[['14','14'],['16','16'],['18','18'],['32','32']],a:2,w:['An anion gains electrons: 16 + 2.','الأنيون بيكتسب إلكترونات: 16 + 2.']},
+ {q:['The empirical formula of hydrazine, N<sub>2</sub>H<sub>4</sub>, is:','الصيغة الأولية للهيدرازين N<sub>2</sub>H<sub>4</sub>:'],o:[['N₂H₄','N₂H₄'],['NH₂','NH₂'],['NH₄','NH₄'],['N₄H₂','N₄H₂']],a:1,w:['Divide the subscripts by 2.','اقسم الأرقام على 2.']},
+ {q:['The formula of aluminum oxide is:','صيغة أكسيد الألومنيوم:'],o:[['AlO','AlO'],['Al₃O₂','Al₃O₂'],['Al₂O₃','Al₂O₃'],['AlO₃','AlO₃']],a:2,w:['Al³⁺ and O²⁻: 2(+3) + 3(−2) = 0.','Al³⁺ و O²⁻: 2(+3) + 3(−2) = 0.']},
+ {q:['ClO<sub>2</sub><sup>−</sup> is named:','ClO<sub>2</sub><sup>−</sup> اسمه:'],o:[['Chlorate','كلورات'],['Chlorite','كلوريت'],['Hypochlorite','هيبوكلوريت'],['Perchlorate','بيركلورات']],a:1,w:['HClO₂ is chlorous acid → chlorite.','HClO₂ حمض الكلوروز ← كلوريت.']},
+ {q:['N<sub>2</sub>O<sub>4</sub> is named:','N<sub>2</sub>O<sub>4</sub> اسمه:'],o:[['Nitrogen oxide','أكسيد النيتروجين'],['Dinitrogen tetroxide','رابع أكسيد ثنائي النيتروجين'],['Nitrogen(IV) oxide','أكسيد النيتروجين(IV)'],['Dinitrogen oxide','أكسيد ثنائي النيتروجين']],a:1,w:['Molecular compounds use Greek prefixes.','المركبات الجزيئية بتستخدم البادئات اليونانية.']},
+ {q:['The formula of pentane is:','صيغة البنتان:'],o:[['C₅H₁₀','C₅H₁₀'],['C₅H₁₂','C₅H₁₂'],['C₆H₁₄','C₆H₁₄'],['C₅H₈','C₅H₈']],a:1,w:['Alkanes are CₙH₂ₙ₊₂.','الألكانات CₙH₂ₙ₊₂.']},
+ {q:['Which light has the most energy per photon?','أي ضوء طاقة الفوتون فيه أكبر؟'],o:[['Red, 700 nm','أحمر 700 نانومتر'],['Green, 522 nm','أخضر 522 نانومتر'],['Violet, 410 nm','بنفسجي 410 نانومتر'],['Infrared, 1000 nm','تحت أحمر 1000 نانومتر']],a:2,w:['E = hc/λ: shortest λ, highest E.','E = hc/λ: أقصر λ أعلى طاقة.']},
+ {q:['Making a light beam brighter (same frequency, above threshold) ejects:','زيادة شدة الضوء (نفس التردد، فوق الحد) بتطلّع:'],o:[['Faster electrons','إلكترونات أسرع'],['More electrons','إلكترونات أكتر'],['No electrons','ولا إلكترون'],['Protons','بروتونات']],a:1,w:['More photons, each with the same hν.','فوتونات أكتر، كل واحد بنفس hν.']},
+ {q:['A transition ending at n = 2 in hydrogen belongs to the:','انتقال بينتهي عند n = 2 في الهيدروجين تبع سلسلة:'],o:[['Lyman series','ليمان'],['Balmer series','بالمر'],['Paschen series','باشن'],['Brackett series','براكت']],a:1,w:['Balmer lines are visible.','خطوط بالمر مرئية.']},
+ {q:['The de Broglie wavelength of a moving baseball is:','طول موجة دي برولي لكورة بيسبول متحركة:'],o:[['Zero exactly','صفر بالظبط'],['Too small to observe','أصغر من إنه يتشاف'],['About 1 m','حوالي 1 متر'],['Larger than an electron’s at the same speed','أكبر من الإلكترون بنفس السرعة']],a:1,w:['λ = h/mu; large m gives a tiny λ.','λ = h/mu؛ كتلة كبيرة يعني λ صغيرة جدًا.']},
+ {q:['For n = 3, the allowed values of ℓ are:','لـ n = 3، قيم ℓ المسموحة:'],o:[['1, 2, 3','1، 2، 3'],['0, 1, 2','0، 1، 2'],['0, 1, 2, 3','0، 1، 2، 3'],['−1, 0, +1','−1، 0، +1']],a:1,w:['ℓ = 0 … n − 1.','ℓ = 0 … n − 1.']},
+ {q:['How many orbitals are in a d subshell?','كام أوربيتال في الغلاف الفرعي d؟'],o:[['1','1'],['3','3'],['5','5'],['7','7']],a:2,w:['2ℓ + 1 = 5 for ℓ = 2.','2ℓ + 1 = 5 لما ℓ = 2.']},
+ {q:['“No two electrons in an atom can have the same four quantum numbers” is:','«مفيش إلكترونين في الذرة ليهم نفس أعداد الكم الأربعة» هو:'],o:[['Hund’s rule','قاعدة هوند'],['The Aufbau principle','مبدأ البناء'],['The Pauli exclusion principle','مبدأ باولي'],['Heisenberg’s principle','مبدأ هايزنبرج']],a:2,w:['So each orbital holds two electrons of opposite spin.','يعني كل أوربيتال بيشيل إلكترونين بغزل متعاكس.']},
+ {q:['The ground-state configuration of chromium (Z = 24) is:','التوزيع الإلكتروني للكروم (Z = 24) في الحالة الأرضية:'],o:[['[Ar]4s²3d⁴','[Ar]4s²3d⁴'],['[Ar]4s¹3d⁵','[Ar]4s¹3d⁵'],['[Ar]3d⁶','[Ar]3d⁶'],['[Ar]4s²4p⁴','[Ar]4s²4p⁴']],a:1,w:['A half-filled 3d subshell is extra stable.','الغلاف 3d النص ممتلئ ثابت أكتر.']},
+ {q:['Oxygen (1s²2s²2p⁴) has how many unpaired electrons?','الأكسجين (1s²2s²2p⁴) فيه كام إلكترون منفرد؟'],o:[['0','0'],['1','1'],['2','2'],['4','4']],a:2,w:['Hund: ↑↓ ↑ ↑ → two unpaired; O is paramagnetic.','هوند: ↑↓ ↑ ↑ ← اتنين منفردين؛ والأكسجين بارامغناطيسي.']}
+]};
+
+/* ================= WIDGETS ================= */
+window.FIG={};window.W={};
+const K=()=>window.KIT;const E=(...a)=>svgEl(...a);
+const EL=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga','Ge','As','Se','Br','Kr'];
+const ELN=['','hydrogen','helium','lithium','beryllium','boron','carbon','nitrogen','oxygen','fluorine','neon','sodium','magnesium','aluminum','silicon','phosphorus','sulfur','chlorine','argon','potassium','calcium','scandium','titanium','vanadium','chromium','manganese','iron','cobalt','nickel','copper','zinc','gallium','germanium','arsenic','selenium','bromine','krypton'];
+const sci=(n,d=3)=>{if(!isFinite(n)||n===0)return '0';const e=Math.floor(Math.log10(Math.abs(n)));const m=n/10**e;return `${m.toFixed(d-1)} × 10<sup>${String(e).replace('-','−')}</sup>`};
+W.timeline=(box)=>{const {D,BI2}=K();const T=[['1808','Dalton','Atomic theory','النظرية الذرية'],['1897','Thomson','Electron, e/m','الإلكترون و e/m'],['1909','Millikan','Charge of the electron','شحنة الإلكترون'],['1895–96','Röntgen · Becquerel','X rays · radioactivity','أشعة X · النشاط الإشعاعي'],['1910','Rutherford','Nucleus, protons','النواة والبروتونات'],['1932','Chadwick','Neutron','النيوترون']];
+ box.innerHTML=`<div class="wd"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${T.map(t=>`<div style="border-top:3px solid var(--orange);padding:8px 4px 0"><div style="font:800 1.3rem var(--fd);font-stretch:118%">${t[0]}</div><div style="font-weight:600">${t[1]}</div><div style="font-size:.9rem;color:var(--muted)">${D([t[2],t[3]])}</div></div>`).join('')}</div></div>`};
+W.atom=(box,PRINT)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Atom counter','عدّاد الذرة'])}</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><label>Z<input id="az" type="number" min="1" max="36" value="17"></label><label>A<input id="aa" type="number" min="1" max="100" value="35"></label><label>${D(['charge','الشحنة'])}<input id="ac" type="number" min="-4" max="4" value="-1"></label></div>
+ <div class="grid2"><svg viewBox="0 0 300 220" role="img" aria-label="Atom"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const g=i=>+box.querySelector('#'+i).value,svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function upd(){let Z=Math.max(1,Math.min(36,g('az'))),A=Math.max(Z,g('aa')),c=g('ac');const N=A-Z,e=Z-c;svg.innerHTML='';
+  const R=(s=>()=>{s=(s*9301+49297)%233280;return s/233280})(Z*7+A);
+  for(let i=0;i<Z+N;i++){const a=R()*6.283,r=Math.sqrt(R())*26;E('circle',{cx:150+r*Math.cos(a),cy:110+r*Math.sin(a),r:6,style:`fill:var(${i<Z?'--p':'--n'});stroke:var(--surface)`},svg)}
+  const shells=[2,8,8,18];let left=Math.max(0,e);shells.forEach((cap,si)=>{const k=Math.min(cap,left);left-=k;if(si===0||k>0){const r=46+si*20;E('circle',{cx:150,cy:110,r,style:'fill:none;stroke:var(--line);stroke-dasharray:3 3'},svg);for(let j=0;j<k;j++){const a=j/k*6.283-1.57;E('circle',{cx:150+r*Math.cos(a),cy:110+r*Math.sin(a),r:4.5,style:'fill:var(--e)'},svg)}}});
+  const ch=c===0?'':(Math.abs(c)>1?Math.abs(c):'')+(c>0?'+':'−');
+  out.innerHTML=`<div class="big">${NUC(A,Z,EL[Z]+(ch?`<sup>${ch}</sup>`:''))} &nbsp;<span>${ELN[Z]}</span></div><div style="margin-top:8px;font-family:var(--fm);direction:ltr">protons <b>${Z}</b> · neutrons <b>${N}</b> · electrons <b>${e}</b></div>${BI2([c>0?'A cation: it lost '+c+' electron'+(c>1?'s':'')+'.':c<0?'An anion: it gained '+(-c)+' electron'+(c<-1?'s':'')+'.':'A neutral atom: protons = electrons.',c>0?'كاتيون: فقد '+c+' إلكترون.':c<0?'أنيون: اكتسب '+(-c)+' إلكترون.':'ذرة متعادلة: البروتونات = الإلكترونات.'])}<p style="font-size:.85rem;color:var(--muted);margin-top:6px">● <span style="color:var(--p)">proton</span> ● <span style="color:var(--n)">neutron</span> ● <span style="color:var(--e)">electron</span></p>`}
+ box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+W.ionic=(box)=>{const {D,BI2}=K();
+ const CAT=[['Na','+1','sodium','الصوديوم'],['K','+1','potassium','البوتاسيوم'],['NH4','+1','ammonium','الأمونيوم'],['Mg','+2','magnesium','الماغنسيوم'],['Ca','+2','calcium','الكالسيوم'],['Zn','+2','zinc','الخارصين'],['Fe','+2','iron(II)','الحديد(II)'],['Fe','+3','iron(III)','الحديد(III)'],['Al','+3','aluminum','الألومنيوم']];
+ const AN=[['Cl','-1','chloride','كلوريد'],['Br','-1','bromide','بروميد'],['I','-1','iodide','يوديد'],['OH','-1','hydroxide','هيدروكسيد'],['NO3','-1','nitrate','نترات'],['O','-2','oxide','أكسيد'],['S','-2','sulfide','كبريتيد'],['SO4','-2','sulfate','كبريتات'],['CO3','-2','carbonate','كربونات'],['N','-3','nitride','نيتريد'],['PO4','-3','phosphate','فوسفات']];
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Ionic formula builder','بنّاء صيغ المركبات الأيونية'])}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>${D(['Cation','الكاتيون'])}<select id="ic">${CAT.map((c,i)=>`<option value="${i}">${c[0]}${c[1].replace('1','')}  ${c[2]}</option>`).join('')}</select></label><label>${D(['Anion','الأنيون'])}<select id="ia">${AN.map((c,i)=>`<option value="${i}">${c[0]}${c[1].replace('1','')}  ${c[2]}</option>`).join('')}</select></label></div><div class="out" aria-live="polite"></div></div>`;
+ const out=box.querySelector('.out');
+ function gcd(a,b){return b?gcd(b,a%b):a}
+ function upd(){const c=CAT[+box.querySelector('#ic').value],a=AN[+box.querySelector('#ia').value];const qc=+c[1],qa=-a[1];let nc=qa,na=qc;const g=gcd(nc,na);nc/=g;na/=g;
+  const part=(s,n)=>n===1?s:(s.length>2||/\d/.test(s)?`(${s})${n}`:`${s}${n}`);const f=part(c[0],nc)+part(a[0],na);
+  out.innerHTML=`<div class="big">${F(f)}</div><div style="font-family:var(--fm);direction:ltr;margin-top:6px">${nc}(${c[1]}) + ${na}(${a[1]}) = 0</div><p style="margin-top:6px"><b>${D([c[2]+' '+a[2],a[3]+' '+c[3]])}</b></p>${BI2(['Cross the charges, then reduce: subscript of the cation = '+qa+', of the anion = '+qc+(g>1?', divided by '+g:'')+'.','بدّل الشحنات وبعدين اختصر: رقم الكاتيون = '+qa+'، ورقم الأنيون = '+qc+(g>1?'، مقسومين على '+g:'')+'.'])}`}
+ box.querySelectorAll('select').forEach(s=>s.onchange=upd);upd()};
+W.photon=(box)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Photon calculator','حاسبة الفوتون'])}</p><label>${D(['Wavelength λ (nm)','الطول الموجي λ (نانومتر)'])} <b class="chem" id="pv"></b><input id="pr" type="range" min="100" max="1000" value="522"></label><div style="height:16px;border-radius:6px;background:linear-gradient(90deg,#7a00ff 0%,#3b00ff 8%,#0080ff 20%,#00ff80 33%,#ffff00 46%,#ff8000 58%,#ff0000 72%,#550000 90%);position:relative" aria-hidden="true"><i id="pm" style="position:absolute;top:-4px;width:3px;height:24px;background:var(--ink)"></i></div><div class="out" aria-live="polite"></div></div>`;
+ const r=box.querySelector('#pr'),out=box.querySelector('.out');
+ function upd(){const l=+r.value,lm=l*1e-9,nu=3e8/lm,En=6.63e-34*nu;box.querySelector('#pv').textContent=l;box.querySelector('#pm').style.left=((Math.min(Math.max(l,380),780)-380)/400*100)+'%';
+  const reg=l<380?['ultraviolet','فوق بنفسجي']:l>780?['infrared','تحت أحمر']:['visible','مرئي'];
+  out.innerHTML=`<div class="big">ν = c/λ = ${sci(nu)} s<sup>−1</sup></div><div class="big">E = hν = ${sci(En)} J</div><p><span class="pill mid">${D(reg)}</span></p>${BI2(['For caesium (W = 3.42 × 10<sup>−19</sup> J): '+(En>3.42e-19?'electrons are ejected with KE = '+sci(En-3.42e-19)+' J.':'no electrons; the photon is below the threshold (λ must be under 582 nm).'),'للسيزيوم (W = 3.42 × 10<sup>−19</sup> جول): '+(En>3.42e-19?'بيطلع إلكترونات طاقة حركتها '+sci(En-3.42e-19)+' جول.':'مفيش إلكترونات؛ الفوتون تحت الحد (لازم λ أقل من 582 نانومتر).')])}`}
+ r.oninput=upd;upd()};
+W.spectrum=(box)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Hydrogen transitions','انتقالات ذرة الهيدروجين'])}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>n<sub>i</sub><select id="ni">${[2,3,4,5,6,7].map(n=>`<option ${n===5?'selected':''}>${n}</option>`).join('')}</select></label><label>n<sub>f</sub><select id="nf">${[1,2,3,4].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('')}</select></label></div><div class="grid2"><svg viewBox="0 0 300 260" role="img" aria-label="Energy levels"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ const col=l=>l<380?'#9b59b6':l>780?'#7a1f1f':l<450?'#6a00ff':l<495?'#0066ff':l<570?'#00b050':l<590?'#e0c000':l<620?'#ff8000':'#e00000';
+ function upd(){let ni=+box.querySelector('#ni').value,nf=+box.querySelector('#nf').value;svg.innerHTML='';
+  const Y=n=>230-(1-1/(n*n))*200;for(let n=1;n<=7;n++){E('line',{x1:40,y1:Y(n),x2:290,y2:Y(n),style:'stroke:var(--line);stroke-width:2'},svg);const t=E('text',{x:30,y:Y(n)+4,class:'tx','text-anchor':'end'},svg);t.textContent='n='+n}
+  if(ni<=nf){out.innerHTML=BI2(['Pick n<sub>i</sub> greater than n<sub>f</sub>: emission means falling to a lower level.','اختار n<sub>i</sub> أكبر من n<sub>f</sub>: الانبعاث معناه نزول لمستوى أقل.']);return}
+  const dE=2.18e-18*(1/(ni*ni)-1/(nf*nf)),l=6.63e-34*3e8/Math.abs(dE)*1e9;
+  const mk=E('marker',{id:'sa',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},E('defs',{},svg));E('path',{d:'M0 0L10 5L0 10z',style:`fill:${col(l)}`},mk);
+  E('line',{x1:160,y1:Y(ni),x2:160,y2:Y(nf)-4,style:`stroke:${col(l)};stroke-width:4`,'marker-end':'url(#sa)'},svg);
+  const ser=['','Lyman','Balmer','Paschen','Brackett'][nf],serA=['','ليمان','بالمر','باشن','براكت'][nf];
+  out.innerHTML=`<div class="big">ΔE = ${sci(dE)} J</div><div class="big" style="color:var(--acc)">λ = ${l.toFixed(0)} nm</div><p><span class="pill mid">${D([ser+' series','سلسلة '+serA])}</span> <span style="display:inline-block;width:40px;height:12px;border-radius:3px;background:${col(l)};vertical-align:middle"></span></p>${BI2(['A larger fall gives a bigger ΔE and a shorter wavelength.','كل ما النزلة تكبر، ΔE بتكبر والطول الموجي بيقصر.'])}`}
+ box.querySelectorAll('select').forEach(s=>s.onchange=upd);upd()};
+W.qn=(box)=>{const {D,BI2}=K();const L='spdf';
+ box.innerHTML=`<div class="wd"><p class="h">${D(['What lives in shell n?','الغلاف n فيه إيه؟'])}</p><div class="seg" role="group">${[1,2,3,4].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===3}">n = ${n}</button>`).join('')}</div><div class="out" aria-live="polite"></div></div>`;
+ const out=box.querySelector('.out');
+ function show(n){box.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));let rows='';
+  for(let l=0;l<n;l++){const ml=[];for(let m=-l;m<=l;m++)ml.push(m>0?'+'+m:m);rows+=`<tr><td class="mono">${n}${L[l]}</td><td class="mono">ℓ = ${l}</td><td class="mono">${ml.join(', ')}</td><td class="mono">${2*l+1}</td><td class="mono">${2*(2*l+1)}</td></tr>`}
+  out.innerHTML=`<div class="tw"><table class="t" style="min-width:0"><thead><tr><th>${D(['Subshell','الغلاف الفرعي'])}</th><th>ℓ</th><th>m<sub>ℓ</sub></th><th>${D(['Orbitals','الأوربيتالات'])}</th><th>${D(['Max e⁻','أقصى e⁻'])}</th></tr></thead><tbody>${rows}</tbody></table></div><p style="margin-top:8px"><b>${D(['Total: '+n*n+' orbitals, '+2*n*n+' electrons','الإجمالي: '+n*n+' أوربيتال، '+2*n*n+' إلكترون'])}</b></p>`}
+ box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>show(+b.dataset.n));show(3)};
+W.config=(box)=>{const {D,BI2}=K();
+ const ORD=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6]];
+ const EXC={24:{'4s':1,'3d':5},29:{'4s':1,'3d':10}};
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Electron configuration builder','بنّاء التوزيع الإلكتروني'])}</p><label>${D(['Atomic number Z','العدد الذري Z'])} <b class="chem" id="cv"></b><input id="cr" type="range" min="1" max="36" value="8"></label><div class="out" aria-live="polite"></div></div>`;
+ const out=box.querySelector('.out'),r=box.querySelector('#cr');
+ function upd(){const Z=+r.value;box.querySelector('#cv').textContent=Z+' · '+EL[Z];let left=Z;const fill={};ORD.forEach(([s,c])=>{const k=Math.min(c,left);if(k>0)fill[s]=k;left-=k});
+  if(EXC[Z])Object.assign(fill,EXC[Z]);
+  const order=ORD.map(o=>o[0]).filter(s=>fill[s]);
+  let unp=0;const boxes=order.map(s=>{const n={s:1,p:3,d:5}[s[1]];const e=fill[s];const arr=[];for(let i=0;i<n;i++){const up=i<e?1:0,dn=i<e-n?1:0;arr.push((up?'↑':'')+(dn?'↓':''));if(up&&!dn)unp++}return `<div class="sub"><div>${arr.map(a=>`<span class="box">${a}</span>`).join('')}</div><span>${s}</span></div>`}).join('');
+  const cfg=order.map(s=>`${s}<sup>${fill[s]}</sup>`).join(' ');
+  out.innerHTML=`<div class="big">${cfg}</div><div class="cfg" style="margin:10px 0">${boxes}</div><p><span class="pill ${unp?'mid':'ok'}">${unp?D([unp+' unpaired · paramagnetic',unp+' منفرد · بارامغناطيسي']):D(['all paired · diamagnetic','كلها متزاوجة · دايامغناطيسي'])}</span></p>${EXC[Z]?BI2(['Exception: one 4s electron moves into 3d for a half-filled or filled d subshell.','استثناء: إلكترون من 4s بينتقل لـ 3d عشان الغلاف d يبقى نص ممتلئ أو ممتلئ.']):BI2(['Hund’s rule: electrons spread one per orbital with parallel spins before pairing.','قاعدة هوند: الإلكترونات بتتوزع واحد في كل أوربيتال بغزل متوازي قبل ما تتزاوج.'])}`}
+ r.oninput=upd;upd()};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

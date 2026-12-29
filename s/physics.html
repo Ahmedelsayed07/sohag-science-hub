@@ -1,0 +1,993 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHYS 100 · Measurement and Motion</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+/* General Physics — engineering graph paper: blue rules, orange vector arrows, wide grotesk display. */
+:root{
+ --bg:#f4f6f8; --surface:#ffffff; --surface2:#eaeef3; --ink:#111a24; --muted:#56626f; --line:#d3dae3;
+ --acc:#c4420c; --acc2:#1864ab; --warn:#b45309; --ok:#1c7c45; --bad:#c0262d; --onacc:#ffffff;
+ --fd:"Archivo","Arial Narrow",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --grid:#dfe6ee; --curve:#1864ab; --vec:#c4420c; --pt:#111a24;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0d1218; --surface:#141b23; --surface2:#1c2530; --ink:#e8eef5; --muted:#9aa8b8; --line:#28333f;
+ --acc:#ff8a4c; --acc2:#6fb0f2; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0d1218;
+ --grid:#1f2a35; --curve:#6fb0f2; --vec:#ff8a4c; --pt:#e8eef5; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0d1218; --surface:#141b23; --surface2:#1c2530; --ink:#e8eef5; --muted:#9aa8b8; --line:#28333f;
+ --acc:#ff8a4c; --acc2:#6fb0f2; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0d1218;
+ --grid:#1f2a35; --curve:#6fb0f2; --vec:#ff8a4c; --pt:#e8eef5; color-scheme:dark}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+h1{text-transform:uppercase;letter-spacing:-.01em}
+.formula .eq{color:var(--acc2)}
+html.print .hero{background:none}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>const v=(s)=>`<span class="m">${s}</span>`;
+window.COURSE={
+id:'phy',code:'PHYS 100 · CH 1–2',
+kicker:['General Physics (1) · PHYS 100 · First level · Physics Department, Faculty of Science, Sohag University','الفيزياء العامة (1) · PHYS 100 · المستوى الأول · قسم الفيزياء، كلية العلوم، جامعة سوهاج'],
+title:['Measurement and Motion','القياس والحركة'],
+lede:['Chapter 1 sets the rules: what we measure, in which units, and how to check that an equation even makes sense. Chapter 2 uses those rules to describe motion along a straight line, from displacement to a stone thrown off a roof.',
+      'الفصل الأول بيحط القواعد: بنقيس إيه، وبأي وحدات، وإزاي نتأكد إن المعادلة أصلًا منطقية. والفصل التاني بيستخدم القواعد دي لوصف الحركة على خط مستقيم، من الإزاحة لحد حجر متقذوف من فوق سطح.'],
+meta:[['<b>2</b> chapters, <b>10</b> sections','<b>2</b> فصول، <b>10</b> أجزاء'],['<b>6</b> interactive tools: unit converter, dimension checker, motion graphs, constant-acceleration calculator, free fall','<b>6</b> أدوات تفاعلية: محوّل وحدات، فاحص أبعاد، رسوم الحركة، حاسبة العجلة الثابتة، السقوط الحر'],['<b>9</b> worked examples, <b>20</b> quiz questions','<b>9</b> أمثلة محلولة، <b>20</b> سؤال']],
+howto:['Every worked example is solved step by step. Cover the steps, try the problem yourself, then check each line. Symbols are kept in English, as in your exam.','كل مثال محلول خطوة بخطوة. غطِّ الخطوات وحاول تحل بنفسك، وبعدين راجع كل سطر. الرموز سايبينها بالإنجليزي زي الامتحان.'],
+footer:['Based on the General Physics (1) PHYS 100 lecture slides, Chapters I and II. Worked examples follow the slides; graphs are drawn from the same data.','مبني على شرائح الفيزياء العامة (1) PHYS 100، الفصلين الأول والثاني. الأمثلة المحلولة ماشية على الشرائح، والرسوم مرسومة من نفس البيانات.'],
+sections:[
+/* 00 */
+{id:'course',num:'00',short:['Course','المقرر'],title:['How the course is marked','توزيع درجات المقرر'],
+ blocks:[
+  {t:'widget',w:'marks'},
+  {t:'note',kind:'tip',x:['Only 40% is the final exam. The other 60% is earned during the term, so practise the examples every week.','الامتحان النهائي 40% بس. الـ 60% التانيين بتجمعهم طول الترم، فحل الأمثلة كل أسبوع.']}
+ ]},
+/* 01 */
+{id:'std',num:'01',short:['Standards','المعايير'],title:['Standards of length, mass and time','معايير الطول والكتلة والزمن'],
+ intro:['Every measurement belongs to a physical quantity, such as the length of an object. In mechanics, three quantities are fundamental: <b>length, mass and time</b>. Every other quantity in mechanics can be written in terms of these three.',
+        'كل قياس مرتبط بكمية فيزيائية، زي طول جسم. وفي الميكانيكا فيه ثلاث كميات أساسية: <b>الطول والكتلة والزمن</b>. وكل كمية تانية في الميكانيكا ممكن نكتبها بدلالة التلاتة دول.'],
+ blocks:[
+  {t:'p',x:['In 1960 an international committee set the standards for the fundamental quantities of science: the <b>SI</b> (Système International).','في سنة 1960 لجنة دولية حطت معايير للكميات الأساسية في العلوم: نظام <b>SI</b> (النظام الدولي للوحدات).']},
+  {t:'table',head:[['Quantity','الكمية'],['SI unit','وحدة SI'],['Symbol','الرمز']],rows:[
+    [['Length','الطول'],['metre','المتر'],{m:'m'}],[['Mass','الكتلة'],['kilogram','الكيلوجرام'],{m:'kg'}],[['Time','الزمن'],['second','الثانية'],{m:'s'}],
+    [['Temperature','درجة الحرارة'],['kelvin','الكلفن'],{m:'K'}],[['Electric current','التيار الكهربي'],['ampere','الأمبير'],{m:'A'}],[['Luminous intensity','شدة الإضاءة'],['candela','الشمعة (candela)'],{m:'cd'}],[['Amount of substance','كمية المادة'],['mole','المول'],{m:'mol'}]]},
+  {t:'h',x:['Where the standards came from','أصل المعايير']},
+  {t:'defs',items:[
+    {term:['Length','الطول'],text:['The distance between two points. In 1120 the King of England defined the <b>yard</b> as the distance from his nose to the tip of his outstretched arm; the French <b>foot</b> was the royal foot of Louis XIV. Since October 1983 the <b>metre</b> is the distance light travels in vacuum in 1/299 792 458 of a second.','المسافة بين نقطتين. سنة 1120 ملك إنجلترا عرّف <b>الياردة</b> بأنها المسافة من طرف مناخيره لآخر دراعه وهو ممدود؛ و<b>القدم</b> الفرنسي كان طول قدم الملك لويس الرابع عشر. ومن أكتوبر 1983 <b>المتر</b> هو المسافة اللي الضوء بيقطعها في الفراغ في 1/299 792 458 من الثانية.']},
+    {term:['Mass','الكتلة'],text:['The <b>kilogram</b> was defined as the mass of a specific platinum–iridium alloy cylinder kept at the International Bureau of Weights and Measures at Sèvres, France. This standard was set in 1887.','<b>الكيلوجرام</b> كان متعرّف بأنه كتلة أسطوانة معينة من سبيكة البلاتين والإيريديوم محفوظة في المكتب الدولي للأوزان والمقاييس في سيفر بفرنسا. المعيار ده اتحط سنة 1887.']},
+    {term:['Time','الزمن'],text:['One <b>second</b> is 9 192 631 770 times the period of vibration of radiation from the caesium-133 atom.','<b>الثانية</b> = 9 192 631 770 مرة من زمن ذبذبة إشعاع ذرة السيزيوم-133.']}]},
+  {t:'note',kind:'fix',x:['Since May 2019 the kilogram is no longer defined by the cylinder in Sèvres. It is now fixed through Planck’s constant, so it no longer depends on one physical object. Learn the handout’s definition for the exam, and know that it has been updated.','من مايو 2019 الكيلوجرام ما بقاش متعرّف بالأسطوانة اللي في سيفر. دلوقتي متحدد عن طريق ثابت بلانك، فمبقاش معتمد على جسم واحد. احفظ تعريف المذكرة للامتحان، واعرف إنه اتحدّث.']},
+  {t:'table',head:[['','' ],['SI','النظام الدولي'],['U.S. customary','النظام الأمريكي']],rows:[
+    [['Length','الطول'],{m:'metre (m)'},{m:'foot (ft)'}],[['Mass','الكتلة'],{m:'kilogram (kg)'},{m:'slug'}],[['Time','الزمن'],{m:'second (s)'},{m:'second (s)'}]]},
+  {t:'note',kind:'key',x:['We use SI units because they are accepted almost everywhere in science and industry.','بنستخدم وحدات SI لأنها متقبلة تقريبًا في كل مكان في العلوم والصناعة.']}
+ ]},
+/* 02 */
+{id:'derived',num:'02',short:['Derived','المشتقة'],title:['Derived quantities and prefixes','الكميات المشتقة والبادئات'],
+ intro:['<b>Fundamental</b> quantities are length (L), mass (M) and time (T). <b>Derived</b> quantities are mathematical combinations of them: area is a product of two lengths, speed is a length divided by a time interval, and density is mass per unit volume.',
+        'الكميات <b>الأساسية</b> هي الطول (L) والكتلة (M) والزمن (T). والكميات <b>المشتقة</b> تركيبات رياضية منهم: المساحة حاصل ضرب طولين، والسرعة طول مقسوم على فترة زمنية، والكثافة كتلة لكل وحدة حجم.'],
+ blocks:[
+  {t:'formula',eq:'ρ = <i>m</i> / <i>V</i>',x:['Density (rho): mass per unit volume, in kg/m³.','الكثافة (رو): الكتلة لكل وحدة حجم، بوحدة kg/m³.']},
+  {t:'table',head:[['Prefix','البادئة'],['Symbol','الرمز'],['Factor','المعامل'],['Example from the slides','مثال من الشرائح']],rows:[
+    [['nano','نانو'],{m:'n'},{m:'10<sup>−9</sup>'},['nanosecond (ns)','نانوثانية']],
+    [['micro','ميكرو'],{m:'µ'},{m:'10<sup>−6</sup>'},['micrometre (µm)','ميكرومتر']],
+    [['milli','مللي'],{m:'m'},{m:'10<sup>−3</sup>'},['1 mm = 10<sup>−3</sup> m','1 مم = 10<sup>−3</sup> م']],
+    [['centi','سنتي'],{m:'c'},{m:'10<sup>−2</sup>'},['centimetre (cm)','سنتيمتر']],
+    [['kilo','كيلو'],{m:'k'},{m:'10<sup>3</sup>'},['10<sup>3</sup> m = 1 km; 1 kg = 10<sup>3</sup> g','10<sup>3</sup> م = 1 كم؛ 1 كجم = 10<sup>3</sup> جم']],
+    [['mega','ميجا'],{m:'M'},{m:'10<sup>6</sup>'},['1 MV = 10<sup>6</sup> V','1 ميجا فولت = 10<sup>6</sup> فولت']],
+    [['giga','جيجا'],{m:'G'},{m:'10<sup>9</sup>'},['gigahertz (GHz)','جيجاهرتز']]]}
+ ]},
+/* 03 */
+{id:'conv',num:'03',short:['Conversion','التحويل'],title:['Conversion of units','تحويل الوحدات'],
+ intro:['A <b>conversion factor</b> is a ratio that says how many of one unit equal another unit. Because the ratio equals 1, multiplying by it changes the units but not the quantity.',
+        '<b>معامل التحويل</b> نسبة بتقول كام وحدة من نوع بتساوي وحدة من نوع تاني. ولأن النسبة دي بتساوي 1، الضرب فيها بيغيّر الوحدات من غير ما يغيّر الكمية.'],
+ blocks:[
+  {t:'table',head:[['Length equivalences','مكافئات الطول'],['','']],key:false,rows:[
+    [{m:'1 mile = 1609 m = 1.609 km'},{m:'1 ft = 0.3048 m = 30.48 cm'}],
+    [{m:'1 m = 39.37 in = 3.281 ft'},{m:'1 in = 0.0254 m = 2.54 cm (exactly)'}]]},
+  {t:'example',title:['University to home','من الجامعة للبيت'],q:['The distance from the university to home is 10 mi and it usually takes 20 min to drive. Find the average speed in m/s.','المسافة من الجامعة للبيت 10 ميل، والسواقة بتاخد عادة 20 دقيقة. احسب متوسط السرعة بوحدة m/s.'],
+   steps:[['Average speed in the given units: '+v('10 mi / 20 min = 0.5 mi/min'),'متوسط السرعة بالوحدات المعطاة: '+v('10 mi / 20 min = 0.5 mi/min')],
+          ['Multiply by factors equal to 1 so the old units cancel: '+v('0.5 mi/min × (1609 m / 1 mi) × (1 min / 60 s)'),'اضرب في معاملات قيمتها 1 عشان الوحدات القديمة تتشطب: '+v('0.5 mi/min × (1609 m / 1 mi) × (1 min / 60 s)')],
+          ['Miles cancel with miles, minutes with minutes: '+v('0.5 × 1609 / 60 = 13.4 m/s'),'الميل بيتشطب مع الميل، والدقيقة مع الدقيقة: '+v('0.5 × 1609 / 60 = 13.4 m/s')]],
+   ans:['Average speed ≈ 13 m/s','متوسط السرعة ≈ 13 m/s']},
+  {t:'widget',w:'convert'}
+ ]},
+/* 04 */
+{id:'dim',num:'04',short:['Dimensions','الأبعاد'],title:['Dimensional analysis','تحليل الأبعاد'],
+ intro:['In physics, the <b>dimension</b> of a quantity is its physical nature. We write the dimensions of length, mass and time as <b>L, M and T</b>, and use square brackets: [<i>v</i>] means “the dimensions of <i>v</i>”.',
+        'في الفيزياء، <b>بُعد</b> الكمية هو طبيعتها الفيزيائية. بنكتب أبعاد الطول والكتلة والزمن <b>L و M و T</b>، وبنستخدم أقواس مربعة: [<i>v</i>] يعني «أبعاد <i>v</i>».'],
+ blocks:[
+  {t:'table',head:[['Quantity','الكمية'],['Area (A)','المساحة'],['Volume (V)','الحجم'],['Speed (v)','السرعة'],['Acceleration (a)','العجلة']],rows:[
+    [['Dimensions','الأبعاد'],{m:'L<sup>2</sup>'},{m:'L<sup>3</sup>'},{m:'L/T'},{m:'L/T<sup>2</sup>'}],
+    [['SI units','وحدات SI'],{m:'m<sup>2</sup>'},{m:'m<sup>3</sup>'},{m:'m/s'},{m:'m/s<sup>2</sup>'}],
+    [['U.S. units','الوحدات الأمريكية'],{m:'ft<sup>2</sup>'},{m:'ft<sup>3</sup>'},{m:'ft/s'},{m:'ft/s<sup>2</sup>'}]]},
+  {t:'note',kind:'key',x:['An equation can be correct only if the dimensions on <b>both sides are the same</b>. Dimensional analysis can catch a wrong equation, but it <b>cannot</b> give the value of a number such as ½ or 2.','المعادلة ممكن تكون صحيحة بس لو الأبعاد في <b>الطرفين واحدة</b>. تحليل الأبعاد ممكن يكشف معادلة غلط، لكنه <b>مايقدرش</b> يدّيك قيمة رقم زي ½ أو 2.']},
+  {t:'example',title:['Position of a car starting from rest','موضع عربية بدأت من السكون'],q:['A car starts from rest at x = 0 and moves with constant acceleration a. Check that '+v('x = ½ a t²')+' is dimensionally correct.','عربية بدأت من السكون عند x = 0 وبتتحرك بعجلة ثابتة a. اتأكد إن '+v('x = ½ a t²')+' صحيحة من ناحية الأبعاد.'],
+   steps:[['The average velocity is '+v('v<sub>avg</sub> = (0 + at)/2 = ½ at')+', and '+v('x = v<sub>avg</sub> t = ½ at²')+'.','متوسط السرعة '+v('v<sub>avg</sub> = (0 + at)/2 = ½ at')+'، و'+v('x = v<sub>avg</sub> t = ½ at²')+'.'],
+          ['Left side: '+v('[x] = L'),'الطرف الأيسر: '+v('[x] = L')],
+          ['Right side: '+v('[a][t²] = (L/T²)·T² = L')+'. The ½ has no dimensions.','الطرف الأيمن: '+v('[a][t²] = (L/T²)·T² = L')+'. والـ ½ مالهاش أبعاد.']],
+   ans:['L = L, so the expression is dimensionally correct.','L = L، يبقى التعبير صحيح من ناحية الأبعاد.']},
+  {t:'example',tag:['Example 1.1','مثال 1.1'],title:['Analysis of an equation','تحليل معادلة'],q:['Show that '+v('v = at')+' is dimensionally correct, where v is speed, a acceleration and t a time.','وضح إن '+v('v = at')+' صحيحة من ناحية الأبعاد، حيث v السرعة و a العجلة و t الزمن.'],
+   steps:[['From the table: '+v('[v] = L/T'),'من الجدول: '+v('[v] = L/T')],['And '+v('[at] = (L/T²)·T = L/T'),'و '+v('[at] = (L/T²)·T = L/T')]],
+   ans:['Both sides are L/T, so v = at is correct. If it were written v = at², the right side would be L, which is wrong.','الطرفين L/T، يبقى v = at صحيحة. لو اتكتبت v = at² الطرف اليمين هيبقى L، وده غلط.']},
+  {t:'example',tag:['Example 1.2','مثال 1.2'],title:['Analysis of a power law','تحليل قانون أُسّي'],q:['The acceleration a of a particle moving at uniform speed v in a circle of radius r is proportional to some power of r, say rⁿ, and of v, say vᵐ. Find n and m.','عجلة جسيم بيتحرك بسرعة منتظمة v في دايرة نصف قطرها r بتتناسب مع أُس من r، نقول rⁿ، ومع أُس من v، نقول vᵐ. أوجد n و m.'],
+   steps:[['Write '+v('a = k rⁿ vᵐ')+', where k is a dimensionless constant.','اكتب '+v('a = k rⁿ vᵐ')+'، حيث k ثابت مالوش أبعاد.'],
+          ['Substitute dimensions: '+v('L/T² = Lⁿ (L/T)ᵐ = Lⁿ⁺ᵐ / Tᵐ'),'عوّض بالأبعاد: '+v('L/T² = Lⁿ (L/T)ᵐ = Lⁿ⁺ᵐ / Tᵐ')],
+          ['Match the powers: T gives '+v('m = 2')+'; L gives '+v('n + m = 1, so n = −1'),'ساوي الأُسس: من T '+v('m = 2')+'؛ ومن L '+v('n + m = 1، يبقى n = −1')]],
+   ans:['a = k r⁻¹ v² = k v²/r. Dimensions cannot tell us k (in fact k = 1 in consistent units).','a = k r⁻¹ v² = k v²/r. الأبعاد ماتقدرش تقولنا قيمة k (في الحقيقة k = 1 بوحدات متسقة).']},
+  {t:'widget',w:'dimcheck'}
+ ]},
+/* 05 */
+{id:'disp',num:'05',short:['Displacement','الإزاحة'],title:['Position, displacement, velocity and speed','الموضع والإزاحة والسرعة المتجهة والقياسية'],
+ intro:['Chapter II: motion in one dimension. A <b>vector</b> quantity has both a magnitude and a direction; in one dimension the direction is shown by the sign.',
+        'الفصل الثاني: الحركة في بعد واحد. الكمية <b>المتجهة</b> ليها مقدار واتجاه، وفي البعد الواحد الاتجاه بيتوضح بالإشارة.'],
+ blocks:[
+  {t:'formula',eq:'Δ<i>x</i> = <i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>',x:['Displacement: the change in position. A vector. It depends only on the start and end positions.','الإزاحة: التغير في الموضع. كمية متجهة، وبتعتمد بس على نقطة البداية والنهاية.']},
+  {t:'table',head:[['From','من'],['To','إلى'],['Δx','Δx'],['Meaning','المعنى']],rows:[
+    [{m:'5 m'},{m:'12 m'},{m:'+7 m'},['Moved in the positive direction','اتحرك في الاتجاه الموجب']],
+    [{m:'5 m'},{m:'1 m'},{m:'−4 m'},['Moved in the negative direction','اتحرك في الاتجاه السالب']],
+    [{m:'5 m'},{m:'5 m (via 200 m)'},{m:'0'},['Back to the start: zero displacement, even after a long trip','رجع لنقطة البداية: إزاحة صفر، حتى بعد مشوار طويل']]]},
+  {t:'formula',eq:'<i>v</i><sub>avg</sub> = Δ<i>x</i> / Δ<i>t</i> = (<i>x</i><sub>2</sub> − <i>x</i><sub>1</sub>) / (<i>t</i><sub>2</sub> − <i>t</i><sub>1</sub>)',x:['Average velocity: a vector. On an x–t graph it is the slope of the straight line joining two points.','متوسط السرعة المتجهة: كمية متجهة. وعلى منحنى x–t هو ميل الخط المستقيم اللي بيوصل بين نقطتين.']},
+  {t:'list',items:[['Positive v<sub>avg</sub>: the line slants upward to the right. Negative: it slants downward.','v<sub>avg</sub> موجبة: الخط طالع لفوق ناحية اليمين. سالبة: نازل لتحت.'],['v<sub>avg</sub> always has the same sign as Δx, because Δt is always positive.','v<sub>avg</sub> دايمًا ليها نفس إشارة Δx، لأن Δt دايمًا موجبة.']]},
+  {t:'formula',eq:'<i>s</i><sub>avg</sub> = total distance / Δ<i>t</i>',x:['Average speed: depends on the total distance covered, whatever the direction. Not a vector.','متوسط السرعة القياسية: بيعتمد على المسافة الكلية المقطوعة مهما كان الاتجاه. مش كمية متجهة.']},
+  {t:'widget',w:'car'},
+  {t:'example',tag:['Example 2.1','مثال 2.1'],title:['The car between A and F','العربية بين A و F'],q:['Using Table 2.1, find the displacement, average velocity and average speed of the car between positions A and F.','باستخدام جدول 2.1، احسب الإزاحة ومتوسط السرعة المتجهة ومتوسط السرعة القياسية للعربية بين A و F.'],
+   steps:[['Displacement: '+v('Δx = x<sub>F</sub> − x<sub>A</sub> = −53 − 30 = −83 m')+'. The car ends 83 m to the left (negative direction) of where it started.','الإزاحة: '+v('Δx = x<sub>F</sub> − x<sub>A</sub> = −53 − 30 = −83 m')+'. العربية انتهت 83 م على الشمال (الاتجاه السالب) من مكان بدايتها.'],
+          ['Average velocity: '+v('v<sub>avg</sub> = −83 m / 50 s = −1.7 m/s'),'متوسط السرعة المتجهة: '+v('v<sub>avg</sub> = −83 m / 50 s = −1.7 m/s')],
+          ['For speed we need the distance. Assuming the car turns only at B: A→B is 22 m, B→F is 105 m, total '+v('127 m'),'للسرعة القياسية محتاجين المسافة. لو افترضنا إن العربية رجعت عند B بس: من A لـ B = 22 م، ومن B لـ F = 105 م، المجموع '+v('127 m')],
+          ['Average speed: '+v('s<sub>avg</sub> = 127 m / 50 s = 2.5 m/s'),'متوسط السرعة القياسية: '+v('s<sub>avg</sub> = 127 m / 50 s = 2.5 m/s')]],
+   ans:['Δx = −83 m, v<sub>avg</sub> = −1.7 m/s, s<sub>avg</sub> = +2.5 m/s. Average speed is always positive.','Δx = −83 م، v<sub>avg</sub> = −1.7 م/ث، s<sub>avg</sub> = +2.5 م/ث. متوسط السرعة القياسية دايمًا موجب.']}
+ ]},
+/* 06 */
+{id:'inst',num:'06',short:['Instantaneous','اللحظية'],title:['Instantaneous velocity and speed','السرعة اللحظية'],
+ intro:['Shrink the time interval Δt toward zero and the average velocity approaches a limiting value: the velocity at that instant.',
+        'لما نصغّر الفترة الزمنية Δt لحد ما تقرب من الصفر، متوسط السرعة بيقرب من قيمة نهائية: هي السرعة في اللحظة دي.'],
+ blocks:[
+  {t:'formula',eq:'<i>v</i> = lim<sub>Δ<i>t</i>→0</sub> Δ<i>x</i>/Δ<i>t</i> = d<i>x</i>/d<i>t</i>',x:['Mathematically: the derivative of position with respect to time. Geometrically: the slope of the x–t curve at that point.','رياضيًا: مشتقة الموضع بالنسبة للزمن. هندسيًا: ميل منحنى x–t عند النقطة دي.']},
+  {t:'list',items:[['<b>Speed</b> is the magnitude of velocity: velocity with the direction removed. +5 m/s and −5 m/s both mean a speed of 5 m/s.','<b>السرعة القياسية</b> هي مقدار السرعة المتجهة من غير اتجاه. +5 م/ث و −5 م/ث الاتنين سرعتهم القياسية 5 م/ث.'],['A car’s speedometer shows speed, not velocity, because it cannot show direction.','عداد العربية بيقيس السرعة القياسية مش المتجهة، لأنه مايقدرش يوضح الاتجاه.']]},
+  {t:'widget',w:'tangent'},
+  {t:'example',tag:['Example 2.3','مثال 2.3'],title:['Average and instantaneous velocity','السرعة المتوسطة واللحظية'],q:['A particle moves along the x axis with '+v('x = −4t + 2t²')+' (x in metres, t in seconds). (A) Find the displacement from t = 0 to 1 s and from 1 s to 3 s. (B) Find the average velocity in each interval. (C) Find the instantaneous velocity at t = 2.5 s.','جسيم بيتحرك على محور x بالمعادلة '+v('x = −4t + 2t²')+' (x بالمتر و t بالثانية). (أ) احسب الإزاحة من t = 0 لـ 1 ث ومن 1 لـ 3 ث. (ب) احسب متوسط السرعة في كل فترة. (ج) احسب السرعة اللحظية عند t = 2.5 ث.'],
+   steps:[['(A) '+v('x(0) = 0, x(1) = −4 + 2 = −2 m, x(3) = −12 + 18 = +6 m'),'(أ) '+v('x(0) = 0, x(1) = −4 + 2 = −2 m, x(3) = −12 + 18 = +6 m')],
+          [v('Δx<sub>0→1</sub> = −2 − 0 = −2 m')+'; '+v('Δx<sub>1→3</sub> = 6 − (−2) = +8 m'),v('Δx<sub>0→1</sub> = −2 − 0 = −2 m')+'؛ '+v('Δx<sub>1→3</sub> = 6 − (−2) = +8 m')],
+          ['(B) '+v('v<sub>avg</sub> = −2 m / 1 s = −2 m/s')+' and '+v('+8 m / 2 s = +4 m/s'),'(ب) '+v('v<sub>avg</sub> = −2 m / 1 s = −2 m/s')+' و '+v('+8 m / 2 s = +4 m/s')],
+          ['(C) The slides measure the slope of the tangent at t = 2.5 s: '+v('(10 − (−4)) / (3.8 − 1.5) ≈ +6 m/s')+'. With calculus: '+v('v = dx/dt = −4 + 4t = −4 + 10 = 6 m/s'),'(ج) الشرائح بتقيس ميل المماس عند t = 2.5 ث: '+v('(10 − (−4)) / (3.8 − 1.5) ≈ +6 m/s')+'. وبالتفاضل: '+v('v = dx/dt = −4 + 4t = −4 + 10 = 6 m/s')]],
+   ans:['Δx = −2 m and +8 m; v<sub>avg</sub> = −2 m/s and +4 m/s; v(2.5 s) = +6 m/s.','Δx = −2 م و +8 م؛ v<sub>avg</sub> = −2 م/ث و +4 م/ث؛ v(2.5 ث) = +6 م/ث.']}
+ ]},
+/* 07 */
+{id:'acc',num:'07',short:['Acceleration','العجلة'],title:['Acceleration','العجلة'],
+ intro:['When the velocity of a particle changes with time, the particle is accelerating: a car speeds up when you press the gas and slows down when you brake.',
+        'لما سرعة الجسيم بتتغير مع الزمن، يبقى الجسيم بيتسارع: العربية سرعتها بتزيد لما تدوس بنزين وبتقل لما تفرمل.'],
+ blocks:[
+  {t:'formula',eq:'<i>a</i><sub>avg</sub> = Δ<i>v</i>/Δ<i>t</i> = (<i>v</i><sub>2</sub> − <i>v</i><sub>1</sub>) / (<i>t</i><sub>2</sub> − <i>t</i><sub>1</sub>)',x:['Average acceleration. Dimensions L/T², unit m/s².','متوسط العجلة. أبعادها L/T²، ووحدتها m/s².']},
+  {t:'formula',eq:'<i>a</i> = lim<sub>Δ<i>t</i>→0</sub> Δ<i>v</i>/Δ<i>t</i> = d<i>v</i>/d<i>t</i> = d²<i>x</i>/d<i>t</i>²',x:['Instantaneous acceleration: the slope of the v–t curve, the second derivative of x(t). Its sign gives its direction.','العجلة اللحظية: ميل منحنى v–t، والمشتقة التانية لـ x(t). وإشارتها بتحدد اتجاهها.']},
+  {t:'example',title:['Velocity v = 40 − 5t²','السرعة v = 40 − 5t²'],q:['The velocity of a particle moving along x is '+v('v<sub>x</sub> = 40 − 5t²')+' (m/s, s). (A) Find the average acceleration from t = 0 to t = 2.0 s. (B) Find the acceleration at t = 2.0 s.','سرعة جسيم بيتحرك على x هي '+v('v<sub>x</sub> = 40 − 5t²')+' (م/ث، ث). (أ) احسب متوسط العجلة من t = 0 لـ t = 2.0 ث. (ب) احسب العجلة عند t = 2.0 ث.'],
+   steps:[['(A) '+v('v(0) = 40 m/s')+', '+v('v(2) = 40 − 5(2)² = 20 m/s'),'(أ) '+v('v(0) = 40 m/s')+'، '+v('v(2) = 40 − 5(2)² = 20 m/s')],
+          [v('a<sub>avg</sub> = (20 − 40) / (2.0 − 0) = −10 m/s²'),v('a<sub>avg</sub> = (20 − 40) / (2.0 − 0) = −10 m/s²')],
+          ['(B) The slides expand '+v('v(t + Δt) = 40 − 5t² − 10tΔt − 5(Δt)²')+', so '+v('Δv = −10tΔt − 5(Δt)²'),'(ب) الشرائح بتفك '+v('v(t + Δt) = 40 − 5t² − 10tΔt − 5(Δt)²')+'، يبقى '+v('Δv = −10tΔt − 5(Δt)²')],
+          [v('a = lim (−10t − 5Δt) = −10t')+'; at t = 2.0 s, '+v('a = −20 m/s²'),v('a = lim (−10t − 5Δt) = −10t')+'؛ وعند t = 2.0 ث، '+v('a = −20 m/s²')]],
+   ans:['a<sub>avg</sub> = −10 m/s²; a(2.0 s) = −20 m/s². The two differ because the acceleration is not constant here.','a<sub>avg</sub> = −10 م/ث²؛ a(2.0 ث) = −20 م/ث². القيمتين مختلفين لأن العجلة هنا مش ثابتة.']}
+ ]},
+/* 08 */
+{id:'const',num:'08',short:['Constant a','العجلة الثابتة'],title:['Particle under constant acceleration','جسيم تحت عجلة ثابتة'],
+ intro:['If the acceleration changes with time, the analysis is complicated. When it is constant, the average and instantaneous accelerations are equal and the velocity changes at a steady rate. This “particle under constant acceleration” model is one of the most important in mechanics.',
+        'لو العجلة بتتغير مع الزمن التحليل بيبقى معقد. لما تكون ثابتة، متوسط العجلة بيساوي العجلة اللحظية والسرعة بتتغير بمعدل ثابت. نموذج «جسيم تحت عجلة ثابتة» ده من أهم النماذج في الميكانيكا.'],
+ blocks:[
+  {t:'table',head:[['Equation','المعادلة'],['Relates','بتربط'],['Leaves out','مش فيها']],rows:[
+    [{m:'v<sub>xf</sub> = v<sub>xi</sub> + a<sub>x</sub>t'},['velocity and time','السرعة والزمن'],['position','الموضع']],
+    [{m:'x<sub>f</sub> = x<sub>i</sub> + v<sub>xi</sub>t + ½a<sub>x</sub>t²'},['position and time','الموضع والزمن'],['final velocity','السرعة النهائية']],
+    [{m:'v<sub>xf</sub>² = v<sub>xi</sub>² + 2a<sub>x</sub>(x<sub>f</sub> − x<sub>i</sub>)'},['velocity and position','السرعة والموضع'],['time','الزمن']]]},
+  {t:'note',kind:'tip',x:['Pick the equation that leaves out the quantity you neither know nor need.','اختار المعادلة اللي مش فيها الكمية اللي لا انت عارفها ولا محتاجها.']},
+  {t:'widget',w:'kin'},
+  {t:'example',title:['Landing on an aircraft carrier','الهبوط على حاملة طائرات'],q:['A jet lands on an aircraft carrier at 140 mi/h (≈ 63 m/s). (A) What is its acceleration (assumed constant) if it stops in 2.0 s when an arresting cable snags it?','طيارة نفاثة بتهبط على حاملة طائرات بسرعة 140 ميل/ساعة (≈ 63 م/ث). (أ) احسب عجلتها (على إنها ثابتة) لو وقفت في 2.0 ث لما كابل الإيقاف مسكها.'],
+   steps:[['Known: '+v('v<sub>xi</sub> = 63 m/s, v<sub>xf</sub> = 0, t = 2.0 s')+'. Position is not needed, so use the first equation.','المعلوم: '+v('v<sub>xi</sub> = 63 m/s, v<sub>xf</sub> = 0, t = 2.0 s')+'. الموضع مش مطلوب، فنستخدم المعادلة الأولى.'],
+          [v('a<sub>x</sub> = (v<sub>xf</sub> − v<sub>xi</sub>) / t = (0 − 63) / 2.0 = −31.5 m/s²'),v('a<sub>x</sub> = (v<sub>xf</sub> − v<sub>xi</sub>) / t = (0 − 63) / 2.0 = −31.5 m/s²')]],
+   ans:['a ≈ −32 m/s². The minus sign means the acceleration opposes the motion.','a ≈ −32 م/ث². الإشارة السالبة معناها إن العجلة عكس اتجاه الحركة.']}
+ ]},
+/* 09 */
+{id:'fall',num:'09',short:['Free fall','السقوط الحر'],title:['Freely falling objects','الأجسام الساقطة سقوطًا حرًا'],
+ intro:['Ignore air resistance and take gravity as constant over short heights, and a freely falling object is just a particle under constant acceleration, moving vertically. The same three equations apply; only x becomes y.',
+        'لو أهملنا مقاومة الهوا واعتبرنا الجاذبية ثابتة على ارتفاعات صغيرة، الجسم الساقط سقوطًا حرًا بيبقى جسيم تحت عجلة ثابتة بيتحرك رأسيًا. نفس المعادلات التلاتة بتنطبق، بس x بتبقى y.'],
+ blocks:[
+  {t:'formula',eq:'<i>a</i><sub>y</sub> = −<i>g</i> = −9.80 m/s²',x:['The acceleration points down with magnitude 9.80 m/s². The minus sign shows the direction only.','العجلة لتحت ومقدارها 9.80 م/ث². الإشارة السالبة بتوضح الاتجاه بس.']},
+  {t:'widget',w:'fall'},
+  {t:'example',tag:['Example 2.10','مثال 2.10'],title:['Not a bad throw for a rookie','رمية مش وحشة لمبتدئ'],q:['A stone is thrown from the top of a building straight upward at 20.0 m/s. It is launched 50.0 m above the ground and just misses the roof edge on the way down. Taking t = 0 as it leaves the hand at A: (A) find the time to reach maximum height; (B) find the maximum height.','حجر اتقذف من فوق مبنى رأسيًا لفوق بسرعة 20.0 م/ث، من ارتفاع 50.0 م فوق الأرض، وفي نزوله عدّى جنب حافة السطح بالعافية. باعتبار t = 0 لحظة خروجه من الإيد عند A: (أ) احسب الزمن لحد أقصى ارتفاع؛ (ب) احسب أقصى ارتفاع.'],
+   steps:[['At the top the velocity is zero: '+v('v<sub>yf</sub> = v<sub>yi</sub> + a<sub>y</sub>t → t = (0 − 20.0) / (−9.80)'),'عند أعلى نقطة السرعة بصفر: '+v('v<sub>yf</sub> = v<sub>yi</sub> + a<sub>y</sub>t → t = (0 − 20.0) / (−9.80)')],
+          [v('t<sub>B</sub> = 2.04 s'),v('t<sub>B</sub> = 2.04 s')],
+          ['(B) '+v('y<sub>max</sub> = 0 + (20.0)(2.04) + ½(−9.80)(2.04)²'),'(ب) '+v('y<sub>max</sub> = 0 + (20.0)(2.04) + ½(−9.80)(2.04)²')],
+          [v('y<sub>max</sub> = 40.8 − 20.4 = 20.4 m')+' above the roof.',v('y<sub>max</sub> = 40.8 − 20.4 = 20.4 m')+' فوق السطح.']],
+   ans:['t = 2.04 s; maximum height = 20.4 m above the roof (70.4 m above the ground). It is back at the roof level at t = 4.08 s with v = −20.0 m/s.','t = 2.04 ث؛ أقصى ارتفاع = 20.4 م فوق السطح (70.4 م فوق الأرض). وبيرجع لمستوى السطح عند t = 4.08 ث بسرعة −20.0 م/ث.']}
+ ]}
+],
+quiz:[
+ {q:['In mechanics, the three fundamental quantities are:','في الميكانيكا، الكميات الأساسية التلاتة هي:'],o:[['Length, mass, time','الطول والكتلة والزمن'],['Length, speed, time','الطول والسرعة والزمن'],['Mass, force, time','الكتلة والقوة والزمن'],['Area, volume, density','المساحة والحجم والكثافة']],a:0,w:['All other quantities in mechanics are built from these.','كل الكميات التانية في الميكانيكا مبنية منهم.']},
+ {q:['Since 1983 the metre is defined using:','من 1983 المتر متعرّف باستخدام:'],o:[['A platinum bar in Paris','قضيب بلاتين في باريس'],['The distance light travels in vacuum in 1/299 792 458 s','المسافة اللي الضوء بيقطعها في الفراغ في 1/299 792 458 ث'],['The king’s arm','دراع الملك'],['The caesium-133 atom','ذرة السيزيوم-133']],a:1,w:['Caesium-133 defines the second, not the metre.','السيزيوم-133 بيعرّف الثانية، مش المتر.']},
+ {q:['The SI unit of luminous intensity is the:','وحدة شدة الإضاءة في SI هي:'],o:[['kelvin','الكلفن'],['ampere','الأمبير'],['candela','الكانديلا'],['mole','المول']],a:2,w:['Kelvin is temperature, ampere current, mole amount of substance.','الكلفن للحرارة، والأمبير للتيار، والمول لكمية المادة.']},
+ {q:['In the U.S. customary system, the unit of mass is the:','في النظام الأمريكي، وحدة الكتلة هي:'],o:[['pound','الرطل'],['slug','السلج'],['foot','القدم'],['ounce','الأوقية']],a:1,w:['Length: foot; mass: slug; time: second.','الطول: قدم؛ الكتلة: سلج؛ الزمن: ثانية.']},
+ {q:['Which is a derived quantity?','أي كمية مشتقة؟'],o:[['Mass','الكتلة'],['Time','الزمن'],['Density','الكثافة'],['Length','الطول']],a:2,w:['Density = mass/volume, a combination of M and L.','الكثافة = الكتلة/الحجم، تركيبة من M و L.']},
+ {q:['1 MV equals:','1 ميجا فولت يساوي:'],o:[['10³ V','10³ فولت'],['10⁶ V','10⁶ فولت'],['10⁻⁶ V','10⁻⁶ فولت'],['10⁹ V','10⁹ فولت']],a:1,w:['mega = 10⁶.','ميجا = 10⁶.']},
+ {q:['A speed of 0.5 mi/min is about:','سرعة 0.5 ميل/دقيقة تقريبًا:'],o:[['8 m/s','8 م/ث'],['13 m/s','13 م/ث'],['30 m/s','30 م/ث'],['805 m/s','805 م/ث']],a:1,w:['0.5 × 1609 / 60 ≈ 13.4 m/s.','0.5 × 1609 / 60 ≈ 13.4 م/ث.']},
+ {q:['The dimensions of acceleration are:','أبعاد العجلة:'],o:[['L/T','L/T'],['L/T²','L/T²'],['L²/T','L²/T'],['M·L/T²','M·L/T²']],a:1,w:['m/s² → L/T².','m/s² ← L/T².']},
+ {q:['True or false: dimensional analysis can give the numerical value of constants of proportionality.','صح ولا غلط: تحليل الأبعاد يقدر يدّي القيمة العددية لثوابت التناسب.'],o:[['True','صح'],['False','غلط']],a:1,w:['Numbers such as ½ or k have no dimensions, so dimensional analysis cannot find them.','الأرقام زي ½ أو k مالهاش أبعاد، فتحليل الأبعاد مايقدرش يوجدها.']},
+ {q:['Which expression is dimensionally WRONG (v speed, a acceleration, t time, x position)?','أي تعبير غلط من ناحية الأبعاد (v سرعة، a عجلة، t زمن، x موضع)؟'],o:[['v = at','v = at'],['x = ½at²','x = ½at²'],['v = at²','v = at²'],['v² = 2ax','v² = 2ax']],a:2,w:['[at²] = L, but [v] = L/T.','[at²] = L، لكن [v] = L/T.']},
+ {q:['A particle moves from x = 5 m out to 200 m and back to 5 m. Its displacement is:','جسيم اتحرك من x = 5 م لـ 200 م ورجع لـ 5 م. إزاحته:'],o:[['390 m','390 م'],['195 m','195 م'],['0','صفر'],['−195 m','−195 م']],a:2,w:['Displacement depends only on the start and end positions.','الإزاحة بتعتمد بس على البداية والنهاية.']},
+ {q:['On an x–t graph, a line that slants downward to the right means:','على منحنى x–t، خط نازل لتحت ناحية اليمين معناه:'],o:[['Positive average velocity','متوسط سرعة موجب'],['Negative average velocity','متوسط سرعة سالب'],['Zero velocity','سرعة صفر'],['Positive acceleration','عجلة موجبة']],a:1,w:['v<sub>avg</sub> has the same sign as Δx.','v<sub>avg</sub> ليها نفس إشارة Δx.']},
+ {q:['A car’s speedometer measures:','عداد سرعة العربية بيقيس:'],o:[['Velocity','السرعة المتجهة'],['Speed','السرعة القياسية'],['Displacement','الإزاحة'],['Acceleration','العجلة']],a:1,w:['It cannot show direction.','مايقدرش يوضح الاتجاه.']},
+ {q:['Instantaneous velocity is, geometrically:','السرعة اللحظية هندسيًا هي:'],o:[['The area under the x–t curve','المساحة تحت منحنى x–t'],['The slope of the x–t curve at that point','ميل منحنى x–t عند النقطة دي'],['The slope of the v–t curve','ميل منحنى v–t'],['The y-intercept','نقطة التقاطع مع محور y']],a:1,w:['The slope of v–t is acceleration.','ميل منحنى v–t هو العجلة.']},
+ {q:['For x = −4t + 2t², the velocity at t = 2.5 s is:','لـ x = −4t + 2t²، السرعة عند t = 2.5 ث:'],o:[['−4 m/s','−4 م/ث'],['+2.5 m/s','+2.5 م/ث'],['+6 m/s','+6 م/ث'],['+10 m/s','+10 م/ث']],a:2,w:['v = −4 + 4t = −4 + 10 = 6 m/s.','v = −4 + 4t = −4 + 10 = 6 م/ث.']},
+ {q:['Acceleration is the ______ derivative of position with respect to time.','العجلة هي المشتقة ______ للموضع بالنسبة للزمن.'],o:[['first','الأولى'],['second','التانية'],['third','التالتة'],['zero','الصفرية']],a:1,w:['a = dv/dt = d²x/dt².','a = dv/dt = d²x/dt².']},
+ {q:['Which equation should you use if the time is not known and not asked for?','أي معادلة تستخدمها لو الزمن مش معلوم ومش مطلوب؟'],o:[['v<sub>f</sub> = v<sub>i</sub> + at','v<sub>f</sub> = v<sub>i</sub> + at'],['x<sub>f</sub> = x<sub>i</sub> + v<sub>i</sub>t + ½at²','x<sub>f</sub> = x<sub>i</sub> + v<sub>i</sub>t + ½at²'],['v<sub>f</sub>² = v<sub>i</sub>² + 2a(x<sub>f</sub> − x<sub>i</sub>)','v<sub>f</sub>² = v<sub>i</sub>² + 2a(x<sub>f</sub> − x<sub>i</sub>)'],['v<sub>avg</sub> = Δx/Δt','v<sub>avg</sub> = Δx/Δt']],a:2,w:['It relates velocity and position without t.','بتربط السرعة والموضع من غير t.']},
+ {q:['A car at 20 m/s brakes at −4 m/s². How long does it take to stop?','عربية سرعتها 20 م/ث فرملت بعجلة −4 م/ث². هتاخد قد إيه عشان تقف؟'],o:[['4 s','4 ث'],['5 s','5 ث'],['80 s','80 ث'],['0.2 s','0.2 ث']],a:1,w:['0 = 20 + (−4)t → t = 5 s.','0 = 20 + (−4)t ← t = 5 ث.']},
+ {q:['For a freely falling object (up taken as positive), a<sub>y</sub> =','للجسم الساقط سقوطًا حرًا (لو اعتبرنا فوق موجب)، a<sub>y</sub> ='],o:[['+9.80 m/s²','+9.80 م/ث²'],['−9.80 m/s²','−9.80 م/ث²'],['0','صفر'],['It depends on the mass','بتعتمد على الكتلة']],a:1,w:['The acceleration points downward.','العجلة لتحت.']},
+ {q:['A stone thrown straight up at 20.0 m/s reaches its highest point after about:','حجر اتقذف لفوق بسرعة 20.0 م/ث بيوصل لأعلى نقطة بعد حوالي:'],o:[['1.0 s','1.0 ث'],['2.04 s','2.04 ث'],['4.08 s','4.08 ث'],['20.4 s','20.4 ث']],a:1,w:['t = 20.0 / 9.80 = 2.04 s; at 4.08 s it is back at the starting level.','t = 20.0 / 9.80 = 2.04 ث؛ وعند 4.08 ث بيرجع لمستوى البداية.']}
+]};
+
+/* ================= WIDGETS ================= */
+window.FIG={};window.W={};
+const K=()=>window.KIT;const E=(...a)=>svgEl(...a);
+const fmt=(n,d=2)=>{if(!isFinite(n))return '—';const a=Math.abs(n);if(a!==0&&(a<1e-3||a>=1e5))return n.toExponential(d);return (+n.toFixed(d)).toString()};
+function axes(svg,o){/* o: {x0,y0,w,h, xmin,xmax,ymin,ymax, xt:[], yt:[], xl, yl} returns mapper */
+ const X=v=>o.x0+(v-o.xmin)/(o.xmax-o.xmin)*o.w, Y=v=>o.y0+o.h-(v-o.ymin)/(o.ymax-o.ymin)*o.h;
+ o.xt.forEach(t=>{E('line',{x1:X(t),y1:o.y0,x2:X(t),y2:o.y0+o.h,class:'gridl'},svg);const e=E('text',{x:X(t),y:o.y0+o.h+14,class:'tx','text-anchor':'middle'},svg);e.textContent=t});
+ o.yt.forEach(t=>{E('line',{x1:o.x0,y1:Y(t),x2:o.x0+o.w,y2:Y(t),class:'gridl'},svg);const e=E('text',{x:o.x0-6,y:Y(t)+4,class:'tx','text-anchor':'end'},svg);e.textContent=t});
+ if(o.ymin<0&&o.ymax>0)E('line',{x1:o.x0,y1:Y(0),x2:o.x0+o.w,y2:Y(0),class:'axis'},svg);
+ E('line',{x1:o.x0,y1:o.y0,x2:o.x0,y2:o.y0+o.h,class:'axis'},svg);
+ if(o.xl){const e=E('text',{x:o.x0+o.w,y:o.y0+o.h+28,class:'tx','text-anchor':'end'},svg);e.textContent=o.xl}
+ if(o.yl){const e=E('text',{x:o.x0-6,y:o.y0-8,class:'tx','text-anchor':'start'},svg);e.textContent=o.yl}
+ return [X,Y]}
+W.marks=(box)=>{const {D}=K();const M=[[['Final exam','الامتحان النهائي'],40],[['Periodic tests','الاختبارات الدورية'],20],[['Lab exam','امتحان العملي'],20],[['Midterm exam','امتحان منتصف الترم'],10],[['Oral test','الامتحان الشفوي'],10]];
+ box.innerHTML=`<div class="wd"><div style="display:flex;height:34px;border-radius:8px;overflow:hidden">${M.map((m,i)=>`<div style="width:${m[1]}%;background:${['var(--acc)','var(--acc2)','color-mix(in srgb,var(--acc2) 60%,var(--surface))','color-mix(in srgb,var(--acc) 55%,var(--surface))','var(--muted)'][i]};display:grid;place-items:center;color:var(--surface);font:600 13px var(--fm)">${m[1]}</div>`).join('')}</div>
+ <div class="tw"><table class="t" style="min-width:0"><tbody>${M.map(m=>`<tr><td>${D(m[0])}</td><td class="mono" style="text-align:end">${m[1]} / 100</td></tr>`).join('')}</tbody></table></div></div>`};
+W.convert=(box,PRINT)=>{const {D,BI2}=K();
+ const U={mi:[1609,'mi'],km:[1000,'km'],m:[1,'m'],ft:[0.3048,'ft']},T={min:[60,'min'],h:[3600,'h'],s:[1,'s']};
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Speed converter: watch the factors cancel','محوّل السرعة: شوف المعاملات وهي بتتشطب'])}</p>
+  <div class="row" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+   <label>${D(['Distance','المسافة'])}<input id="cvd" type="number" value="10" step="any"></label>
+   <label>${D(['unit','الوحدة'])}<select id="cvdu">${Object.keys(U).map(k=>`<option ${k==='mi'?'selected':''}>${k}</option>`).join('')}</select></label>
+   <label>${D(['Time','الزمن'])}<input id="cvt" type="number" value="20" step="any"></label>
+   <label>${D(['unit','الوحدة'])}<select id="cvtu">${Object.keys(T).map(k=>`<option ${k==='min'?'selected':''}>${k}</option>`).join('')}</select></label></div>
+  <div class="out" aria-live="polite"></div></div>`;
+ const out=box.querySelector('.out');const g=id=>box.querySelector('#'+id);
+ function upd(){const d=+g('cvd').value,du=g('cvdu').value,t=+g('cvt').value,tu=g('cvtu').value;const r=d/t,res=r*U[du][0]/T[tu][0];
+  out.innerHTML=`<div class="big">${fmt(d,3)} ${du} / ${fmt(t,3)} ${tu} = ${fmt(r,3)} ${du}/${tu}</div>
+   <div class="big" style="font-size:1rem;margin-top:6px">× (${U[du][0]} m / 1 ${du}) × (1 ${tu} / ${T[tu][0]} s)</div>
+   <div class="big" style="color:var(--acc);margin-top:6px">= ${fmt(res,2)} m/s</div>`}
+ box.querySelectorAll('input,select').forEach(i=>i.oninput=upd);upd();
+ if(PRINT)box.querySelectorAll('input,select').forEach(i=>i.disabled=true);
+};
+W.dimcheck=(box,PRINT)=>{const {D,BI2}=K();
+ const C=[
+  {e:'v = at',l:'L/T',r:'(L/T²)·T = L/T',ok:1},
+  {e:'v = at²',l:'L/T',r:'(L/T²)·T² = L',ok:0},
+  {e:'x = ½at²',l:'L',r:'(L/T²)·T² = L',ok:1},
+  {e:'x = vt²',l:'L',r:'(L/T)·T² = L·T',ok:0},
+  {e:'v² = 2ax',l:'L²/T²',r:'(L/T²)·L = L²/T²',ok:1},
+  {e:'a = v/r²',l:'L/T²',r:'(L/T)/L² = 1/(L·T)',ok:0},
+  {e:'a = v²/r',l:'L/T²',r:'(L²/T²)/L = L/T²',ok:1},
+  {e:'x = v/t',l:'L',r:'(L/T)/T = L/T²',ok:0}];
+ if(PRINT){box.innerHTML=`<div class="wd"><p class="h">${D(['Dimension check: which are correct?','فحص الأبعاد: أنهي صحيح؟'])}</p><div class="tw"><table class="t"><thead><tr><th>${D(['Expression','التعبير'])}</th><th>${D(['Left side','الطرف الأيسر'])}</th><th>${D(['Right side','الطرف الأيمن'])}</th><th>${D(['Verdict','الحكم'])}</th></tr></thead><tbody>${C.map(c=>`<tr><td class="mono">${c.e}</td><td class="mono">${c.l}</td><td class="mono">${c.r}</td><td>${c.ok?D(['correct','صحيح']):D(['wrong','غلط'])}</td></tr>`).join('')}</tbody></table></div></div>`;return}
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Dimension checker: guess first, then reveal','فاحص الأبعاد: خمّن الأول وبعدين اكشف'])}</p><div class="row">${C.map((c,i)=>`<button type="button" class="btn ghost" data-i="${i}" style="font-family:var(--fm)">${c.e}</button>`).join('')}</div><div class="out" aria-live="polite"><span class="en">Pick an expression.</span><span class="ar">اختار تعبير.</span></div></div>`;
+ const out=box.querySelector('.out');
+ box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const c=C[b.dataset.i];box.querySelectorAll('[data-i]').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--acc)';
+  out.innerHTML=`<div class="big">${c.e}</div><div style="margin-top:6px;font-family:var(--fm);direction:ltr">left: ${c.l} &nbsp; | &nbsp; right: ${c.r}</div><p style="margin-top:8px"><span class="pill ${c.ok?'ok':'bad'}">${c.ok?D(['Dimensionally correct','صحيح من ناحية الأبعاد']):D(['Dimensionally wrong','غلط من ناحية الأبعاد'])}</span></p>`});
+};
+const CAR=[['A',0,30],['B',10,52],['C',20,38],['D',30,0],['E',40,-37],['F',50,-53]];
+function carCurve(t){/* smooth interpolation through table points */const P=CAR;for(let i=0;i<P.length-1;i++){if(t<=P[i+1][1]){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];const u=(t-p1[1])/10;
+  const m1=(p2[2]-p0[2])/(p2[1]-p0[1])*10,m2=(p3[2]-p1[2])/(p3[1]-p1[1])*10;const h00=2*u**3-3*u**2+1,h10=u**3-2*u**2+u,h01=-2*u**3+3*u**2,h11=u**3-u**2;return h00*p1[2]+h10*m1+h01*p2[2]+h11*m2}}return P[P.length-1][2]}
+W.car=(box,PRINT)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Table 2.1 · Position of the car at various times','جدول 2.1 · موضع العربية في أوقات مختلفة'])}</p>
+  <div class="grid2"><svg viewBox="0 0 420 300" role="img" aria-label="Position-time graph of the car"></svg>
+  <div style="display:grid;gap:10px"><div class="tw"><table class="t" style="min-width:0"><thead><tr><th>${D(['Point','النقطة'])}</th><th>t (s)</th><th>x (m)</th></tr></thead><tbody>${CAR.map(c=>`<tr><td class="mono">${c[0]}</td><td class="mono">${c[1]}</td><td class="mono">${c[2]}</td></tr>`).join('')}</tbody></table></div>
+  ${PRINT?'':`<div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>${D(['From','من'])}<select id="cf">${CAR.map((c,i)=>`<option value="${i}" ${i===0?'selected':''}>${c[0]}</option>`).join('')}</select></label><label>${D(['To','إلى'])}<select id="ct">${CAR.map((c,i)=>`<option value="${i}" ${i===5?'selected':''}>${c[0]}</option>`).join('')}</select></label></div>`}
+  <div class="out" aria-live="polite"></div></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function draw(a,b){svg.innerHTML='';const [X,Y]=axes(svg,{x0:46,y0:20,w:350,h:240,xmin:0,xmax:50,ymin:-60,ymax:60,xt:[0,10,20,30,40,50],yt:[-60,-40,-20,0,20,40,60],xl:'t (s)',yl:'x (m)'});
+  let d='';for(let t=0;t<=50;t+=.5)d+=(t?'L':'M')+X(t).toFixed(1)+' '+Y(carCurve(t)).toFixed(1);E('path',{d,style:'fill:none;stroke:var(--curve);stroke-width:2.5'},svg);
+  const p=CAR[a],q=CAR[b];E('line',{x1:X(p[1]),y1:Y(p[2]),x2:X(q[1]),y2:Y(q[2]),style:'stroke:var(--vec);stroke-width:2.5;stroke-dasharray:6 4'},svg);
+  CAR.forEach(c=>{E('circle',{cx:X(c[1]),cy:Y(c[2]),r:5,style:'fill:var(--pt)'},svg);const t=E('text',{x:X(c[1])+7,y:Y(c[2])-7,class:'txi halo'},svg);t.textContent=c[0]});
+  const dx=q[2]-p[2],dt=q[1]-p[1];out.innerHTML=dt===0?`<span class="en">Pick two different points.</span><span class="ar">اختار نقطتين مختلفتين.</span>`:`<div class="big">Δx = ${q[2]} − (${p[2]}) = ${dx} m</div><div class="big">Δt = ${dt} s</div><div class="big" style="color:var(--acc)">v<sub>avg</sub> = ${fmt(dx/dt,2)} m/s</div>${BI2(['The dashed orange line joins '+p[0]+' and '+q[0]+'; its slope is v<sub>avg</sub>.','الخط البرتقالي المتقطع بيوصل '+p[0]+' و '+q[0]+'؛ وميله هو v<sub>avg</sub>.'])}`}
+ if(PRINT){draw(0,5);return}
+ const cf=box.querySelector('#cf'),ct=box.querySelector('#ct');const upd=()=>draw(+cf.value,+ct.value);cf.onchange=upd;ct.onchange=upd;upd();
+};
+W.tangent=(box,PRINT)=>{const {D,BI2}=K();
+ const x=t=>-4*t+2*t*t,vv=t=>-4+4*t;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['x = −4t + 2t²: slide t and watch the tangent','x = −4t + 2t²: حرّك t وشوف المماس'])}</p>
+  ${PRINT?'':`<label>${D(['time t (s)','الزمن t (ث)'])}<input type="range" min="0" max="4" step="0.05" value="2.5"></label>`}
+  <div class="grid2"><svg viewBox="0 0 420 300" role="img" aria-label="Position-time curve with tangent"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),rg=box.querySelector('input');
+ function draw(t){svg.innerHTML='';const [X,Y]=axes(svg,{x0:46,y0:20,w:350,h:240,xmin:0,xmax:4,ymin:-4,ymax:16,xt:[0,1,2,3,4],yt:[-4,0,4,8,12,16],xl:'t (s)',yl:'x (m)'});
+  let d='';for(let s=0;s<=4;s+=.05)d+=(s?'L':'M')+X(s).toFixed(1)+' '+Y(x(s)).toFixed(1);E('path',{d,style:'fill:none;stroke:var(--curve);stroke-width:2.5'},svg);
+  const m=vv(t),t1=Math.max(0,t-1.2),t2=Math.min(4,t+1.2);E('line',{x1:X(t1),y1:Y(x(t)+m*(t1-t)),x2:X(t2),y2:Y(x(t)+m*(t2-t)),style:'stroke:var(--vec);stroke-width:2.5'},svg);
+  E('circle',{cx:X(t),cy:Y(x(t)),r:6,style:'fill:var(--vec)'},svg);
+  out.innerHTML=`<div class="big">t = ${fmt(t,2)} s</div><div class="big">x = ${fmt(x(t),2)} m</div><div class="big" style="color:var(--acc)">v = −4 + 4t = ${fmt(m,2)} m/s</div><p style="margin-top:8px"><span class="pill ${m>0.01?'ok':m<-0.01?'bad':'mid'}">${m>0.01?D(['moving in +x','بيتحرك في +x']):m<-0.01?D(['moving in −x','بيتحرك في −x']):D(['momentarily at rest','واقف لحظيًا'])}</span></p>${BI2(['The orange line touches the curve at one point. Its slope is the instantaneous velocity.','الخط البرتقالي بيلمس المنحنى في نقطة واحدة، وميله هو السرعة اللحظية.'])}`}
+ if(PRINT){draw(2.5);return}rg.oninput=()=>draw(+rg.value);draw(2.5);
+};
+W.kin=(box,PRINT)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Constant-acceleration calculator','حاسبة العجلة الثابتة'])}</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+   <label>v<sub>i</sub> (m/s)<input id="k1" type="number" value="63" step="any"></label><label>a (m/s²)<input id="k2" type="number" value="-31.5" step="any"></label><label>t (s)<input id="k3" type="number" value="2" step="any"></label></div>
+  <div class="grid2"><svg viewBox="0 0 420 260" role="img" aria-label="Velocity-time graph"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>+box.querySelector('#'+i).value;
+ function upd(){const vi=g('k1'),a=g('k2'),t=g('k3');const vf=vi+a*t,dx=vi*t+.5*a*t*t;svg.innerHTML='';
+  const vmax=Math.max(10,Math.abs(vi),Math.abs(vf))*1.15,tm=Math.max(t,.1);
+  const step=(m)=>{const p=Math.pow(10,Math.floor(Math.log10(m)));return [1,2,5,10].map(k=>k*p).find(s=>m/s<=4)};
+  const sv=step(vmax),st=step(tm);const yt=[];for(let y=-Math.ceil(vmax/sv)*sv;y<=vmax;y+=sv)yt.push(+y.toFixed(6));const xt=[];for(let x=0;x<=tm+1e-9;x+=st)xt.push(+x.toFixed(6));
+  const [X,Y]=axes(svg,{x0:50,y0:20,w:340,h:200,xmin:0,xmax:tm,ymin:-Math.ceil(vmax/sv)*sv,ymax:Math.ceil(vmax/sv)*sv,xt,yt:yt.filter(y=>y<=Math.ceil(vmax/sv)*sv),xl:'t (s)',yl:'v (m/s)'});
+  E('path',{d:`M${X(0)} ${Y(0)} L${X(0)} ${Y(vi)} L${X(t)} ${Y(vf)} L${X(t)} ${Y(0)} Z`,style:'fill:var(--acc2);opacity:.18'},svg);
+  E('line',{x1:X(0),y1:Y(vi),x2:X(t),y2:Y(vf),style:'stroke:var(--curve);stroke-width:3'},svg);
+  out.innerHTML=`<div class="big">v<sub>f</sub> = ${fmt(vi,2)} + (${fmt(a,2)})(${fmt(t,2)}) = ${fmt(vf,2)} m/s</div><div class="big" style="margin-top:4px">Δx = v<sub>i</sub>t + ½at² = ${fmt(dx,2)} m</div>${BI2(['The shaded area under the v–t line equals the displacement Δx; the slope of the line is a.','المساحة المظللة تحت خط v–t بتساوي الإزاحة Δx، وميل الخط هو a.'])}
+   ${PRINT?BI2(['Shown with the carrier-jet values: 63 m/s, −31.5 m/s², 2.0 s. The jet stops in 63 m.','معروض بقيم الطيارة: 63 م/ث، −31.5 م/ث²، 2.0 ث. الطيارة بتقف في 63 م.']):''}`}
+ box.querySelectorAll('input').forEach(i=>{i.oninput=upd;if(PRINT)i.disabled=true});upd();
+};
+W.fall=(box,PRINT)=>{const {D,BI2}=K();
+ const v0=20,g=9.8,H=50,tg=(v0+Math.sqrt(v0*v0+2*g*H))/g;const y=t=>v0*t-.5*g*t*t,vy=t=>v0-g*t;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Example 2.10 in motion: stone thrown up at 20.0 m/s from a 50.0 m roof','مثال 2.10 متحرك: حجر متقذف لفوق بسرعة 20.0 م/ث من سطح ارتفاعه 50.0 م'])}</p>
+  ${PRINT?'':`<div class="row"><button class="btn" type="button" data-play>${D(['Play','تشغيل'])}</button><input type="range" min="0" max="${tg.toFixed(2)}" step="0.01" value="0" aria-label="time" style="flex:1;min-width:140px"></div>`}
+  <div class="grid2"><svg viewBox="0 0 420 330" role="img" aria-label="Free fall"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),rg=box.querySelector('input');
+ function draw(t,trail){svg.innerHTML='';const Yp=v=>290-(v+50)*(250/122);
+  E('rect',{x:60,y:Yp(0),width:70,height:Yp(-50)-Yp(0),style:'fill:var(--surface2);stroke:var(--line)'},svg);E('line',{x1:20,y1:Yp(-50),x2:400,y2:Yp(-50),class:'axis'},svg);
+  [[0,'roof y = 0'],[20.4,'y max = 20.4 m'],[-50,'ground y = −50 m']].forEach(([yy,s])=>{E('line',{x1:140,y1:Yp(yy),x2:400,y2:Yp(yy),style:'stroke:var(--line);stroke-dasharray:4 4'},svg);const e=E('text',{x:400,y:Yp(yy)-4,class:'tx','text-anchor':'end'},svg);e.textContent=s});
+  const xb=t2=>165+ (t2>2.04?24:0);
+  if(trail)for(let s=0;s<=tg;s+=.25){E('circle',{cx:xb(s),cy:Yp(y(s)),r:2.5,style:'fill:var(--curve);opacity:.5'},svg)}
+  [[0,'A'],[2.04,'B'],[4.08,'C'],[tg,'E']].forEach(([s,l])=>{if(!trail&&s>t)return;E('circle',{cx:xb(s),cy:Yp(y(s)),r:4,style:'fill:var(--pt)'},svg);const e=E('text',{x:xb(s)+10,y:Yp(y(s))+4,class:'txi halo'},svg);e.textContent=l});
+  E('circle',{cx:xb(t),cy:Yp(y(t)),r:9,style:'fill:var(--vec)'},svg);
+  const vl=vy(t)*2.2;if(Math.abs(vl)>2){E('line',{x1:xb(t)+28,y1:Yp(y(t)),x2:xb(t)+28,y2:Yp(y(t))-vl,style:'stroke:var(--vec);stroke-width:3','marker-end':'url(#fv)'},svg);const mk=E('marker',{id:'fv',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:5,markerHeight:5,orient:'auto'},E('defs',{},svg));E('path',{d:'M0 0L10 5L0 10z',style:'fill:var(--vec)'},mk)}
+  out.innerHTML=`<div class="big">t = ${fmt(t,2)} s</div><div class="big">y = ${fmt(y(t),1)} m</div><div class="big" style="color:var(--acc)">v<sub>y</sub> = ${fmt(vy(t),1)} m/s</div><div class="big">a<sub>y</sub> = −9.80 m/s²</div>${BI2(['A: launch (t = 0). B: highest point, t = 2.04 s, v = 0. C: back at roof level, t = 4.08 s, v = −20.0 m/s. E: hits the ground, t = 5.83 s, v = −37.1 m/s. The acceleration never changes.','عند النقطة A لحظة القذف، والزمن صفر. وعند B أعلى نقطة بعد 2.04 ث والسرعة صفر. وعند C بيرجع لمستوى السطح بعد 4.08 ث بسرعة 20.0 م/ث لتحت. وعند E بيوصل الأرض بعد 5.83 ث بسرعة 37.1 م/ث لتحت. والعجلة ماتغيرتش أبدًا.'])}`}
+ if(PRINT){draw(2.04,true);return}
+ let raf=null;rg.oninput=()=>{cancelAnimationFrame(raf);raf=null;draw(+rg.value,true)};
+ box.querySelector('[data-play]').onclick=()=>{if(raf){cancelAnimationFrame(raf);raf=null;return}const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let t0=null;const st=+rg.value>=tg-0.01?0:+rg.value;
+  const f=ts=>{if(t0===null)t0=ts;let t=st+(ts-t0)/1000*(reduce?100:1);if(t>=tg){t=tg;rg.value=t;draw(t,true);raf=null;return}rg.value=t;draw(t,true);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+ draw(0,true);
+};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

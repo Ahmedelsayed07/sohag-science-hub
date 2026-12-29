@@ -1,0 +1,1057 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZOOL 100 · Cytology</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+/* Cytology — palette from fluorescence microscopy: DAPI blue for nuclei, GFP green, MitoTracker red. */
+:root{
+ --bg:#f3f6fa; --surface:#ffffff; --surface2:#e9eef5; --ink:#0f1b2d; --muted:#55657a; --line:#d5deea;
+ --acc:#2b56c9; --acc2:#0f8a5a; --warn:#c2410c; --ok:#14804a; --bad:#c0262d; --onacc:#ffffff;
+ --fd:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --c-cyto:#eef4fb; --c-mem:#2b56c9; --c-nuc:#7d93e8; --c-nucl:#2b3f99; --c-chrom:#4b63c9; --c-rer:#5aa7d6; --c-ribo:#1b3a6b; --c-ser:#7cc4a9; --c-golgi:#e2a23b;
+ --c-ves:#f0c674; --c-mito:#e0533d; --c-lyso:#9b59b6; --c-cent:#0f8a5a; --c-cysk:#3fb07f; --c-head:#2b56c9; --c-tail:#f2c94c; --c-chol:#e0533d; --c-prot:#9db8f2; --c-carb:#0f8a5a; --c-water:#4aa3df;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0b111b; --surface:#121a27; --surface2:#1a2433; --ink:#e7eef8; --muted:#9aabc2; --line:#263347;
+ --acc:#7ea1ff; --acc2:#41d39a; --warn:#f59e4b; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0b111b;
+ --c-cyto:#16263a; --c-mem:#7ea1ff; --c-nuc:#3e4f99; --c-nucl:#a9b8ff; --c-chrom:#8ea3f5; --c-rer:#3d84b3; --c-ribo:#cfe0ff; --c-ser:#3f8f72; --c-golgi:#d1912d;
+ --c-ves:#b98c33; --c-mito:#ec6a55; --c-lyso:#b47ad0; --c-cent:#41d39a; --c-cysk:#41d39a; --c-head:#7ea1ff; --c-tail:#bfa13a; --c-chol:#ec6a55; --c-prot:#4d66b3; --c-carb:#41d39a; --c-water:#5cb4ee; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0b111b; --surface:#121a27; --surface2:#1a2433; --ink:#e7eef8; --muted:#9aabc2; --line:#263347;
+ --acc:#7ea1ff; --acc2:#41d39a; --warn:#f59e4b; --ok:#4fd18b; --bad:#ff7a7f; --onacc:#0b111b;
+ --c-cyto:#16263a; --c-mem:#7ea1ff; --c-nuc:#3e4f99; --c-nucl:#a9b8ff; --c-chrom:#8ea3f5; --c-rer:#3d84b3; --c-ribo:#cfe0ff; --c-ser:#3f8f72; --c-golgi:#d1912d;
+ --c-ves:#b98c33; --c-mito:#ec6a55; --c-lyso:#b47ad0; --c-cent:#41d39a; --c-cysk:#41d39a; --c-head:#7ea1ff; --c-tail:#bfa13a; --c-chol:#ec6a55; --c-prot:#4d66b3; --c-carb:#41d39a; --c-water:#5cb4ee; color-scheme:dark}
+h1,h2{letter-spacing:-.025em}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>window.COURSE={
+id:'cyt',code:'CYTOLOGY · L1–L2',
+kicker:['Biology · Part 1: Cytology · Lectures 1 and 2 · Faculty of Science, Sohag University','الأحياء · الجزء الأول: علم الخلية · المحاضرتين الأولى والثانية · كلية العلوم، جامعة سوهاج'],
+title:['The Cell: Structure and Function','الخلية: التركيب والوظيفة'],
+lede:['A cell is a tiny factory with a wall, doors, power stations, a post office and a command centre. These two lectures walk through each part: what it is built from, what it does, and what happens when the cell divides or dies.',
+      'الخلية مصنع صغير له سور وأبواب ومحطات طاقة ومكتب بريد ومركز قيادة. المحاضرتين دول بيمشوا على كل جزء: مبني من إيه، وبيعمل إيه، وإيه اللي بيحصل لما الخلية تنقسم أو تموت.'],
+meta:[['<b>9</b> sections across 2 lectures','<b>9</b> أجزاء في محاضرتين'],['<b>4</b> interactive models','<b>4</b> نماذج تفاعلية'],['<b>24</b> quiz questions','<b>24</b> سؤال']],
+howto:['Lecture 1 covers sections 01–05 (studying cells, chemistry, organization, the membrane, transport). Lecture 2 covers 06–09 (organelles, nucleus, division, cell death). Diagrams are numbered: cover the legend and name each number before you check.',
+       'المحاضرة الأولى بتغطي الأجزاء 01–05 (دراسة الخلية، كيمياء الخلية، مستويات التنظيم، الغشاء، النقل). المحاضرة التانية بتغطي 06–09 (العضيات، النواة، الانقسام، موت الخلية). الرسومات مرقمة: غطِّ جدول الأسماء وحاول تسمّي كل رقم.'],
+footer:['Based on the Cytology lectures 1 and 2 (Part 1: Cytology). Diagrams are simplified schematics drawn for study.','مبني على محاضرتي علم الخلية الأولى والثانية (الجزء الأول). الرسومات مبسطة ومرسومة لأغراض المذاكرة.'],
+sections:[
+/* 01 */
+{id:'study',num:'01',short:['Studying cells','دراسة الخلية'],title:['Seeing cells: microscopes and cell theory','رؤية الخلية: الميكروسكوب ونظرية الخلية'],
+ intro:['Most cells are too small for the naked eye, so the microscope is one of the most important tools in biology. Cells were not discovered until microscopes were developed, and detailed study of the cell began in the 1830s.',
+        'معظم الخلايا أصغر من إن العين تشوفها، عشان كده الميكروسكوب من أهم أدوات علم الأحياء. الخلية ما اتكتشفتش غير بعد تطوير الميكروسكوب، والدراسة التفصيلية للخلية بدأت في الثلاثينيات من القرن التسعة عشر.'],
+ blocks:[
+  {t:'table',head:[['Microscope','الميكروسكوب'],['Uses','بيستخدم'],['Shows','بيوضح']],rows:[
+    [['Light microscope','الميكروسكوب الضوئي'],['Light and glass lenses','الضوء والعدسات'],['Whole cells and the nucleus; cytoplasm looks clear and structureless','الخلية كلها والنواة؛ والسيتوبلازم بيبان شفاف ومالوش تركيب']],
+    [['Scanning electron microscope (SEM)','الميكروسكوب الإلكتروني الماسح'],['A beam of electrons over the surface','شعاع إلكترونات على السطح'],['3-D surface detail','تفاصيل السطح ثلاثية الأبعاد']],
+    [['Transmission electron microscope (TEM)','الميكروسكوب الإلكتروني النافذ'],['Electrons passing through a thin slice','إلكترونات بتعدّي خلال شريحة رفيعة'],['Inner structure: membranes and organelles','التركيب الداخلي: الأغشية والعضيات']]]},
+  {t:'note',kind:'key',x:['Electron microscopes give much greater magnification and resolution. They showed that the cytoplasm, which early scientists thought was a structureless gel, is full of membranes and organelles.','الميكروسكوب الإلكتروني بيدّي تكبير ووضوح أعلى بكتير. هو اللي وضح إن السيتوبلازم، اللي العلماء الأوائل افتكروه جيل مالوش تركيب، مليان أغشية وعضيات.']},
+  {t:'h',x:['The cell theory','نظرية الخلية']},
+  {t:'p',x:['A unifying (توحيد) concept in biology. It states that:','مفهوم موحِّد في علم الأحياء، بينص على:']},
+  {t:'list',items:[['All organisms are composed of cells.','كل الكائنات الحية مكونة من خلايا.'],['All cells come only from preexisting cells.','كل الخلايا بتيجي من خلايا كانت موجودة قبلها.'],['Cells are the smallest structural and functional unit of organisms.','الخلية هي أصغر وحدة تركيبية ووظيفية في الكائن.'],['Cells carry genetic information in the form of DNA.','الخلايا بتحمل المعلومات الوراثية في صورة DNA.']]},
+  {t:'h',x:['Cell size and shape','حجم الخلية وشكلها']},
+  {t:'list',items:[['Most cells are microscopic, from about <b>1 millimetre down to 1 micrometre</b>.','معظم الخلايا ميكروسكوبية، من حوالي <b>1 ملليمتر لحد 1 ميكرومتر</b>.'],['Shape reflects function.','شكل الخلية بيعكس وظيفتها.'],['Cells need a large surface area of plasma membrane to exchange materials adequately (بشكل كافٍ).','الخلية محتاجة مساحة سطح كبيرة من الغشاء البلازمي عشان تتبادل المواد بشكل كافٍ.']]},
+  {t:'h',x:['Two major kinds of cells','نوعين أساسيين من الخلايا']},
+  {t:'table',head:[['','' ],['Eukaryotic','حقيقية النواة'],['Prokaryotic','بدائية النواة']],rows:[
+    [['Nucleus','النواة'],['Present; genetic material is stored separately','موجودة؛ المادة الوراثية محفوظة لوحدها'],['Absent; genetic material is not enclosed','مش موجودة؛ المادة الوراثية مش محاطة بغشاء']],
+    [['Organelles','العضيات'],['Many','كتير'],['Few','قليلة']],
+    [['Size and complexity','الحجم والتعقيد'],['Larger, complex, highly specialized','أكبر ومعقدة ومتخصصة جدًا'],['Usually smaller and simple','غالبًا أصغر وبسيطة']],
+    [['Examples','أمثلة'],['Plant and animal cells; single-celled or multicellular','خلايا النبات والحيوان؛ وحيدة الخلية أو عديدة الخلايا'],['Bacteria','البكتيريا']]]}
+ ]},
+/* 02 */
+{id:'chem',num:'02',short:['Chemistry','كيمياء الخلية'],title:['What cells are made of','المكونات الكيميائية للخلية'],
+ intro:['Four elements, <b>carbon, hydrogen, oxygen and nitrogen</b>, make up more than 95% of a cell. The less abundant trace elements still matter for particular jobs.',
+        'أربع عناصر، <b>الكربون والهيدروجين والأكسجين والنيتروجين</b>، بيكوّنوا أكتر من 95% من الخلية. والعناصر النادرة الأقل كمية ليها برضه وظائف مهمة.'],
+ blocks:[
+  {t:'table',head:[['Element','العنصر'],['Needed for','مطلوب لـ']],rows:[
+    [['Iron (Fe)','الحديد'],['Making haemoglobin, which carries oxygen in the blood','تكوين الهيموجلوبين اللي بينقل الأكسجين في الدم']],
+    [['Calcium (Ca)','الكالسيوم'],['Blood clotting and proper formation of bones and teeth','تجلط الدم وتكوين العظام والأسنان بشكل سليم']],
+    [['Iodine (I)','اليود'],['Thyroid hormone, which controls metabolic rate. Lack of iodine causes goitre (enlarged thyroid); iodized salt now prevents it','هرمون الغدة الدرقية اللي بيتحكم في معدل الأيض. نقص اليود بيسبب تضخم الغدة الدرقية، والملح المعالج باليود بيمنعه دلوقتي']],
+    [['Sodium and potassium (Na, K)','الصوديوم والبوتاسيوم'],['Transmission of nerve impulses and muscle contraction','نقل السيالات العصبية وانقباض العضلات']]]},
+  {t:'h',x:['Inorganic and organic substances','المواد غير العضوية والعضوية']},
+  {t:'p',x:['<b>Organic</b> substances contain carbon and hydrogen atoms; <b>inorganic</b> substances are all the rest.','المواد <b>العضوية</b> فيها ذرات كربون وهيدروجين، والمواد <b>غير العضوية</b> هي كل الباقي.']},
+  {t:'defs',items:[
+    {term:['Water','الماء'],text:['The most abundant inorganic molecule: about two-thirds of an adult’s weight. A solvent for many solutes, and it stabilizes body temperature because it absorbs a lot of heat before its temperature rises.','أكتر جزيء غير عضوي موجود: حوالي ثلثين وزن الإنسان البالغ. مذيب لمواد كتير، وبيثبّت حرارة الجسم لأنه بيمتص حرارة كتير قبل ما درجة حرارته تزيد.']},
+    {term:['Other inorganic','مواد غير عضوية أخرى'],text:['Oxygen, carbon dioxide and many inorganic salts such as sodium chloride (table salt).','الأكسجين وثاني أكسيد الكربون وأملاح كتير زي كلوريد الصوديوم (ملح الطعام).']},
+    {term:['Carbohydrates','الكربوهيدرات'],text:['Sugars and glycogen: most of the energy the cell needs, plus material for some cell structures.','السكريات والجليكوجين: معظم الطاقة اللي الخلية محتاجاها، ومواد لبناء بعض تراكيب الخلية.']},
+    {term:['Lipids','الدهون'],text:['Fats store energy; phospholipids build cell membranes; cholesterol is used to make steroid hormones such as testosterone and estrogen.','الدهون بتخزن الطاقة؛ الفوسفوليبيدات بتبني أغشية الخلية؛ والكوليسترول بيتعمل منه الهرمونات الستيرويدية زي التستوستيرون والإستروجين.']},
+    {term:['Proteins','البروتينات'],text:['Structural material and an energy source. Most enzymes and many hormones are proteins.','مادة بناء ومصدر طاقة. ومعظم الإنزيمات وكتير من الهرمونات بروتينات.']},
+    {term:['Nucleic acids','الأحماض النووية'],text:['Form the genes in DNA and take part in protein synthesis.','بتكوّن الجينات في الـ DNA وبتشارك في تخليق البروتين.']}]},
+  {t:'note',kind:'tip',x:['“Metabolism” is the sum of all chemical reactions in the body. Cells release a lot of heat during metabolism; water soaks it up.','«الأيض» هو مجموع كل التفاعلات الكيميائية في الجسم. الخلايا بتطلع حرارة كتير أثناء الأيض، والماء بيمتصها.']}
+ ]},
+/* 03 */
+{id:'org',num:'03',short:['Organization','مستويات التنظيم'],title:['Levels of structural organization','مستويات التنظيم في الجسم'],
+ intro:['A single-celled organism (protozoan) does every job of life by itself. In a multicellular body, cells specialize and survive only by living and communicating with other cells.',
+        'الكائن وحيد الخلية (الأوليات) بيعمل كل وظائف الحياة لوحده. أما في الجسم عديد الخلايا، الخلايا بتتخصص ومبتعيشش غير لما تعيش وتتواصل مع خلايا تانية.'],
+ blocks:[
+  {t:'flow',steps:[['Cells','خلايا'],['Tissues','أنسجة'],['Organs','أعضاء'],['Organ systems','أجهزة'],['Organism','الكائن الحي']]},
+  {t:'defs',items:[
+    {term:['Tissue','النسيج'],text:['A group of similar cells with a common or related function. The human body has four main types: epithelial, connective, muscle and nervous.','مجموعة خلايا متشابهة ليها وظيفة مشتركة أو مرتبطة. جسم الإنسان فيه أربع أنواع أساسية: طلائي، وضام، وعضلي، وعصبي.']},
+    {term:['Organ','العضو'],text:['Tissues organized into a structure with a specific function: kidneys, lungs, stomach, liver, skin.','أنسجة منظمة في تركيب له وظيفة محددة: الكلى، الرئة، المعدة، الكبد، الجلد.']},
+    {term:['System','الجهاز'],text:['A group of organs working for a common purpose, e.g. the digestive system: oesophagus, stomach, small intestine.','مجموعة أعضاء بتشتغل لهدف مشترك، زي الجهاز الهضمي: المريء والمعدة والأمعاء الدقيقة.']},
+    {term:['Histology','علم الأنسجة'],text:['The study of tissues.','دراسة الأنسجة.']}]},
+  {t:'note',kind:'fix',x:['The handout says specialists in tissues are “pathologists (histologists)”. A <b>histologist</b> studies normal tissues; a <b>pathologist</b> studies diseased tissue to diagnose illness. They are related fields, not the same one.','المذكرة بتقول إن المتخصصين في الأنسجة هم «pathologists (histologists)». <b>عالم الأنسجة</b> بيدرس الأنسجة الطبيعية، و<b>عالم الأمراض</b> بيدرس الأنسجة المريضة لتشخيص المرض. مجالين مرتبطين، مش نفس المجال.']}
+ ]},
+/* 04 */
+{id:'mem',num:'04',short:['Membrane','الغشاء'],title:['The plasma membrane','الغشاء البلازمي'],
+ intro:['Human cells start with three shared parts: a <b>plasma membrane</b> on the outside, a <b>nucleus</b>, and semi-fluid <b>cytoplasm</b> between them. (Mature red blood cells are the exception: they have no nucleus.)',
+        'خلايا الإنسان بتبدأ بثلاث أجزاء مشتركة: <b>غشاء بلازمي</b> من برا، و<b>نواة</b>، و<b>سيتوبلازم</b> شبه سائل بينهم. (كرات الدم الحمراء الناضجة استثناء: مالهاش نواة.)'],
+ blocks:[
+  {t:'defs',items:[
+    {term:['Definition','التعريف'],text:['The living membrane that forms the outermost cover of the cytoplasm and separates the inside of the cell from its surroundings.','الغشاء الحي اللي بيكوّن الغطاء الخارجي للسيتوبلازم، وبيفصل جوه الخلية عن الوسط اللي حواليها.']},
+    {term:['Thickness','السُمك'],text:['7–8 nanometres, about 10,000 times thinner than a hair, so it is seen only with the electron microscope.','7–8 نانومتر، يعني حوالي 10,000 مرة أرفع من الشعرة، فبيتشاف بالميكروسكوب الإلكتروني بس.']},
+    {term:['Selectively permeable','اختياري النفاذية'],text:['Lets some substances through but not others; also called semipermeable.','بيسمح لمواد بالمرور ويمنع مواد تانية، ويسمى كمان شبه منفذ.']}]},
+  {t:'h',x:['Structure: the fluid mosaic model','التركيب: نموذج الفسيفساء السائل']},
+  {t:'p',x:['The membrane is built from a phospholipid bilayer, proteins, cholesterol and carbohydrates.','الغشاء مبني من طبقتين فوسفوليبيد، وبروتينات، وكوليسترول، وكربوهيدرات.']},
+  {t:'explorer',figs:['membrane']},
+  {t:'h',x:['Functions of the plasma membrane','وظائف الغشاء البلازمي']},
+  {t:'list',items:[['Controls the exchange of materials between the cell and its surroundings.','بيتحكم في تبادل المواد بين الخلية والوسط اللي حواليها.'],['Protects the cell and helps keep its shape.','بيحمي الخلية وبيساعد على الحفاظ على شكلها.'],['The lipid layers give flexibility; the proteins give the bilayer a skeleton.','طبقات الدهون بتدّي مرونة، والبروتينات بتدّي الطبقتين هيكل.']]}
+ ]},
+/* 05 */
+{id:'trans',num:'05',short:['Transport','النقل'],title:['Crossing the membrane','النقل عبر الغشاء'],
+ intro:['The membrane is a selective barrier (حاجز). Some movement needs no energy from the cell (<b>passive</b>); some needs ATP (<b>active</b>).',
+        'الغشاء حاجز اختياري. بعض الحركة مش محتاجة طاقة من الخلية (<b>نقل سلبي</b>)، وبعضها محتاج ATP (<b>نقل نشط</b>).'],
+ blocks:[
+  {t:'table',head:[['Process','العملية'],['Energy','الطاقة'],['Moves','بينقل'],['Example','مثال']],rows:[
+    [['Simple diffusion','الانتشار البسيط'],['Passive','سلبي'],['Lipid-soluble, nonpolar solutes, high → low concentration','مواد ذائبة في الدهون وغير قطبية، من التركيز العالي للمنخفض'],['O<sub>2</sub>, CO<sub>2</sub>, fat-soluble vitamins, alcohol','الأكسجين، ثاني أكسيد الكربون، الفيتامينات الذائبة في الدهون، الكحول']],
+    [['Facilitated diffusion','الانتشار الميسّر'],['Passive','سلبي'],['Polar or charged particles through channels or carriers','جزيئات قطبية أو مشحونة خلال قنوات أو نواقل'],['Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, Cl<sup>−</sup> channels; glucose, amino acids, urea','قنوات الصوديوم والبوتاسيوم والكالسيوم والكلوريد؛ الجلوكوز والأحماض الأمينية واليوريا']],
+    [['Osmosis','الأسموزية'],['Passive','سلبي'],['Water across a selectively permeable membrane','الماء عبر غشاء اختياري النفاذية'],['Red blood cells in salt solutions','كرات الدم الحمراء في محاليل ملحية']],
+    [['Filtration','الترشيح'],['Passive','سلبي'],['Water and solutes pushed by hydrostatic pressure, high → low pressure','الماء والمذابات بيتدفعوا بالضغط الهيدروستاتيكي من الضغط العالي للمنخفض'],['Blood filtration in the kidney (first step of urine formation)','ترشيح الدم في الكلية (أول خطوة في تكوين البول)']],
+    [['Solute pumping','ضخ المذابات'],['Active (ATP)','نشط (ATP)'],['Against the concentration gradient, low → high','عكس منحدر التركيز، من المنخفض للعالي'],['Sodium–potassium pump; potassium–hydrogen pump in the stomach (makes HCl)','مضخة الصوديوم والبوتاسيوم؛ ومضخة البوتاسيوم والهيدروجين في المعدة (لتكوين HCl)']],
+    [['Vesicular transport','النقل الحويصلي'],['Active (ATP)','نشط (ATP)'],['Large particles and liquids inside vesicles','جزيئات كبيرة وسوائل جوه حويصلات'],['Exocytosis of hormones and mucus; phagocytosis of bacteria','إخراج الهرمونات والمخاط؛ وبلعمة البكتيريا']]]},
+  {t:'h',x:['1. Diffusion','1. الانتشار']},
+  {t:'p',x:['Diffusion is the spontaneous spread of particles from a region of higher concentration to one of lower concentration. All atoms and molecules have kinetic energy from the heat around them. In a closed system diffusion finally gives an even spread called <b>equilibrium</b>.','الانتشار هو انتشار الجزيئات تلقائيًا من مكان تركيزه عالي لمكان تركيزه أقل. كل الذرات والجزيئات عندها طاقة حركية من الحرارة اللي حواليها. وفي النظام المغلق الانتشار في الآخر بيوصل لتوزيع متساوٍ اسمه <b>الاتزان</b>.']},
+  {t:'list',items:[['A solution = a <b>solvent</b> (liquid) + a <b>solute</b> (dissolved substance).','المحلول = <b>مذيب</b> (سائل) + <b>مادة مذابة</b>.'],['Oxygen is always higher in the blood than in cells, so it keeps entering cells by simple diffusion. CO<sub>2</sub> moves the opposite way.','الأكسجين دايمًا أعلى في الدم منه في الخلايا، فبيفضل يدخل الخلايا بالانتشار البسيط. وثاني أكسيد الكربون بيتحرك عكسه.'],['Water-soluble substances cannot cross the lipid part, so they use <b>channels</b>: hollow transmembrane proteins filled with water, like a highway tunnel through a mountain.','المواد الذائبة في الماء مش بتعدي الجزء الدهني، فبتستخدم <b>القنوات</b>: بروتينات مجوفة عابرة للغشاء ومليانة ماء، زي نفق طريق سريع جوه جبل.'],['Channels are <b>gated</b>: they open and close in response to chemical or electrical signals, and most pass one specific ion.','القنوات <b>ليها بوابات</b>: بتفتح وتقفل حسب إشارات كيميائية أو كهربية، ومعظمها بيعدّي أيون واحد معين.'],['Glucose, amino acids and urea are too polar for the bilayer, yet they cross rapidly by <b>facilitated diffusion</b>.','الجلوكوز والأحماض الأمينية واليوريا قطبية جدًا على الطبقة الدهنية، ومع ذلك بتعدّي بسرعة بـ<b>الانتشار الميسّر</b>.']]},
+  {t:'h',x:['2. Osmosis and tonicity','2. الأسموزية والتوتر']},
+  {t:'p',x:['Osmosis is a special case of diffusion that focuses on the <b>solvent (water)</b>. Where solute concentration is high, water concentration is low. Water crosses both ways, but the solute cannot, so the net movement of water is toward the side with <b>more solute</b>. The pressure this builds against the membrane is the <b>osmotic pressure</b>.','الأسموزية حالة خاصة من الانتشار بتركز على <b>المذيب (الماء)</b>. لما تركيز المذاب يكون عالي، تركيز الماء بيكون قليل. الماء بيعدّي في الاتجاهين لكن المذاب لأ، فصافي حركة الماء بيكون ناحية الجهة اللي فيها <b>مذاب أكتر</b>. والضغط اللي بيتكوّن على الغشاء ده اسمه <b>الضغط الأسموزي</b>.']},
+  {t:'widget',w:'tonicity'},
+  {t:'note',kind:'key',x:['Cells keep changing size until the solute concentration is equal on both sides. A major job of the kidneys is to keep the extracellular fluid constant by changing the volume and make-up of urine.','الخلايا بتفضل تغيّر حجمها لحد ما تركيز المذاب يتساوى في الجهتين. ومن أهم وظائف الكلى إنها تحافظ على السائل خارج الخلايا ثابت عن طريق تغيير كمية وتركيب البول.']},
+  {t:'h',x:['3. Active transport','3. النقل النشط']},
+  {t:'p',x:['Active transport moves particles <b>against</b> their concentration gradient, from low to high, and uses ATP. Up to 40% of a cell’s energy may go to it. The two ATP-using mechanisms are <b>solute pumping</b> and <b>vesicular transport</b>.','النقل النشط بينقل الجزيئات <b>عكس</b> منحدر تركيزها، من المنخفض للعالي، وبيستخدم ATP. ممكن ياخد لحد 40% من طاقة الخلية. والآليتين اللي بيستخدموا ATP هما <b>ضخ المذابات</b> و<b>النقل الحويصلي</b>.']},
+  {t:'widget',w:'pump'},
+  {t:'defs',items:[
+    {term:['Exocytosis','الإخراج الخلوي'],text:['“Out of the cell”. Products are packed into vesicles that move to the membrane and fuse with it. Used to secrete hormones and mucus and to eject wastes.','«لبرا الخلية». المنتجات بتتعبّى في حويصلات بتتحرك للغشاء وتندمج معاه. بيستخدم لإفراز الهرمونات والمخاط والتخلص من الفضلات.']},
+    {term:['Endocytosis','الإدخال الخلوي (الالتقام)'],text:['“Into the cell”. Material is enclosed in a vesicle that pinches off inside and often fuses with an organelle full of digestive enzymes.','«لجوه الخلية». المادة بتتحاط بحويصلة بتنفصل جوه الخلية، وغالبًا بتندمج مع عضية مليانة إنزيمات هاضمة.']},
+    {term:['Phagocytosis','البلعمة'],text:['“Cell eating”: large solids such as bacteria or dead cells. Done by white blood cells called phagocytes.','«أكل الخلية»: مواد صلبة كبيرة زي البكتيريا أو الخلايا الميتة. بتعملها خلايا دم بيضاء اسمها البلعميات.']},
+    {term:['Pinocytosis','الشرب الخلوي'],text:['“Cell drinking”: liquids with dissolved proteins or fats.','«شرب الخلية»: سوائل فيها بروتينات أو دهون ذائبة.']}]}
+ ]},
+/* 06 */
+{id:'orgn',num:'06',short:['Organelles','العضيات'],title:['Cytoplasm and organelles','السيتوبلازم والعضيات'],
+ intro:['The cytoplasm is everything outside the nucleus and inside the plasma membrane: the cell’s “factory and post office”. It has three parts: the <b>cytosol</b>, the <b>organelles</b> and the <b>inclusions</b>.',
+        'السيتوبلازم هو كل حاجة برا النواة وجوه الغشاء البلازمي: «مصنع ومكتب بريد» الخلية. وله ثلاث مكونات: <b>العصارة الخلوية</b>، و<b>العضيات</b>، و<b>المكتنفات (inclusions)</b>.'],
+ blocks:[
+  {t:'defs',items:[
+    {term:['Cytosol','العصارة الخلوية'],text:['A semi-transparent, viscous fluid, mostly water with nutrients and solutes, in which everything else is suspended.','سائل شبه شفاف ولزج، معظمه ماء فيه مغذيات ومذابات، وكل حاجة تانية معلّقة فيه.']},
+    {term:['Organelles','العضيات'],text:['“Little organs”: specialized structures inside eukaryotic cells. Organelles divide the labour; the nucleus directs.','«أعضاء صغيرة»: تراكيب متخصصة جوه الخلايا حقيقية النواة. العضيات بتقسم الشغل، والنواة بتوجّه.']},
+    {term:['Inclusions','المكتنفات'],text:['Chemicals that may or may not be present: stored food (fat droplets in fat cells, glycogen in liver cells) or products (mucus, the pigment melanin).','مواد كيميائية ممكن تكون موجودة أو لأ: غذاء مخزّن (نقط دهون في الخلايا الدهنية، جليكوجين في خلايا الكبد) أو منتجات (المخاط، صبغة الميلانين).']}]},
+  {t:'table',head:[['Type','النوع'],['Definition','التعريف'],['Examples','أمثلة']],rows:[
+    [['Membranous','غشائية'],['Surrounded by a membrane like the plasma membrane; important for metabolic activity','محاطة بغشاء شبه الغشاء البلازمي، ومهمة للنشاط الأيضي'],['Mitochondria, Golgi apparatus, lysosomes, endoplasmic reticulum, peroxisomes','الميتوكوندريا، جهاز جولجي، الليسوسومات، الشبكة الإندوبلازمية، البيروكسيسومات']],
+    [['Non-membranous','غير غشائية'],['Not surrounded by a membrane','مش محاطة بغشاء'],['Cytoskeleton (microfilaments, microtubules), ribosomes, centrioles, cilia, flagella','الهيكل الخلوي (الخيوط الدقيقة، الأنيبيبات الدقيقة)، الريبوسومات، السنتريولات، الأهداب، الأسواط']]]},
+  {t:'explorer',figs:['cell']},
+  {t:'h',x:['Endoplasmic reticulum (ER)','الشبكة الإندوبلازمية']},
+  {t:'p',x:['A continuous system of flattened sacs and canals, continuous with the nuclear envelope. It acts as the cell’s micro “circulatory system”, carrying substances from one region to another. All eukaryotic cells have it.','نظام متصل من أكياس مفلطحة وقنوات، متصل بالغلاف النووي. بيشتغل كـ«جهاز دوري» صغير للخلية، بينقل المواد من مكان لمكان. وموجود في كل الخلايا حقيقية النواة.']},
+  {t:'table',head:[['','' ],['Rough ER (RER)','الشبكة الخشنة'],['Smooth ER (SER)','الشبكة الملساء']],rows:[
+    [['Surface','السطح'],['Ribosomes on the outer surface give it a rough look','الريبوسومات على السطح الخارجي بتدّيها شكل خشن'],['No ribosomes','مفيش ريبوسومات']],
+    [['Position','المكان'],['Next to the nucleus; continuous with the outer nuclear membrane','جنب النواة؛ ومتصلة بالغشاء النووي الخارجي'],['Continuous with the RER','متصلة بالشبكة الخشنة']],
+    [['Function','الوظيفة'],['Its ribosomes make all the proteins secreted from cells','الريبوسومات اللي عليها بتصنع كل البروتينات اللي الخلية بتفرزها'],['Makes lipids (cholesterol, phospholipids) and steroid hormones; detoxifies drugs in liver cells; stores and releases Ca<sup>2+</sup> for muscle contraction (sarcoplasmic reticulum)','بتصنع الدهون (الكوليسترول والفوسفوليبيدات) والهرمونات الستيرويدية؛ بتزيل سمية الأدوية في خلايا الكبد؛ وبتخزن وتطلق الكالسيوم لانقباض العضلات (الشبكة الساركوبلازمية)']]]},
+  {t:'h',x:['Ribosomes','الريبوسومات']},
+  {t:'p',x:['Tiny, round, non-membranous bodies of protein and RNA, made in the nucleolus. They are the actual sites of protein synthesis; think of them as zippers that link amino acids into polypeptides.','أجسام صغيرة مستديرة غير غشائية من بروتين وRNA، بتتصنع في النوية. هي المكان الفعلي لتخليق البروتين؛ تخيلها سوستة بتربط الأحماض الأمينية في سلاسل عديدة الببتيد.']},
+  {t:'table',head:[['Attached ribosomes','الريبوسومات الملتصقة'],['Free ribosomes','الريبوسومات الحرة']],key:false,rows:[
+    [['On the ER surface. Make proteins that are secreted or built into membranes.','على سطح الشبكة الإندوبلازمية. بتصنع بروتينات بتتفرز أو بتدخل في تركيب الأغشية.'],['Float singly in the cytoplasm. Make soluble proteins that work in the cytosol.','عايمة فرادى في السيتوبلازم. بتصنع بروتينات ذائبة بتشتغل في العصارة الخلوية.']]]},
+  {t:'h',x:['Golgi apparatus','جهاز جولجي']},
+  {t:'p',x:['A membranous organelle with a key role in secretion. It appears in three forms:','عضية غشائية ليها دور أساسي في الإفراز. بتظهر في ثلاث أشكال:']},
+  {t:'list',items:[['<b>Flattened sacs (cisternae)</b> in stacks. Each stack has an outer convex <b>forming face</b> and an inner concave <b>maturing face</b>.','<b>أكياس مفلطحة (صهاريج)</b> في رصّات. كل رصّة ليها <b>سطح تكوين</b> خارجي محدب و<b>سطح نضج</b> داخلي مقعر.'],['<b>Transfer vesicles</b>: small rounded vesicles from the RER that fuse with the forming face, bringing new proteins.','<b>حويصلات ناقلة</b>: حويصلات صغيرة مستديرة جاية من الشبكة الخشنة، بتندمج مع سطح التكوين ومعاها البروتينات الجديدة.'],['<b>Secretory vesicles</b>: at the maturing face, contents are collected, condensed and wrapped in membrane; they bud from the edges of the sacs.','<b>حويصلات إفرازية</b>: عند سطح النضج المحتويات بتتجمع وتتركز وتتغلف بغشاء، وبتنفصل من أطراف الأكياس.']]},
+  {t:'note',kind:'key',x:['Golgi function: <b>accumulating, concentrating, storing and adding</b> specific material to the cell’s secretory products.','وظيفة جولجي: <b>تجميع وتركيز وتخزين وإضافة</b> مواد معينة لمنتجات الخلية الإفرازية.']},
+  {t:'h',x:['Mitochondria: power plants','الميتوكوندريا: محطات الطاقة']},
+  {t:'list',items:[['Make most of the cell’s <b>ATP</b>; the process needs a constant supply of oxygen and gives off CO<sub>2</sub>.','بتصنع معظم <b>ATP</b> في الخلية؛ والعملية محتاجة إمداد مستمر بالأكسجين وبيطلع منها ثاني أكسيد الكربون.'],['The second largest organelle, found in all nucleated cells; numbers rise with metabolic activity (many in skeletal muscle and liver).','تاني أكبر عضية، وموجودة في كل الخلايا اللي ليها نواة؛ وعددها بيزيد مع النشاط الأيضي (كتير في العضلات الهيكلية والكبد).'],['A <b>double membrane</b>: the outer one smooth, the inner one folded into shelves called <b>cristae</b> that increase surface area.','<b>غشاء مزدوج</b>: الخارجي أملس، والداخلي متطوي في رفوف اسمها <b>الأعراف</b> بتزوّد مساحة السطح.'],['The <b>matrix</b> holds respiratory enzymes, DNA, RNA, and calcium and magnesium granules.','<b>الحشوة (matrix)</b> فيها إنزيمات التنفس وDNA وRNA وحبيبات كالسيوم وماغنسيوم.']]},
+  {t:'h',x:['Lysosomes: the cell’s garbage disposal','الليسوسومات: جهاز التخلص من القمامة']},
+  {t:'list',items:[['Tiny membranous sacs of hydrolytic (acid hydrolase) enzymes that digest macromolecules, wastes, debris and foreign particles.','أكياس غشائية صغيرة فيها إنزيمات محللة (acid hydrolase) بتهضم الجزيئات الكبيرة والفضلات وبقايا الخلايا والأجسام الغريبة.'],['Their enzymes and membrane are made by the RER, then pass through the Golgi.','إنزيماتها وغشاؤها بيتصنعوا في الشبكة الخشنة، وبعدين بيعدّوا على جولجي.'],['Intracellular digestion and defence: some white blood cells digest engulfed bacteria with lysosomal enzymes.','هضم داخل الخلية ودفاع: بعض خلايا الدم البيضاء بتهضم البكتيريا اللي بلعتها بإنزيمات الليسوسوم.'],['Help sperm penetrate the ovum (the sperm head is rich in lysosomes); destroy worn-out cell parts. If a lysosome bursts, the cell breaks down.','بتساعد الحيوان المنوي يخترق البويضة (رأس الحيوان المنوي غني بالليسوسومات)، وبتهدم أجزاء الخلية البالية. ولو الليسوسوم انفجر، الخلية بتتكسر.']]},
+  {t:'h',x:['Cytoskeleton and centrioles','الهيكل الخلوي والسنتريولات']},
+  {t:'p',x:['The cytoskeleton is a network of protein structures that acts as the cell’s “bones and muscles”: it sets cell shape, reinforces the membrane and nuclear envelope, moves organelles and drives cell movement. Most parts are permanent; spindle fibres appear only before division and disassemble after.','الهيكل الخلوي شبكة من تراكيب بروتينية بتشتغل كـ«عظم وعضلات» الخلية: بتحدد شكلها، وبتقوّي الغشاء والغلاف النووي، وبتحرك العضيات، وبتعمل حركة الخلية. معظم أجزاؤه دائمة، لكن خيوط المغزل بتظهر قبل الانقسام بس وبتتفكك بعده.']},
+  {t:'table',head:[['Filament','الخيوط'],['Size','الحجم'],['Features','المميزات']],rows:[
+    [['Microtubules','الأنيبيبات الدقيقة'],['Largest','الأكبر'],['Long hollow cylinders; set overall shape; “railroad tracks” for organelles; form spindle fibres, cilia and flagella','أسطوانات طويلة مجوفة؛ بتحدد الشكل العام؛ «قضبان سكة حديد» للعضيات؛ بتكوّن خيوط المغزل والأهداب والأسواط']],
+    [['Intermediate filaments','الخيوط المتوسطة'],['Middle','متوسطة'],['Rope-like and the most stable; mechanically strengthen the cell','شبه الحبال والأكثر ثباتًا؛ بتقوّي الخلية ميكانيكيًا']],
+    [['Microfilaments','الخيوط الدقيقة'],['Thinnest','الأرفع'],['Mainly the protein actin; a tough but flexible framework','أساسًا بروتين الأكتين؛ إطار قوي ومرن']]]},
+  {t:'p',x:['<b>Centrioles</b>: two hollow, non-membranous cylinders of microtubules at right angles to each other. All animal cells have two. They work with spindle fibres to distribute chromosomes during division.','<b>السنتريولات (الجسيمات المركزية)</b>: أسطوانتين مجوفتين غير غشائيتين من الأنيبيبات الدقيقة، متعامدتين على بعض. كل الخلايا الحيوانية فيها اتنين. بيشتغلوا مع خيوط المغزل لتوزيع الكروموسومات أثناء الانقسام.']}
+ ]},
+/* 07 */
+{id:'nuc',num:'07',short:['Nucleus','النواة'],title:['The nucleus: command centre','النواة: مركز القيادة'],
+ intro:['The nucleus is the most prominent organelle and essential for the cell’s life. It is found in all cells except mature red blood cells and blood platelets.',
+        'النواة أوضح عضية في الخلية وضرورية لحياتها. موجودة في كل الخلايا ما عدا كرات الدم الحمراء الناضجة والصفائح الدموية.'],
+ blocks:[
+  {t:'list',items:[['Spherical or oval, about <b>5 µm</b> across; the largest organelle; usually near the centre.','كروية أو بيضاوية، قطرها حوالي <b>5 ميكرومتر</b>؛ أكبر عضية؛ وغالبًا قريبة من المركز.'],['Three parts: <b>nuclear envelope</b>, <b>nucleolus</b>, <b>chromatin</b>.','ثلاث أجزاء: <b>الغلاف النووي</b>، و<b>النوية</b>، و<b>الكروماتين</b>.'],['Controls all metabolic activity, plays a key role in division, and its DNA holds the code for almost every protein in the body.','بتتحكم في كل النشاط الأيضي، وليها دور أساسي في الانقسام، والـ DNA بتاعها فيه الشفرة لكل البروتينات تقريبًا في الجسم.']]},
+  {t:'defs',items:[
+    {term:['Nuclear envelope','الغلاف النووي'],text:['A double membrane (two lipid bilayers with proteins) around the nucleoplasm. The outer layer is continuous with the RER and studded with ribosomes. The inner side is lined by the nuclear lamina, a protein net that keeps the nucleus’s shape and anchors DNA. Nuclear pores let ions and small molecules through and regulate large particles such as ribosomal subunits.','غشاء مزدوج (طبقتين دهنيتين فيهم بروتينات) حوالين العصارة النووية. الطبقة الخارجية متصلة بالشبكة الخشنة وعليها ريبوسومات. والجهة الداخلية مبطنة بالصفيحة النووية، شبكة بروتين بتحافظ على شكل النواة وبتثبت الـ DNA. والثقوب النووية بتعدّي الأيونات والجزيئات الصغيرة وبتنظم دخول وخروج الجزيئات الكبيرة زي وحدات الريبوسوم.']},
+    {term:['Nucleolus','النوية'],text:['One or more small, dense, non-membranous spherical bodies of RNA and protein. Ribosomal subunits are assembled here, next to the chromatin regions that code for ribosomal RNA, then leave through the nuclear pores. Visible when the cell is not dividing.','جسم أو أكتر صغير وكثيف وكروي وغير غشائي، من RNA وبروتين. وحدات الريبوسوم بتتجمع هنا، جنب مناطق الكروماتين اللي فيها شفرة الـ RNA الريبوسومي، وبعدين بتخرج من الثقوب النووية. بتتشاف لما الخلية مش بتنقسم.']},
+    {term:['Chromatin','الكروماتين'],text:['Loosely coiled fibres of DNA and histone proteins. Genes are DNA segments, each coding for a specific protein. Before division, chromatin folds into condensed chromosomes.','ألياف ملفوفة بشكل مرخي من DNA وبروتينات الهستون. الجينات أجزاء من الـ DNA، كل جين بيشفّر لبروتين معين. وقبل الانقسام الكروماتين بيتطوي ويبقى كروموسومات متكثفة.']}]},
+  {t:'note',kind:'fix',x:['The handout says the nucleolus “controls all the functions of the cell”. That is the job of the <b>nucleus</b>. The nucleolus makes ribosomes.','المذكرة بتقول إن النوية «بتتحكم في كل وظائف الخلية». دي وظيفة <b>النواة</b>. النوية بتصنع الريبوسومات.']},
+  {t:'widget',w:'pack'},
+  {t:'note',kind:'fix',x:['The handout estimates humans have “close to 35,000 genes”. That was an early estimate; the Human Genome Project now puts the number of protein-coding genes at about 20,000. If your exam follows the handout, give its number and know the modern one.','المذكرة بتقدّر إن الإنسان عنده «حوالي 35,000 جين». ده كان تقدير قديم؛ مشروع الجينوم البشري بيقدّر عدد الجينات اللي بتشفّر بروتين بحوالي 20,000. لو امتحانك ماشي على المذكرة اكتب رقمها، واعرف الرقم الحديث.']}
+ ]},
+/* 08 */
+{id:'cycle',num:'08',short:['Cell cycle','دورة الخلية'],title:['The cell cycle and cell division','دورة الخلية والانقسام'],
+ intro:['The cell cycle is the series of changes a cell goes through from the time it forms until it reproduces: <b>interphase, mitosis, cytoplasmic division (cytokinesis) and differentiation</b>.',
+        'دورة الخلية هي سلسلة التغيرات اللي الخلية بتمر بيها من وقت تكوينها لحد ما تتكاثر: <b>الطور البيني، والانقسام الميتوزي، وانقسام السيتوبلازم، والتمايز</b>.'],
+ blocks:[
+  {t:'defs',items:[
+    {term:['Interphase','الطور البيني'],text:['Usually the longest phase. The cell grows and does its normal work; near the end, DNA replicates ready for division.','غالبًا أطول مرحلة. الخلية بتكبر وبتعمل شغلها العادي، وقرب آخرها الـ DNA بيتضاعف استعدادًا للانقسام.']},
+    {term:['Why divide?','ليه الخلية بتنقسم؟'],text:['To grow (a child becoming an adult), to replace short-lived cells such as skin or the stomach lining (renewed every 3–5 days), and to repair tissue.','للنمو (طفل بيكبر لبالغ)، ولتعويض الخلايا قصيرة العمر زي الجلد وبطانة المعدة (بتتجدد كل 3–5 أيام)، ولإصلاح الأنسجة.']}]},
+  {t:'h',x:['Mitosis: division of the nucleus','الانقسام الميتوزي: انقسام النواة']},
+  {t:'p',x:['Mitosis gives two daughter nuclei with exactly the same genes as the original. It is one continuous process, described in phases, and takes from 5 minutes to several hours.','الانقسام الميتوزي بيدّي نواتين بنفس جينات الخلية الأصلية بالظبط. هو عملية واحدة متصلة بنوصفها على مراحل، وبياخد من 5 دقايق لكام ساعة.']},
+  {t:'widget',w:'mitosis'},
+  {t:'note',kind:'remember',x:['Cytokinesis begins in late anaphase and is completed in telophase. A ring of microfilaments contracts into a <b>cleavage furrow</b> and pinches the cytoplasm in two.','انقسام السيتوبلازم بيبدأ في آخر الطور الانفصالي وبيكمل في الطور النهائي. حلقة من الخيوط الدقيقة بتنقبض وتعمل <b>أخدود انقسام</b> بيقسم السيتوبلازم لنصين.']},
+  {t:'h',x:['Differentiation','التمايز']},
+  {t:'p',x:['All body cells come from one cell, the zygote, yet they look and work differently. Each cell expresses some genes and represses others: information for universal processes is active in all cells, while cell-type information is switched on only where needed.','كل خلايا الجسم جاية من خلية واحدة هي الزيجوت، ومع ذلك شكلها ووظيفتها مختلفة. كل خلية بتشغّل جينات وتوقف جينات تانية: المعلومات الخاصة بالعمليات العامة شغالة في كل الخلايا، والمعلومات الخاصة بنوع خلية معين بتشتغل بس في المكان اللي محتاجها.']},
+  {t:'h',x:['Meiosis','الانقسام الميوزي (الاختزالي)']},
+  {t:'table',head:[['','' ],['Mitosis','الانقسام الميتوزي'],['Meiosis','الانقسام الميوزي']],rows:[
+    [['Where','فين'],['Body (somatic) cells','الخلايا الجسدية'],['Gonads (testes and ovaries)','الغدد التناسلية (الخصية والمبيض)']],
+    [['Divisions of the nucleus','عدد انقسامات النواة'],['One','واحد'],['Two in succession','اتنين ورا بعض']],
+    [['Daughter cells','الخلايا الناتجة'],['2, identical to the parent (2n)','2، زي الخلية الأم (2n)'],['4, with half the chromosome number (n)','4، فيها نص عدد الكروموسومات (n)']],
+    [['Purpose','الهدف'],['Growth, replacement, repair','النمو والتعويض والإصلاح'],['Making gametes, so fertilization restores 2n','تكوين الأمشاج، عشان الإخصاب يرجّع 2n']]]},
+  {t:'note',kind:'tip',x:['The meiosis chart in the lecture is the same one you meet in Embryology: spermatogonia/oogonia (2n) → primary cells (2n) → meiosis I → secondary cells (n) → meiosis II → spermatids/ootid (n).','رسم الانقسام الميوزي في المحاضرة هو نفسه اللي في علم الأجنة: أمهات المني/البيض (2n) ← خلايا ابتدائية (2n) ← ميوزي أول ← خلايا ثانوية (n) ← ميوزي ثانٍ ← طلائع منوية/طليعة بيضية (n).']}
+ ]},
+/* 09 */
+{id:'death',num:'09',short:['Cell death','موت الخلية'],title:['Self-protection and cell death','الحماية الذاتية وموت الخلية'],
+ intro:['A cell under stress can save itself by eating part of itself (autophagy). When it dies, it dies in one of two ways: uncontrolled (necrosis) or programmed (apoptosis).',
+        'الخلية اللي تحت ضغط ممكن تنقذ نفسها بإنها تاكل جزء من نفسها (الالتهام الذاتي). ولما تموت، بتموت بطريقة من اتنين: غير مبرمج (النخر) أو مبرمج (الاستماتة).'],
+ blocks:[
+  {t:'defs',items:[{term:['Autophagy','الالتهام الذاتي'],text:['“Eating oneself”. A pro-survival stress response: a starving cell digests part of its insides, and damaged machinery or clumps of misfolded proteins are digested and removed. Too much autophagy, however, kills the cell.','«أكل النفس». استجابة للضغط بتساعد الخلية تعيش: الخلية الجعانة بتهضم جزء من دواخلها، والأجزاء التالفة أو كتل البروتينات المطوية غلط بتتهضم وتتشال. لكن الالتهام الذاتي الزيادة بيموّت الخلية.']}]},
+  {t:'table',head:[['','' ],['Necrosis','النخر'],['Apoptosis','الاستماتة (الموت المبرمج)']],rows:[
+    [['Type','النوع'],['Uncontrolled cell death','موت خلوي غير مبرمج'],['Programmed cell death: the cell “commits suicide”','موت خلوي مبرمج: الخلية «بتنتحر»']],
+    [['Causes','الأسباب'],['Injury or disease: poor blood supply (haemorrhage, blood clot), severe trauma, toxins, radiation (infrared, UV, X-ray)','إصابة أو مرض: نقص الدم (نزيف، جلطة)، أذى شديد، سموم، إشعاع (تحت الحمراء، فوق البنفسجية، أشعة X)'],['Damaged, unneeded, excess or aged cells; growth-factor loss, hormonal change; oxygen-starved heart or brain cells','خلايا تالفة أو مش محتاجينها أو زيادة أو عجوزة؛ فقدان عوامل النمو، تغير هرموني؛ خلايا القلب أو المخ اللي ناقصها أكسجين']],
+    [['Affects','بيصيب'],['Groups of cells in a tissue','مجموعات خلايا في نسيج'],['Single cells','خلايا فردية']],
+    [['What the cell does','شكل الخلية'],['Cytoplasm and mitochondria swell; membrane loses integrity; organelles swell and break down; no vesicles','السيتوبلازم والميتوكوندريا بينتفخوا؛ الغشاء بيفقد سلامته؛ العضيات بتنتفخ وتتحلل؛ مفيش حويصلات'],['Cell shrinks and rounds up; chromatin gathers at the nuclear envelope; membrane blebs; apoptotic bodies form','الخلية بتنكمش وتتكور؛ الكروماتين بيتجمع عند الغلاف النووي؛ الغشاء بيعمل فقاعات؛ بتتكون أجسام الموت المبرمج']],
+    [['DNA','الـ DNA'],['Random fragmentation','تكسير عشوائي'],['Orderly cutting by enzymes','تقطيع منظم بالإنزيمات']],
+    [['Energy','الطاقة'],['No ATP needed','مش محتاج ATP'],['Needs ATP; caspase cascade; cytochrome c released from mitochondria','محتاج ATP؛ تنشيط سلسلة الكاسبيز؛ وخروج السيتوكروم c من الميتوكوندريا']],
+    [['Ending','النهاية'],['Cell bursts; contents leak; <b>inflammation</b>','الخلية بتنفجر ومحتوياتها بتتسرب؛ <b>التهاب</b>'],['Contents do not leak; phagocytes engulf the pieces; <b>no inflammation</b>','المحتويات مش بتتسرب؛ الخلايا البلعمية بتبتلع الأجزاء؛ <b>مفيش التهاب</b>']]]},
+  {t:'note',kind:'remember',x:['Necrosis = accident: messy, no ATP, inflammation. Apoptosis = planned demolition: tidy, ATP, no inflammation.','النخر = حادثة: فوضى، بدون ATP، والتهاب. الاستماتة = هدم مخطط: منظم، بـ ATP، ومفيش التهاب.']}
+ ]}
+],
+quiz:[
+ {q:['Which microscope is needed to see the plasma membrane itself?','أي ميكروسكوب لازم عشان نشوف الغشاء البلازمي نفسه؟'],o:[['Light microscope','الميكروسكوب الضوئي'],['Electron microscope','الميكروسكوب الإلكتروني'],['A magnifying lens','عدسة مكبرة'],['None; it is invisible','ولا واحد؛ مش بيتشاف']],a:1,w:['At 7–8 nm thick, it is visible only with the electron microscope.','سمكه 7–8 نانومتر، فبيتشاف بالإلكتروني بس.']},
+ {q:['Which is NOT a statement of the cell theory?','أي عبارة مش من نظرية الخلية؟'],o:[['All organisms are made of cells','كل الكائنات مكونة من خلايا'],['All cells come from preexisting cells','كل الخلايا جاية من خلايا قبلها'],['All cells have a nucleus','كل الخلايا ليها نواة'],['Cells carry genetic information as DNA','الخلايا بتحمل المعلومات الوراثية كـ DNA']],a:2,w:['Prokaryotes and mature red blood cells have no nucleus.','بدائيات النواة وكرات الدم الحمراء الناضجة مالهاش نواة.']},
+ {q:['Lack of iodine in the diet leads to:','نقص اليود في الأكل بيؤدي لـ:'],o:[['Anaemia','الأنيميا'],['Goitre','تضخم الغدة الدرقية'],['Weak bones','ضعف العظام'],['Poor blood clotting','ضعف تجلط الدم']],a:1,w:['Iodine is needed to make thyroid hormone.','اليود ضروري لتكوين هرمون الغدة الدرقية.']},
+ {q:['About how much of an adult human’s weight is water?','الماء حوالي كام من وزن الإنسان البالغ؟'],o:[['One-third','الثلث'],['One-half','النص'],['Two-thirds','الثلثين'],['Nine-tenths','تسعة على عشرة']],a:2,w:['Water is the most abundant inorganic molecule.','الماء أكتر جزيء غير عضوي موجود.']},
+ {q:['Cholesterol in the cell is used to make:','الكوليسترول في الخلية بيتعمل منه:'],o:[['Enzymes','الإنزيمات'],['Steroid hormones','الهرمونات الستيرويدية'],['Glycogen','الجليكوجين'],['DNA','الـ DNA']],a:1,w:['For example testosterone and estrogen; it also stiffens membranes.','زي التستوستيرون والإستروجين، وكمان بيقوّي الأغشية.']},
+ {q:['A group of similar cells with a common function is a(n):','مجموعة خلايا متشابهة ليها وظيفة مشتركة اسمها:'],o:[['Organ','عضو'],['Tissue','نسيج'],['System','جهاز'],['Organism','كائن']],a:1,w:['Cells → tissues → organs → systems → organism.','خلايا ← أنسجة ← أعضاء ← أجهزة ← كائن.']},
+ {q:['The hydrophobic part of a membrane phospholipid is its:','الجزء الكاره للماء في الفوسفوليبيد هو:'],o:[['Phosphate head','رأس الفوسفات'],['Fatty-acid tails','ذيول الأحماض الدهنية'],['Carbohydrate chain','سلسلة الكربوهيدرات'],['Glycoprotein','البروتين السكري']],a:1,w:['The tails point inward and face each other in the middle of the membrane.','الذيول بتتجه للداخل وبتواجه بعضها في نص الغشاء.']},
+ {q:['Carbohydrate chains on the membrane are found:','سلاسل الكربوهيدرات على الغشاء موجودة:'],o:[['On the inner surface only','على السطح الداخلي بس'],['On the outer surface, linked to proteins or lipids','على السطح الخارجي، مرتبطة ببروتينات أو دهون'],['Inside the bilayer','جوه الطبقتين'],['Inside the nucleus','جوه النواة']],a:1,w:['They form glycoproteins and glycolipids used in recognition and adhesion.','بتكوّن بروتينات سكرية ودهون سكرية بتستخدم في التعرف والالتصاق.']},
+ {q:['About how much of the lipid in membranes is cholesterol?','الكوليسترول حوالي كام من دهون الأغشية؟'],o:[['5%','5%'],['20%','20%'],['50%','50%'],['80%','80%']],a:1,w:['It wedges between phospholipid tails, stiffens the membrane and makes it less fluid.','بيدخل بين ذيول الفوسفوليبيد ويقوّي الغشاء ويقلل سيولته.']},
+ {q:['Oxygen enters cells from the blood by:','الأكسجين بيدخل الخلايا من الدم عن طريق:'],o:[['Active transport','النقل النشط'],['Simple diffusion','الانتشار البسيط'],['Pinocytosis','الشرب الخلوي'],['Filtration','الترشيح']],a:1,w:['O<sub>2</sub> is nonpolar and always higher in the blood.','الأكسجين غير قطبي ودايمًا تركيزه أعلى في الدم.']},
+ {q:['Glucose crosses the membrane quickly without ATP by:','الجلوكوز بيعدّي الغشاء بسرعة من غير ATP عن طريق:'],o:[['Simple diffusion','الانتشار البسيط'],['Facilitated diffusion','الانتشار الميسّر'],['Solute pumping','ضخ المذابات'],['Exocytosis','الإخراج الخلوي']],a:1,w:['It is too polar to dissolve in the bilayer, so it needs a protein, but no energy.','قطبي جدًا على الطبقة الدهنية فمحتاج بروتين، لكن من غير طاقة.']},
+ {q:['A red blood cell placed in a hypotonic solution will:','كرة الدم الحمراء في محلول ناقص التوتر هـ:'],o:[['Shrink','تنكمش'],['Stay the same','تفضل زي ما هي'],['Swell and may burst (lysis)','تنتفخ وممكن تنفجر'],['Divide','تنقسم']],a:2,w:['There is less solute outside, so water moves in.','المذاب برا أقل، فالماء بيدخل.']},
+ {q:['In osmosis, the net movement of water is toward the side with:','في الأسموزية، صافي حركة الماء بيكون ناحية الجهة اللي فيها:'],o:[['Less solute','مذاب أقل'],['More solute','مذاب أكتر'],['More water','ماء أكتر'],['Lower pressure only','ضغط أقل بس']],a:1,w:['More solute means less water, so water moves there.','مذاب أكتر يعني ماء أقل، فالماء بيروح هناك.']},
+ {q:['The force behind filtration in the kidney comes from:','القوة اللي ورا الترشيح في الكلية جاية من:'],o:[['ATP','الـ ATP'],['Blood pressure from the heart','ضغط الدم من القلب'],['Concentration gradient only','منحدر التركيز بس'],['Lysosomes','الليسوسومات']],a:1,w:['Filtration is passive; hydrostatic pressure drives it.','الترشيح سلبي، والضغط الهيدروستاتيكي هو اللي بيحركه.']},
+ {q:['The sodium–potassium pump moves:','مضخة الصوديوم والبوتاسيوم بتنقل:'],o:[['Na⁺ in and K⁺ out','الصوديوم لجوه والبوتاسيوم لبرا'],['Na⁺ out and K⁺ in','الصوديوم لبرا والبوتاسيوم لجوه'],['Both in','الاتنين لجوه'],['Both out','الاتنين لبرا']],a:1,w:['It keeps sodium low and potassium high inside the cell, using ATP.','بيخلي الصوديوم قليل والبوتاسيوم عالي جوه الخلية، وبيستخدم ATP.']},
+ {q:['“Cell drinking” is:','«شرب الخلية» هو:'],o:[['Phagocytosis','البلعمة'],['Pinocytosis','الشرب الخلوي'],['Exocytosis','الإخراج الخلوي'],['Osmosis','الأسموزية']],a:1,w:['Phagocytosis is “cell eating”.','البلعمة هي «أكل الخلية».']},
+ {q:['Which organelle is non-membranous?','أي عضية غير غشائية؟'],o:[['Mitochondrion','الميتوكوندريا'],['Lysosome','الليسوسوم'],['Ribosome','الريبوسوم'],['Golgi apparatus','جهاز جولجي']],a:2,w:['Ribosomes, centrioles and the cytoskeleton have no membrane.','الريبوسومات والسنتريولات والهيكل الخلوي مالهمش غشاء.']},
+ {q:['Liver cells have a well-developed smooth ER because SER:','خلايا الكبد فيها شبكة ملساء متطورة لأن الشبكة الملساء:'],o:[['Makes secreted proteins','بتصنع البروتينات المفرزة'],['Detoxifies drugs and harmful chemicals','بتزيل سمية الأدوية والمواد الضارة'],['Makes ATP','بتصنع ATP'],['Assembles ribosomes','بتجمّع الريبوسومات']],a:1,w:['The liver handles toxins.','الكبد هو اللي بيتعامل مع السموم.']},
+ {q:['Proteins that will be secreted from the cell are made on:','البروتينات اللي هتتفرز من الخلية بتتصنع على:'],o:[['Free ribosomes','الريبوسومات الحرة'],['Ribosomes attached to the ER','الريبوسومات الملتصقة بالشبكة الإندوبلازمية'],['Smooth ER','الشبكة الملساء'],['Lysosomes','الليسوسومات']],a:1,w:['Free ribosomes make proteins that stay in the cytosol.','الريبوسومات الحرة بتصنع بروتينات بتفضل في العصارة.']},
+ {q:['The folds of the inner mitochondrial membrane are called:','طيات الغشاء الداخلي للميتوكوندريا اسمها:'],o:[['Cisternae','الصهاريج'],['Cristae','الأعراف'],['Matrix','الحشوة'],['Lamina','الصفيحة']],a:1,w:['Cristae increase the surface area for making ATP.','الأعراف بتزوّد المساحة لإنتاج ATP.']},
+ {q:['Ribosomal subunits are assembled in the:','وحدات الريبوسوم بتتجمع في:'],o:[['Golgi apparatus','جهاز جولجي'],['Nucleolus','النوية'],['Lysosome','الليسوسوم'],['Centriole','السنتريول']],a:1,w:['They then leave through the nuclear pores.','وبعدين بتخرج من الثقوب النووية.']},
+ {q:['In which phase do chromosomes line up midway between the centrioles?','في أي مرحلة الكروموسومات بتصطف في النص بين السنتريولات؟'],o:[['Prophase','التمهيدية'],['Metaphase','الاستوائية'],['Anaphase','الانفصالية'],['Telophase','النهائية']],a:1,w:['Metaphase = “middle”.','الاستوائية = في النص.']},
+ {q:['Telophase is much like ______ in reverse.','الطور النهائي زي ______ بالعكس.'],o:[['Interphase','الطور البيني'],['Prophase','الطور التمهيدي'],['Metaphase','الطور الاستوائي'],['Anaphase','الطور الانفصالي']],a:1,w:['Envelope and nucleoli reappear; chromosomes unwind into chromatin.','الغلاف والنويات بيرجعوا، والكروموسومات بتفك وتبقى كروماتين.']},
+ {q:['Which is true of apoptosis but not of necrosis?','أي عبارة صحيحة عن الاستماتة ومش صحيحة عن النخر؟'],o:[['Causes inflammation','بتسبب التهاب'],['Needs no ATP','مش محتاجة ATP'],['Programmed, needs ATP, no inflammation','مبرمجة، ومحتاجة ATP، ومفيش التهاب'],['Cell swells and bursts','الخلية بتنتفخ وتنفجر']],a:2,w:['The other options describe necrosis.','باقي الاختيارات بتوصف النخر.']}
+]};
+
+/* ================= FIGURES ================= */
+window.FIG={};
+const E=(...a)=>svgEl(...a);
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+FIG.membrane={vb:'0 0 660 360',cap:['Fig. 4.1 · Fluid mosaic model of the plasma membrane','شكل 4.1 · نموذج الفسيفساء السائل للغشاء البلازمي'],
+ parts:[
+  {k:'head',c:'var(--c-head)',at:[24,90],from:[52,126],en:['Hydrophilic heads','Polar phosphate heads, water-soluble, with an affinity for water. They face outward and inward, toward both surfaces.'],ar:['الرؤوس المحبة للماء','رؤوس فوسفات قطبية ذائبة في الماء، بتنجذب للماء. بتتجه للخارج وللداخل ناحية سطحي الغشاء.']},
+  {k:'tail',c:'var(--c-tail)',at:[24,190],from:[60,178],en:['Hydrophobic tails','Two nonpolar fatty-acid tails per phospholipid, water-insoluble. They point inward and face each other in the middle of the membrane.'],ar:['الذيول الكارهة للماء','ذيلين أحماض دهنية غير قطبيين لكل فوسفوليبيد، مش بيذوبوا في الماء. بيتجهوا للداخل وبيواجهوا بعض في نص الغشاء.']},
+  {k:'chol',c:'var(--c-chol)',at:[150,340],from:[150,200],en:['Cholesterol','About 20% of membrane lipid. It wedges between the tails, stiffens the membrane and makes it less fluid.'],ar:['الكوليسترول','حوالي 20% من دهون الغشاء. بيدخل بين الذيول، وبيقوّي الغشاء ويقلل سيولته.']},
+  {k:'integ',c:'var(--c-prot)',at:[270,340],from:[262,246],en:['Integral protein (channel)','Partly or wholly embedded in the bilayer. Large globular ones span the membrane from side to side; some form water-filled channels.'],ar:['بروتين عابر (قناة)','مغروس جزئيًا أو كليًا في الطبقتين. الكبير الكروي منه بيعدّي الغشاء من الجهة للجهة، وبعضه بيعمل قنوات مليانة ماء.']},
+  {k:'periph',c:'var(--acc2)',at:[400,340],from:[372,262],en:['Peripheral protein','Found only on the inner or outer surface, or attached to the surface of an integral protein.'],ar:['بروتين طرفي (محيطي)','موجود على السطح الداخلي أو الخارجي بس، أو ملتصق بسطح بروتين عابر.']},
+  {k:'glyp',c:'var(--c-carb)',at:[500,24],from:[492,60],en:['Glycoprotein','A carbohydrate chain attached to a protein on the outer surface. Carbohydrate chains protect the cell and help in recognition, communication and adhesion between cells.'],ar:['بروتين سكري (جليكوبروتين)','سلسلة كربوهيدرات مرتبطة ببروتين على السطح الخارجي. سلاسل الكربوهيدرات بتحمي الخلية وبتساعد في التعرف والتواصل والالتصاق بين الخلايا.']},
+  {k:'glyl',c:'var(--c-carb)',at:[110,24],from:[110,58],en:['Glycolipid','A carbohydrate chain attached to a lipid on the outer surface.'],ar:['دهن سكري (جليكوليبيد)','سلسلة كربوهيدرات مرتبطة بدهن على السطح الخارجي.']}],
+ build(svg,g){
+  const t=(x,y,s)=>{const e=E('text',{x,y,class:'tx','text-anchor':'end'},svg);e.textContent=s};
+  t(650,40,'EXTRACELLULAR FLUID');t(650,330,'CYTOPLASM');
+  const top=126,bot=234,skip=x=>(x>222&&x<300)||(x>446&&x<520);
+  svg.appendChild(g.tail);svg.appendChild(g.head);
+  for(let x=30;x<640;x+=19){if(skip(x))continue;
+   [[top,1],[bot,-1]].forEach(([y,d])=>{E('path',{d:`M${x-3} ${y+d*8} q -3 ${d*20} 0 ${d*40}`,style:'fill:none;stroke:var(--c-tail);stroke-width:2.6;stroke-linecap:round'},g.tail);E('path',{d:`M${x+3} ${y+d*8} q 3 ${d*20} 0 ${d*40}`,style:'fill:none;stroke:var(--c-tail);stroke-width:2.6;stroke-linecap:round'},g.tail);E('circle',{cx:x,cy:y,r:8.5},g.head)})}
+  svg.appendChild(g.chol);[[150,180],[360,180],[580,178],[95,182]].forEach(([x,y])=>{E('rect',{x:x+6,y:y-18,width:6,height:36,rx:3},g.chol)});
+  svg.appendChild(g.integ);
+  E('path',{d:'M224 108 C 214 150 214 210 226 254 L 254 254 L 254 108 Z'},g.integ);E('path',{d:'M270 108 L 270 254 L 298 254 C 310 210 310 150 300 108 Z'},g.integ);
+  E('rect',{x:254,y:104,width:16,height:154,style:'fill:var(--c-water);opacity:.35'},g.integ);
+  E('path',{d:'M448 100 C 430 150 432 220 452 262 C 482 272 506 266 520 250 C 528 200 528 140 516 100 C 494 90 466 90 448 100 Z'},g.integ);
+  svg.appendChild(g.periph);E('ellipse',{cx:372,cy:262,rx:30,ry:16},g.periph);E('ellipse',{cx:545,cy:262,rx:20,ry:13},g.periph);
+  svg.appendChild(g.glyp);let y=96;[[484,96],[490,82],[484,68],[494,56],[504,66],[512,52],[500,44]].forEach(([x,yy],i)=>{E('circle',{cx:x,cy:yy,r:6},g.glyp)});
+  svg.appendChild(g.glyl);[[110,114],[106,100],[112,86],[106,72],[116,60],[100,58]].forEach(([x,yy])=>E('circle',{cx:x,cy:yy,r:5.5},g.glyl));
+ }};
+FIG.cell={vb:'0 0 680 500',cap:['Fig. 6.1 · A generalized animal cell','شكل 6.1 · خلية حيوانية عامة'],br:11,
+ parts:[
+  {k:'pm',c:'var(--c-mem)',at:[40,30],from:[100,96],en:['Plasma membrane','The outer boundary: phospholipid bilayer with proteins, cholesterol and carbohydrates. Selectively permeable.'],ar:['الغشاء البلازمي','الحد الخارجي: طبقتين فوسفوليبيد فيهم بروتينات وكوليسترول وكربوهيدرات. اختياري النفاذية.']},
+  {k:'cyto',c:'var(--c-cyto)',at:[640,470],from:[580,400],en:['Cytosol','The viscous fluid in which the organelles are suspended.'],ar:['العصارة الخلوية','السائل اللزج اللي العضيات معلّقة فيه.']},
+  {k:'env',c:'var(--c-nuc)',at:[40,250],from:[168,250],en:['Nuclear envelope with pores','Double membrane continuous with the RER; pores control traffic in and out of the nucleus.'],ar:['الغلاف النووي وثقوبه','غشاء مزدوج متصل بالشبكة الخشنة؛ والثقوب بتتحكم في الدخول والخروج من النواة.']},
+  {k:'nucl',c:'var(--c-nucl)',at:[250,140],from:[256,214],en:['Nucleolus','Dense body of RNA and protein where ribosomal subunits are assembled.'],ar:['النوية','جسم كثيف من RNA وبروتين، بتتجمع فيه وحدات الريبوسوم.']},
+  {k:'chrom',c:'var(--c-chrom)',at:[200,340],from:[236,278],en:['Chromatin','DNA wound around histone proteins; condenses into chromosomes before division.'],ar:['الكروماتين','DNA ملفوف حوالين بروتينات الهستون؛ بيتكثف ويبقى كروموسومات قبل الانقسام.']},
+  {k:'rer',c:'var(--c-rer)',at:[400,40],from:[378,150],en:['Rough ER','Flattened sacs with ribosomes on the outside; makes secreted and membrane proteins.'],ar:['الشبكة الإندوبلازمية الخشنة','أكياس مفلطحة عليها ريبوسومات من برا؛ بتصنع البروتينات المفرزة وبروتينات الأغشية.']},
+  {k:'ribo',c:'var(--c-ribo)',at:[640,250],from:[560,250],en:['Free ribosomes','Scattered singly in the cytoplasm; make proteins for use in the cytosol.'],ar:['الريبوسومات الحرة','منتشرة فرادى في السيتوبلازم؛ بتصنع بروتينات للاستخدام في العصارة.']},
+  {k:'ser',c:'var(--c-ser)',at:[40,420],from:[132,388],en:['Smooth ER','Tubules without ribosomes; lipid and steroid synthesis, detoxification, Ca<sup>2+</sup> storage.'],ar:['الشبكة الإندوبلازمية الملساء','أنابيب من غير ريبوسومات؛ تخليق الدهون والستيرويدات، وإزالة السموم، وتخزين الكالسيوم.']},
+  {k:'golgi',c:'var(--c-golgi)',at:[560,40],from:[512,132],en:['Golgi apparatus','Stacks of cisternae that collect, concentrate and package secretory products.'],ar:['جهاز جولجي','رصّات من الصهاريج بتجمع وتركز وتعبّي المنتجات الإفرازية.']},
+  {k:'ves',c:'var(--c-ves)',at:[640,130],from:[590,150],en:['Secretory vesicles','Bud from the maturing face of the Golgi and fuse with the plasma membrane (exocytosis).'],ar:['الحويصلات الإفرازية','بتنفصل من سطح النضج في جولجي وبتندمج مع الغشاء البلازمي (الإخراج الخلوي).']},
+  {k:'mito',c:'var(--c-mito)',at:[470,470],from:[470,388],en:['Mitochondrion','Double membrane with cristae; produces most of the cell’s ATP.'],ar:['الميتوكوندريا','غشاء مزدوج فيه أعراف؛ بتنتج معظم ATP في الخلية.']},
+  {k:'lyso',c:'var(--c-lyso)',at:[640,350],from:[560,320],en:['Lysosome','Sac of hydrolytic enzymes: the cell’s digestive and garbage-disposal system.'],ar:['الليسوسوم','كيس إنزيمات محللة: جهاز الهضم والتخلص من القمامة في الخلية.']},
+  {k:'cent',c:'var(--c-cent)',at:[330,470],from:[420,280],en:['Centrioles','Two hollow microtubule cylinders at right angles; organize the spindle in division.'],ar:['السنتريولات','أسطوانتين مجوفتين من الأنيبيبات الدقيقة متعامدتين؛ بينظموا المغزل في الانقسام.']},
+  {k:'cysk',c:'var(--c-cysk)',at:[640,190],from:[540,206],en:['Cytoskeleton (microtubules)','Protein filaments that give shape and act as tracks for moving organelles.'],ar:['الهيكل الخلوي (أنيبيبات دقيقة)','خيوط بروتينية بتدّي الشكل وبتشتغل كقضبان لتحريك العضيات.']}],
+ build(svg,g){const cx=340,cy=250;const R=rng(21);
+  svg.appendChild(g.cyto);E('ellipse',{cx,cy,rx:290,ry:200},g.cyto);
+  svg.appendChild(g.cysk);[[-.2],[.5],[1.1],[1.9],[2.6],[3.4],[4.2],[5.0],[5.7]].forEach(([a])=>E('line',{x1:420,y1:280,x2:420+300*Math.cos(a),y2:280+190*Math.sin(a),style:'stroke:var(--c-cysk);stroke-width:1.4;opacity:.55'},g.cysk));
+  svg.appendChild(g.pm);E('ellipse',{cx,cy,rx:290,ry:200,style:'fill:none;stroke:var(--c-mem);stroke-width:5'},g.pm);
+  // nucleus
+  const nx=250,ny=250,nr=86;
+  svg.appendChild(g.env);E('circle',{cx:nx,cy:ny,r:nr,style:'fill:var(--c-nuc);opacity:.35'},g.env);
+  for(let i=0;i<14;i++){const a1=i/14*6.283+.06,a2=(i+1)/14*6.283-.06;[nr,nr-6].forEach(r=>E('path',{d:`M${nx+r*Math.cos(a1)} ${ny+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${nx+r*Math.cos(a2)} ${ny+r*Math.sin(a2)}`,style:'fill:none;stroke:var(--c-nuc);stroke-width:4'},g.env))}
+  svg.appendChild(g.chrom);for(let i=0;i<9;i++){const x=nx-50+R()*100,y=ny-40+R()*90;E('path',{d:`M${x} ${y} q 8 -10 16 0 t 16 0 t 14 4`,style:'fill:none;stroke:var(--c-chrom);stroke-width:2.2'},g.chrom)}
+  svg.appendChild(g.nucl);E('circle',{cx:256,cy:222,r:24},g.nucl);
+  // RER arcs around nucleus
+  svg.appendChild(g.rer);[104,118,132].forEach(r=>{const a1=-1.75,a2=-.2;E('path',{d:`M${nx+r*Math.cos(a1)} ${ny+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${nx+r*Math.cos(a2)} ${ny+r*Math.sin(a2)}`,style:'fill:none;stroke:var(--c-rer);stroke-width:7;stroke-linecap:round'},g.rer);
+    for(let a=a1;a<a2;a+=.09)E('circle',{cx:nx+(r+5)*Math.cos(a),cy:ny+(r+5)*Math.sin(a),r:1.8,style:'fill:var(--c-ribo)'},g.rer)});
+  // SER tubules bottom-left
+  svg.appendChild(g.ser);['M110 360 q 20 -20 40 0 t 40 0 t 30 10','M120 385 q 18 -16 36 0 t 36 0 t 34 6','M140 410 q 16 -14 32 0 t 32 0'].forEach(d=>E('path',{d,style:'fill:none;stroke:var(--c-ser);stroke-width:8;stroke-linecap:round'},g.ser));
+  // Golgi
+  svg.appendChild(g.golgi);for(let i=0;i<5;i++){E('path',{d:`M${470+i*9} ${118+i*4} q 40 -26 80 0`,style:'fill:none;stroke:var(--c-golgi);stroke-width:6;stroke-linecap:round'},g.golgi)}
+  svg.appendChild(g.ves);[[585,140,7],[600,160,6],[612,186,7],[560,110,5]].forEach(([x,y,r])=>E('circle',{cx:x,cy:y,r},g.ves));
+  // mitochondria
+  svg.appendChild(g.mito);[[470,388,0],[380,415,-20],[540,300,35]].forEach(([x,y,rot])=>{const m=E('g',{transform:`rotate(${rot} ${x} ${y})`},g.mito);E('ellipse',{cx:x,cy:y,rx:38,ry:17},m);E('path',{d:`M${x-28} ${y} l6 -10 l6 20 l6 -20 l6 20 l6 -20 l6 20 l6 -20 l6 10`,style:'fill:none;stroke:var(--surface);stroke-width:1.6'},m)});
+  svg.appendChild(g.lyso);[[560,320],[600,230],[330,110]].forEach(([x,y])=>{E('circle',{cx:x,cy:y,r:13},g.lyso);for(let i=0;i<4;i++)E('circle',{cx:x-5+R()*10,cy:y-5+R()*10,r:1.6,style:'fill:var(--surface)'},g.lyso)});
+  svg.appendChild(g.cent);E('rect',{x:410,y:272,width:24,height:10,rx:3},g.cent);E('rect',{x:438,y:262,width:10,height:24,rx:3},g.cent);
+  svg.appendChild(g.ribo);for(let i=0;i<46;i++){const a=R()*6.283,r=.45+R()*.5;const x=cx+290*r*Math.cos(a),y=cy+200*r*Math.sin(a);if(Math.hypot(x-nx,y-ny)<150)continue;E('circle',{cx:x,cy:y,r:2.2},g.ribo)}
+  E('circle',{cx:560,cy:250,r:2.4},g.ribo);
+ }};
+
+/* ================= WIDGETS ================= */
+window.W={};
+const K=()=>window.KIT;
+W.tonicity=(box,PRINT)=>{const {D,BI2}=K();
+ const M={
+  hypo:{n:['Hypotonic','ناقص التوتر'],pill:['cell swells','الخلية بتنتفخ'],cls:'bad',sol:6,r:62,shape:'swell',dir:1,t:['Lower osmotic pressure than body fluids: less solute outside than inside the cell. Water moves <b>in</b>; the cell swells and may burst (<b>lysis</b>).','ضغط أسموزي أقل من سوائل الجسم: المذاب برا أقل من جوه الخلية. الماء بيدخل <b>لجوه</b>؛ الخلية بتنتفخ وممكن تنفجر (<b>تحلل</b>).']},
+  iso:{n:['Isotonic','متساوي التوتر'],pill:['no change','مفيش تغيير'],cls:'ok',sol:18,r:52,shape:'normal',dir:0,t:['Same osmotic pressure as the cell and body fluids. Solute and water are equal on both sides, so the cell keeps its size. This is the normal cell environment.','نفس الضغط الأسموزي بتاع الخلية وسوائل الجسم. المذاب والماء متساويين في الجهتين، فالخلية بتحافظ على حجمها. ده الوسط الطبيعي للخلية.']},
+  hyper:{n:['Hypertonic','زائد التوتر'],pill:['cell shrinks','الخلية بتنكمش'],cls:'mid',sol:40,r:40,shape:'crenate',dir:-1,t:['Higher osmotic pressure than body fluids: more solute outside. Water moves <b>out</b> and the cell shrinks.','ضغط أسموزي أعلى من سوائل الجسم: المذاب برا أكتر. الماء بيخرج <b>لبرا</b> والخلية بتنكمش.']}};
+ function draw(svg,k){svg.innerHTML='';const m=M[k];const R=rng(5);
+  E('rect',{x:10,y:10,width:280,height:200,rx:16,style:'fill:var(--c-cyto);stroke:var(--line)'},svg);
+  for(let i=0;i<m.sol;i++){const x=24+R()*252,y=24+R()*172;if(Math.hypot(x-150,y-110)<m.r+10)continue;E('circle',{cx:x,cy:y,r:3.4,style:'fill:var(--c-golgi)'},svg)}
+  const cx=150,cy=110;
+  if(m.shape==='crenate'){let d='';for(let i=0;i<=24;i++){const a=i/24*6.283,r=m.r+(i%2?7:-2);d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}E('path',{d:d+'Z',style:'fill:var(--c-mito);opacity:.85'},svg)}
+  else{E('circle',{cx,cy,r:m.r,style:'fill:var(--c-mito);opacity:.85'},svg);if(m.shape==='normal')E('circle',{cx,cy,r:m.r*.45,style:'fill:var(--surface);opacity:.35'},svg)}
+  for(let i=0;i<12;i++){const a=R()*6.283,r=R()*m.r*.7;E('circle',{cx:cx+r*Math.cos(a),cy:cy+r*Math.sin(a),r:3.4,style:'fill:var(--c-golgi)'},svg)}
+  if(m.dir){for(let i=0;i<4;i++){const a=i/4*6.283+.4;const r1=m.r+38,r2=m.r+12;const [a1,b1,a2,b2]=m.dir>0?[r1,0,r2,0]:[r2,0,r1,0];
+    E('line',{x1:cx+a1*Math.cos(a),y1:cy+a1*Math.sin(a),x2:cx+a2*Math.cos(a),y2:cy+a2*Math.sin(a),style:'stroke:var(--c-water);stroke-width:3','marker-end':'url(#wa'+k+')'},svg)}
+   const mk=E('marker',{id:'wa'+k,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:5,markerHeight:5,orient:'auto'},E('defs',{},svg));E('path',{d:'M0 0L10 5L0 10z',style:'fill:var(--c-water)'},mk)}
+  const t=E('text',{x:150,y:232,'text-anchor':'middle',class:'tx'},svg);t.textContent=m.dir>0?'H₂O → IN':m.dir<0?'H₂O → OUT':'H₂O IN = OUT';
+  const l=E('text',{x:24,y:200,class:'tx'},svg);l.textContent='● solute';}
+ if(PRINT){box.innerHTML=`<div class="wd"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4mm">${Object.keys(M).map(k=>`<div><p class="h">${D(M[k].n)}</p><svg viewBox="0 0 300 240"></svg>${BI2(M[k].t)}</div>`).join('')}</div></div>`;box.querySelectorAll('svg').forEach((s,i)=>draw(s,Object.keys(M)[i]));return}
+ box.innerHTML=`<div class="wd"><div class="seg" role="group">${Object.keys(M).map(k=>`<button type="button" data-k="${k}">${D(M[k].n)}</button>`).join('')}</div><div class="grid2"><svg viewBox="0 0 300 240" role="img" aria-label="Red blood cell in solution"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function show(k){draw(svg,k);const m=M[k];out.innerHTML=`<p class="h">${D(m.n)} <span class="pill ${m.cls}">${D(m.pill)}</span></p>${BI2(m.t)}`;box.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+ box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));show('iso');
+};
+W.pump=(box,PRINT)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><div class="grid2"><svg viewBox="0 0 360 260" role="img" aria-label="Sodium potassium pump"></svg><div class="out">${BI2(['<b>The sodium–potassium pump</b> is the most widespread active-transport carrier. It moves sodium ions <b>out</b> of the cell and potassium ions <b>in</b>, both against their gradients, using ATP. Each cycle moves 3 Na<sup>+</sup> out and 2 K<sup>+</sup> in.','<b>مضخة الصوديوم والبوتاسيوم</b> أكتر ناقل نشط منتشر. بتطلّع أيونات الصوديوم <b>لبرا</b> الخلية وبتدخّل أيونات البوتاسيوم <b>لجوه</b>، الاتنين عكس منحدر تركيزهم، وبتستخدم ATP. كل دورة بتطلّع 3 صوديوم وتدخّل 2 بوتاسيوم.'])}${BI2(['These gradients keep nerve and muscle cells working and keep cell volume normal.','المنحدرات دي بتخلّي الخلايا العصبية والعضلية تشتغل، وبتحافظ على حجم الخلية طبيعي.'])}</div></div></div>`;
+ const svg=box.querySelector('svg');
+ const T=(x,y,s,c='tx')=>{const e=E('text',{x,y,class:c,'text-anchor':'middle'},svg);e.textContent=s};
+ E('rect',{x:0,y:100,width:360,height:60,style:'fill:var(--c-tail);opacity:.5'},svg);
+ E('path',{d:'M150 80 C 135 110 135 150 150 180 L 210 180 C 225 150 225 110 210 80 Z',style:'fill:var(--c-prot);stroke:var(--line)'},svg);
+ T(180,134,'PUMP','txi');T(60,40,'OUTSIDE · high Na⁺');T(60,232,'INSIDE · high K⁺');
+ const mk=E('marker',{id:'pa',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},E('defs',{},svg));E('path',{d:'M0 0L10 5L0 10z',style:'fill:var(--ink)'},mk);
+ E('path',{d:'M165 200 L 165 60',style:'stroke:var(--c-mito);stroke-width:3;fill:none','marker-end':'url(#pa)'},svg);
+ E('path',{d:'M195 60 L 195 200',style:'stroke:var(--acc);stroke-width:3;fill:none','marker-end':'url(#pa)'},svg);
+ [[110,40],[125,60],[110,80]].forEach(([x,y])=>{E('circle',{cx:x+10,cy:y,r:11,style:'fill:var(--c-mito)'},svg);T(x+10,y+4,'Na⁺','txi')});
+ [[245,210],[262,234]].forEach(([x,y])=>{E('circle',{cx:x,cy:y,r:11,style:'fill:var(--acc)'},svg);T(x,y+4,'K⁺','txi')});
+ T(300,206,'ATP → ADP');T(120,206,'3 Na⁺ out');T(260,56,'2 K⁺ in');
+};
+W.pack=(box,PRINT)=>{const {D,BI2}=K();
+ box.innerHTML=`<div class="wd"><p class="h">${D(['How 5 cm of DNA fits in a 5 µm nucleus','إزاي 5 سم من الـ DNA بتدخل في نواة 5 ميكرومتر'])}</p><svg viewBox="0 0 640 150" role="img" aria-label="DNA packing"></svg>${BI2(['That is about a 10,000-fold reduction in length. DNA wraps around clusters of histone proteins, giving “beads on a string”, and before division it folds further into chromosomes. Chromatin proteins also help decide which genes are active.','ده تقليل في الطول حوالي 10,000 مرة. الـ DNA بيلتف حوالين تجمعات من بروتينات الهستون ويبان زي «خرز في خيط»، وقبل الانقسام بيتطوي أكتر ويبقى كروموسومات. وبروتينات الكروماتين بتساعد كمان في تحديد الجينات الشغالة.'])}</div>`;
+ const svg=box.querySelector('svg');const T=(x,y,s)=>{const e=E('text',{x,y,class:'tx','text-anchor':'middle'},svg);e.textContent=s};
+ E('path',{d:'M10 60 '+Array.from({length:22},(_,i)=>`q 6 ${i%2?-14:14} 12 0`).join(' '),style:'fill:none;stroke:var(--c-chrom);stroke-width:2'},svg);T(140,110,'DNA double helix');
+ for(let i=0;i<6;i++){E('circle',{cx:320+i*30,cy:60,r:11,style:'fill:var(--c-nucl);opacity:.75'},svg)}E('path',{d:'M296 60 '+Array.from({length:7},()=>'h 8 a 11 11 0 1 1 0 0.1 h 11').join(' '),style:'fill:none;stroke:var(--c-chrom);stroke-width:2'},svg);T(395,110,'beads on a string (histones)');
+ E('path',{d:'M560 25 L 600 95 M600 25 L 560 95',style:'stroke:var(--c-chrom);stroke-width:12;stroke-linecap:round'},svg);T(580,130,'chromosome');
+};
+W.mitosis=(box,PRINT)=>{const {D,BI2}=K();
+ const P=[
+  {n:['Interphase','الطور البيني'],t:['The cell grows and works normally. Chromatin is loose; the nucleolus is visible; DNA replicates near the end.','الخلية بتكبر وبتشتغل عادي. الكروماتين مرخي، والنوية باينة، والـ DNA بيتضاعف قرب الآخر.']},
+  {n:['Prophase','الطور التمهيدي'],t:['Chromatin condenses into chromosomes (each two chromatids). Centrioles replicate, spindle fibres appear, the nuclear envelope and nucleoli disappear. In prometaphase (late prophase) spindle microtubules attach to the chromosomes.','الكروماتين بيتكثف ويبقى كروموسومات (كل واحد كروماتيدين). السنتريولات بتتضاعف، وخيوط المغزل بتظهر، والغلاف النووي والنويات بيختفوا. وفي آخر الطور التمهيدي خيوط المغزل بتمسك في الكروموسومات.']},
+  {n:['Metaphase','الطور الاستوائي'],t:['Chromosomes line up in a straight line midway between the centrioles.','الكروموسومات بتصطف في خط مستقيم في النص بين السنتريولات.']},
+  {n:['Anaphase','الطور الانفصالي'],t:['Sister chromatids are pulled apart as the spindle fibres shorten, and each becomes an individual chromosome moving to a pole. Cytokinesis begins.','الكروماتيدات الشقيقة بتتشد بعيد عن بعض لما خيوط المغزل تقصر، وكل واحد بيبقى كروموسوم لوحده رايح لقطب. وانقسام السيتوبلازم بيبدأ.']},
+  {n:['Telophase','الطور النهائي'],t:['Like prophase in reverse: nuclear envelopes and nucleoli reappear and chromosomes unwind into chromatin. The cleavage furrow deepens.','زي الطور التمهيدي بالعكس: الأغلفة النووية والنويات بترجع، والكروموسومات بتفك وتبقى كروماتين. وأخدود الانقسام بيعمق.']},
+  {n:['Cytokinesis complete','اكتمال انقسام السيتوبلازم'],t:['A contracting ring of microfilaments pinches the cytoplasm in two: two daughter cells with identical genes.','حلقة خيوط دقيقة بتنقبض وتقسم السيتوبلازم لنصين: خليتين بنفس الجينات بالظبط.']}];
+ function draw(svg,i){svg.innerHTML='';const cx=110,cy=90;
+  const cell=(x,y,rx,ry)=>E('ellipse',{cx:x,cy:y,rx,ry,style:'fill:var(--c-cyto);stroke:var(--c-mem);stroke-width:2.5'},svg);
+  const chr=(x,y,rot,c='var(--c-chrom)',single)=>{const g=E('g',{transform:`rotate(${rot} ${x} ${y})`},svg);if(single){E('rect',{x:x-2.5,y:y-10,width:5,height:20,rx:2.5,style:`fill:${c}`},g)}else{E('rect',{x:x-5.5,y:y-10,width:5,height:20,rx:2.5,style:`fill:${c}`},g);E('rect',{x:x+.5,y:y-10,width:5,height:20,rx:2.5,style:`fill:${c}`},g)}};
+  const cent=(x,y)=>{E('rect',{x:x-5,y:y-2,width:10,height:4,style:'fill:var(--c-cent)'},svg);E('rect',{x:x-2,y:y-5,width:4,height:10,style:'fill:var(--c-cent)'},svg)};
+  const fib=(x1,y1,x2,y2)=>E('line',{x1,y1,x2,y2,style:'stroke:var(--c-cysk);stroke-width:1.2;opacity:.8'},svg);
+  if(i===0){cell(cx,cy,80,64);E('circle',{cx:cx-6,cy,r:32,style:'fill:var(--c-nuc);opacity:.45;stroke:var(--c-nuc);stroke-width:2'},svg);E('circle',{cx:cx-10,cy:cy-6,r:8,style:'fill:var(--c-nucl)'},svg);
+    for(let k=0;k<5;k++)E('path',{d:`M${cx-22+k*8} ${cy+8} q 4 -6 8 0 t 8 0`,style:'fill:none;stroke:var(--c-chrom);stroke-width:1.5'},svg);cent(cx+50,cy-30)}
+  if(i===1){cell(cx,cy,80,64);E('circle',{cx,cy,r:36,style:'fill:none;stroke:var(--c-nuc);stroke-width:2;stroke-dasharray:4 4'},svg);[[-14,-8,20],[8,-14,-30],[12,10,60],[-10,14,-60]].forEach(([dx,dy,r])=>chr(cx+dx,cy+dy,r));cent(cx-58,cy-8);cent(cx+58,cy+8);for(let k=-2;k<=2;k++){fib(cx-58,cy-8,cx-20,cy+k*12);fib(cx+58,cy+8,cx+20,cy+k*12)}}
+  if(i===2){cell(cx,cy,80,64);cent(cx-64,cy);cent(cx+64,cy);[-24,-8,8,24].forEach(dy=>{chr(cx,cy+dy,90);fib(cx-64,cy,cx-10,cy+dy);fib(cx+64,cy,cx+10,cy+dy)})}
+  if(i===3){cell(cx,cy,92,58);cent(cx-76,cy);cent(cx+76,cy);[-24,-8,8,24].forEach(dy=>{chr(cx-34,cy+dy*.8,90,undefined,true);chr(cx+34,cy+dy*.8,90,undefined,true);fib(cx-76,cy,cx-38,cy+dy*.8);fib(cx+76,cy,cx+38,cy+dy*.8)})}
+  if(i===4){E('path',{d:`M${cx} ${cy-40} C ${cx-40} ${cy-70} ${cx-110} ${cy-50} ${cx-108} ${cy} C ${cx-110} ${cy+50} ${cx-40} ${cy+70} ${cx} ${cy+40} C ${cx+40} ${cy+70} ${cx+110} ${cy+50} ${cx+108} ${cy} C ${cx+110} ${cy-50} ${cx+40} ${cy-70} ${cx} ${cy-40} Z`,style:'fill:var(--c-cyto);stroke:var(--c-mem);stroke-width:2.5'},svg);
+    [-1,1].forEach(s=>{E('circle',{cx:cx+s*58,cy,r:24,style:'fill:var(--c-nuc);opacity:.45;stroke:var(--c-nuc);stroke-width:2'},svg);E('circle',{cx:cx+s*58,cy:cy-4,r:5,style:'fill:var(--c-nucl)'},svg)})}
+  if(i===5){[-1,1].forEach(s=>{cell(cx+s*56,cy,50,44);E('circle',{cx:cx+s*56,cy,r:20,style:'fill:var(--c-nuc);opacity:.45;stroke:var(--c-nuc);stroke-width:2'},svg);E('circle',{cx:cx+s*56,cy:cy-4,r:5,style:'fill:var(--c-nucl)'},svg)})}
+ }
+ if(PRINT){box.innerHTML=`<div class="wd"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm">${P.map((p,i)=>`<div><p class="h"><span class="tx">${i+1}</span> ${D(p.n)}</p><svg viewBox="0 0 220 180"></svg>${BI2(p.t)}</div>`).join('')}</div></div>`;box.querySelectorAll('svg').forEach((s,i)=>draw(s,i));
+   box.querySelectorAll('.bi2').forEach(b=>{b.style.display='block';b.style.fontSize='8pt'});return}
+ box.innerHTML=`<div class="wd"><div class="row"><button class="btn ghost" type="button" data-p>${D(['← Back','← رجوع'])}</button><button class="btn" type="button" data-n>${D(['Next phase →','المرحلة التالية ←'])}</button><input type="range" min="0" max="5" value="0" aria-label="Phase" style="flex:1;min-width:120px"></div>
+  <div class="grid2"><svg viewBox="0 0 220 180" role="img" aria-label="Mitosis phase"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),rg=box.querySelector('input');let i=0;
+ function upd(){draw(svg,i);rg.value=i;out.innerHTML=`<p class="h">${D(P[i].n)} <span class="tx">· ${i+1}/6</span></p>${BI2(P[i].t)}`;box.querySelector('[data-p]').disabled=i===0;box.querySelector('[data-n]').disabled=i===5}
+ box.querySelector('[data-p]').onclick=()=>{i=Math.max(0,i-1);upd()};box.querySelector('[data-n]').onclick=()=>{i=Math.min(5,i+1);upd()};rg.oninput=()=>{i=+rg.value;upd()};upd();
+};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

@@ -1,0 +1,924 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH 101 · Calculus</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+:root{--curve:#3d6fb6;--curve2:#c84300;--pt:#141414;--grid:#d4d1ca}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--curve:#7fa8e6;--curve2:#ff7a2e;--pt:#f0eee9;--grid:#323232}}
+:root[data-theme="dark"]{--curve:#7fa8e6;--curve2:#ff7a2e;--pt:#f0eee9;--grid:#323232}
+.mx{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em;max-width:100%;overflow-wrap:anywhere}
+.t .mono,.formula .eq{direction:ltr;unicode-bidi:isolate}
+.ltr{unicode-bidi:isolate;direction:ltr}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>const M_=s=>`<span class="m">${s}</span>`;
+const FR=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+window.COURSE={
+id:'math',code:'MATH 101 · W1–5',
+kicker:['Mathematics · MATH 101 · General Mathematics (1) · Calculus, weeks 1–5','الرياضيات · MATH 101 · رياضيات عامة (1) · التفاضل، الأسابيع 1–5'],
+title:['Functions, Limits and Derivatives','الدوال والنهايات والتفاضل'],
+lede:['The midterm part of calculus is one chain: a function takes a number and gives a number; a limit asks what it approaches; continuity says the graph has no jumps; and the derivative measures how fast it changes. Each link here comes with a graph you can move.',
+      'جزء التفاضل اللي في نص الترم سلسلة واحدة: الدالة بتاخد رقم وتدّي رقم؛ والنهاية بتسأل الدالة بتقرب من إيه؛ والاتصال بيقول إن الرسمة مافيهاش قفزات؛ والمشتقة بتقيس الدالة بتتغير بسرعة قد إيه. وكل حلقة هنا معاها رسمة تقدر تحركها.'],
+meta:[['<b>6</b> sections covering weeks 1–5 of the course plan','<b>6</b> أجزاء بتغطي الأسابيع 1–5 من خطة المقرر'],['<b>5</b> interactive graphs: transformations, limit table, tangent line, extrema, root finder','<b>5</b> رسومات تفاعلية: التحويلات، جدول النهاية، المماس، القيم العظمى، إيجاد الجذر'],['<b>12</b> worked examples from the notes, <b>22</b> quiz questions','<b>12</b> مثال محلول من المذكرة، <b>22</b> سؤال']],
+footer:['Based on the MATH 101 notes (functions, limits, continuity, derivatives and their applications) and the course week plan. Examples follow the notes.','مبني على مذكرة MATH 101 (الدوال، النهايات، الاتصال، المشتقات وتطبيقاتها) وخطة أسابيع المقرر. الأمثلة ماشية على المذكرة.'],
+sections:[
+/* 01 */
+{id:'real',num:'01',short:['Real numbers','الأعداد الحقيقية'],title:['Real numbers and intervals','الأعداد الحقيقية والفترات'],
+ intro:['Calculus works on the real numbers ℝ: the rationals (fractions p/q) together with the irrationals (√2, π, e). They fill the whole number line with no gaps, which is what makes limits possible.','التفاضل بيشتغل على الأعداد الحقيقية ℝ: الأعداد النسبية (كسور p/q) مع غير النسبية (√2، π، e). وبيملوا خط الأعداد كله من غير فراغات، وده اللي بيخلّي النهايات ممكنة.'],
+ blocks:[
+  {t:'table',head:[['Interval','الفترة'],['Set','المجموعة'],['Ends','الأطراف']],rows:[
+   [{m:'(a, b)'},{m:'a < x < b'},['open: both ends excluded','مفتوحة: الطرفين مش داخلين']],
+   [{m:'[a, b]'},{m:'a ≤ x ≤ b'},['closed: both ends included','مغلقة: الطرفين داخلين']],
+   [{m:'[a, b)'},{m:'a ≤ x < b'},['half-open','نصف مفتوحة']],
+   [{m:'(a, ∞)'},{m:'x > a'},['∞ is never included','∞ عمرها ما بتدخل']],
+   [{m:'(−∞, ∞)'},{m:'ℝ'},['all real numbers','كل الأعداد الحقيقية']]]},
+  {t:'defs',items:[
+   {term:['Order properties','خواص الترتيب'],text:['If a < b then a + c < b + c. Multiplying by a positive number keeps the inequality; multiplying by a <b>negative</b> number <b>reverses</b> it: a < b ⇒ −2a > −2b.','لو a < b يبقى a + c < b + c. الضرب في عدد موجب بيحافظ على المتباينة؛ والضرب في عدد <b>سالب</b> بـ<b>يعكسها</b>: a < b ⇒ −2a > −2b.']},
+   {term:['Absolute value','القيمة المطلقة'],text:['|x| = x if x ≥ 0 and −x if x < 0: the distance from 0. |x| < a ⇔ −a < x < a; |x| > a ⇔ x < −a or x > a.','|x| = x لو x ≥ 0 و −x لو x < 0: البعد عن الصفر. |x| < a ⇔ −a < x < a؛ و |x| > a ⇔ x < −a أو x > a.']}]}
+ ]},
+/* 02 */
+{id:'func',num:'02',short:['Functions','الدوال'],title:['Functions of a real variable','الدالة ذات المتغير الحقيقي'],
+ intro:['A function f from a set D to a set E assigns to <b>each</b> element x of D <b>exactly one</b> element f(x) of E. D is the <b>domain</b>; the set of values f(x) actually takes is the <b>range</b>.','الدالة f من مجموعة D لمجموعة E بتربط <b>كل</b> عنصر x في D بعنصر <b>واحد بس</b> f(x) في E. D هي <b>المجال</b>؛ ومجموعة القيم اللي f(x) بتاخدها فعلًا هي <b>المدى</b>.'],
+ blocks:[
+  {t:'note',kind:'key',x:['<b>Vertical line test</b>: a curve is the graph of a function only if no vertical line meets it more than once. x = y² − 2 fails; y = √(x + 2) passes.','<b>اختبار الخط الرأسي</b>: المنحنى يكون رسم لدالة بس لو مفيش خط رأسي بيقطعه أكتر من مرة. x = y² − 2 بتفشل؛ و y = √(x + 2) بتنجح.']},
+  {t:'example',title:['Finding domains','إيجاد المجال'],q:['Find the domain of (1) '+M_('f(x) = √(x + 2)')+', (2) '+M_('f(x) = 1/(x² − x)')+', (3) '+M_('f(x) = 1/∜(x² − 5x)'),'أوجد مجال (1) '+M_('f(x) = √(x + 2)')+'، (2) '+M_('f(x) = 1/(x² − x)')+'، (3) '+M_('f(x) = 1/∜(x² − 5x)')],
+   steps:[['(1) An even root needs a non-negative inside: '+M_('x + 2 ≥ 0 ⇒ D = [−2, ∞)'),'(1) الجذر الزوجي محتاج اللي جواه غير سالب: '+M_('x + 2 ≥ 0 ⇒ D = [−2, ∞)')],
+          ['(2) A denominator cannot be 0: '+M_('x(x − 1) = 0 at x = 0, 1 ⇒ D = ℝ − {0, 1}'),'(2) المقام مايساويش صفر: '+M_('x(x − 1) = 0 عند x = 0، 1 ⇒ D = ℝ − {0, 1}')],
+          ['(3) Even root in the denominator: strictly positive. '+M_('x(x − 5) > 0 ⇒ x < 0 or x > 5'),'(3) جذر زوجي في المقام: لازم موجب تمامًا. '+M_('x(x − 5) > 0 ⇒ x < 0 أو x > 5')]],
+   ans:['(1) [−2, ∞) · (2) ℝ − {0, 1} · (3) (−∞, 0) ∪ (5, ∞)','(1) [−2, ∞) · (2) ℝ − {0, 1} · (3) (−∞, 0) ∪ (5, ∞)']},
+  {t:'table',head:[['Property','الخاصية'],['Test','الاختبار'],['Graph','الرسم']],rows:[
+   [['Even','زوجية'],{m:'f(−x) = f(x)'},['symmetric about the y-axis (x², cos x)','متماثل حول محور y (x²، cos x)']],
+   [['Odd','فردية'],{m:'f(−x) = −f(x)'},['symmetric about the origin (x³, sin x)','متماثل حول نقطة الأصل (x³، sin x)']],
+   [['Increasing on I','متزايدة على I'],{m:'x₁ < x₂ ⇒ f(x₁) < f(x₂)'},['rises left to right','طالعة من الشمال لليمين']],
+   [['Decreasing on I','متناقصة على I'],{m:'x₁ < x₂ ⇒ f(x₁) > f(x₂)'},['falls left to right','نازلة من الشمال لليمين']]]},
+  {t:'example',title:['Even, odd or neither?','زوجية ولا فردية ولا الاتنين لأ؟'],q:['(a) '+M_('f(x) = x⁵ + x')+' (b) '+M_('g(x) = 1 − x⁴')+' (c) '+M_('h(x) = 2x − x²'),'(أ) '+M_('f(x) = x⁵ + x')+' (ب) '+M_('g(x) = 1 − x⁴')+' (ج) '+M_('h(x) = 2x − x²')],
+   steps:[['(a) '+M_('f(−x) = −x⁵ − x = −f(x)')+' → odd.','(أ) '+M_('f(−x) = −x⁵ − x = −f(x)')+' ← فردية.'],['(b) '+M_('g(−x) = 1 − x⁴ = g(x)')+' → even.','(ب) '+M_('g(−x) = 1 − x⁴ = g(x)')+' ← زوجية.'],['(c) '+M_('h(−x) = −2x − x²')+', which equals neither h(x) nor −h(x) → neither.','(ج) '+M_('h(−x) = −2x − x²')+'، مش بتساوي h(x) ولا −h(x) ← لا زوجية ولا فردية.']]},
+  {t:'h',x:['Families of functions','أنواع الدوال']},
+  {t:'defs',items:[
+   {term:['Polynomial','كثيرة حدود'],text:['P(x) = aₙxⁿ + … + a₁x + a₀, aₙ ≠ 0; degree n; domain ℝ. Degree 1: line; degree 2: parabola.','P(x) = aₙxⁿ + … + a₁x + a₀ و aₙ ≠ 0؛ الدرجة n؛ المجال ℝ. الدرجة 1: خط مستقيم؛ الدرجة 2: قطع مكافئ.']},
+   {term:['Power','قوى'],text:['f(x) = xⁿ. n even: U-shaped, even; n odd: S-shaped, odd. x^(1/n) is a root; 1/x is a hyperbola.','f(x) = xⁿ. n زوجي: شكل U وزوجية؛ n فردي: شكل S وفردية. x^(1/n) جذر؛ و 1/x قطع زائد.']},
+   {term:['Rational','كسرية'],text:['f(x) = P(x)/Q(x); domain: all x with Q(x) ≠ 0.','f(x) = P(x)/Q(x)؛ المجال: كل x اللي Q(x) ≠ 0 عندها.']},
+   {term:['Algebraic','جبرية'],text:['Built from polynomials with +, −, ×, ÷ and roots: √(x² + 1).','مبنية من كثيرات حدود بالجمع والطرح والضرب والقسمة والجذور: √(x² + 1).']},
+   {term:['Trigonometric','مثلثية'],text:['sin x, cos x: domain ℝ, range [−1, 1], period 2π. tan x = sin x/cos x: undefined where cos x = 0.','sin x و cos x: المجال ℝ والمدى [−1, 1] والدورة 2π. tan x = sin x/cos x: مش معرفة عند cos x = 0.']},
+   {term:['Exponential & logarithmic','أسية ولوغاريتمية'],text:['aˣ (a > 0): domain ℝ, range (0, ∞). eˣ with e ≈ 2.71828 has slope 1 at (0, 1). logₐx is its inverse: domain (0, ∞). ln x = logₑx.','aˣ (a > 0): المجال ℝ والمدى (0, ∞). eˣ و e ≈ 2.71828 ميلها 1 عند (0, 1). و logₐx معكوسها: المجال (0, ∞). و ln x = logₑx.']}]},
+  {t:'h',x:['Transformations','تحويلات الرسم']},
+  {t:'widget',w:'transform'},
+  {t:'h',x:['Combining functions and inverses','تركيب الدوال والدالة العكسية']},
+  {t:'list',items:[
+   ['(f ∘ g)(x) = f(g(x)); its domain is the x in D<sub>g</sub> with g(x) in D<sub>f</sub>. Example: f = √x, g = 2 − x ⇒ f ∘ g = √(2 − x), domain (−∞, 2].','(f ∘ g)(x) = f(g(x))؛ ومجالها كل x في D<sub>g</sub> بحيث g(x) في D<sub>f</sub>. مثال: f = √x و g = 2 − x ⇒ f ∘ g = √(2 − x) ومجالها (−∞, 2].'],
+   ['<b>One-to-one</b>: f(x₁) = f(x₂) ⇒ x₁ = x₂; no horizontal line meets the graph twice. x³ is one-to-one; x² is not.','<b>أحادية (واحد لواحد)</b>: f(x₁) = f(x₂) ⇒ x₁ = x₂؛ مفيش خط أفقي بيقطع الرسم مرتين. x³ أحادية؛ و x² لأ.'],
+   ['Only a one-to-one function has an inverse f⁻¹: f⁻¹(y) = x ⇔ f(x) = y. The graph of f⁻¹ is the mirror image of f in the line y = x. To find it: write y = f(x), solve for x, swap x and y.','الدالة الأحادية بس هي اللي ليها معكوس f⁻¹: f⁻¹(y) = x ⇔ f(x) = y. ورسم f⁻¹ هو انعكاس f في الخط y = x. وعشان تجيبها: اكتب y = f(x)، وحل في x، وبدّل x و y.'],
+   ['Example: y = x³ + 2 ⇒ x = ∛(y − 2) ⇒ f⁻¹(x) = ∛(x − 2). Inverse pairs: aˣ and logₐx; eˣ and ln x; sin⁻¹ on [−1, 1] with range [−π/2, π/2].','مثال: y = x³ + 2 ⇒ x = ∛(y − 2) ⇒ f⁻¹(x) = ∛(x − 2). أزواج معكوسة: aˣ و logₐx؛ eˣ و ln x؛ و sin⁻¹ على [−1, 1] ومداها [−π/2, π/2].']]}
+ ]},
+/* 03 */
+{id:'lim',num:'03',short:['Limits','النهايات'],title:['Limits','النهايات'],
+ intro:['We write '+M_('lim<sub>x→a</sub> f(x) = L')+' if f(x) gets as close as we like to L when x is close enough to a, from both sides, x ≠ a. What happens <b>at</b> a does not matter.','بنكتب '+M_('lim<sub>x→a</sub> f(x) = L')+' لو f(x) بتقرب من L قد ما نحب لما x تقرب كفاية من a، من الناحيتين، و x ≠ a. اللي بيحصل <b>عند</b> a نفسها مايفرقش.'],
+ blocks:[
+  {t:'widget',w:'limit'},
+  {t:'defs',items:[
+   {term:['One-sided limits','النهايتين اليمنى واليسرى'],text:['lim<sub>x→a⁺</sub> uses x > a; lim<sub>x→a⁻</sub> uses x < a. The limit exists and equals L <b>only if</b> both one-sided limits equal L. For the step H(t) (0 if t < 0, 1 if t ≥ 0): left limit 0, right limit 1, so lim<sub>t→0</sub> H(t) does not exist.','lim<sub>x→a⁺</sub> بتستخدم x > a؛ و lim<sub>x→a⁻</sub> بتستخدم x < a. النهاية موجودة وتساوي L <b>بس لو</b> النهايتين متساويتين L. في دالة الخطوة H(t) (0 لو t < 0، و 1 لو t ≥ 0): النهاية اليسرى 0 واليمنى 1، يبقى النهاية عند 0 مش موجودة.']},
+   {term:['Infinite limits','النهايات غير المنتهية'],text:['lim f(x) = ±∞ when f grows without bound. Then x = a is a <b>vertical asymptote</b>. Examples: 1/x² → ∞ at 0; 2x/(x − 3): −∞ from the left, +∞ from the right; ln x → −∞ as x → 0⁺; tan x at π/2 + nπ.','lim f(x) = ±∞ لما f تكبر من غير حدود. ساعتها x = a <b>خط تقارب رأسي</b>. أمثلة: 1/x² ← ∞ عند 0؛ 2x/(x − 3): −∞ من الشمال و +∞ من اليمين؛ ln x ← −∞ لما x ← 0⁺؛ و tan x عند π/2 + nπ.']}]},
+  {t:'h',x:['Limit laws (when both limits exist)','قوانين النهايات (لو النهايتين موجودين)']},
+  {t:'list',items:[[M_('lim [f ± g] = lim f ± lim g')+' and '+M_('lim [c·f] = c·lim f'),M_('lim [f ± g] = lim f ± lim g')+' و '+M_('lim [c·f] = c·lim f')],[M_('lim [f·g] = lim f · lim g')+' and '+M_('lim f/g = lim f / lim g')+' if lim g ≠ 0',M_('lim [f·g] = lim f · lim g')+' و '+M_('lim f/g = lim f / lim g')+' لو lim g ≠ 0'],[M_('lim fⁿ = (lim f)ⁿ')+', '+M_('lim c = c')+', '+M_('lim<sub>x→a</sub> xⁿ = aⁿ'),M_('lim fⁿ = (lim f)ⁿ')+'، '+M_('lim c = c')+'، '+M_('lim<sub>x→a</sub> xⁿ = aⁿ')]]},
+  {t:'note',kind:'tip',x:['<b>Direct substitution</b> works for polynomials and rational functions (where the denominator is not 0). If you get 0/0, simplify first: factor and cancel, or multiply by the conjugate.','<b>التعويض المباشر</b> بيشتغل مع كثيرات الحدود والدوال الكسرية (لو المقام مش صفر). لو طلع 0/0، بسّط الأول: حلّل واختصر، أو اضرب في المرافق.']},
+  {t:'example',title:['0/0: factor and cancel','0/0: حلّل واختصر'],q:[M_('lim<sub>x→1</sub> (x − 1)/(x² − 1)'),M_('lim<sub>x→1</sub> (x − 1)/(x² − 1)')],
+   steps:[['Substituting gives 0/0, so factor: '+M_('x² − 1 = (x − 1)(x + 1)'),'التعويض بيدّي 0/0، فنحلّل: '+M_('x² − 1 = (x − 1)(x + 1)')],[M_('(x − 1)/((x − 1)(x + 1)) = 1/(x + 1)')+' for x ≠ 1',M_('(x − 1)/((x − 1)(x + 1)) = 1/(x + 1)')+' لما x ≠ 1'],[M_('lim<sub>x→1</sub> 1/(x + 1) = 1/2'),M_('lim<sub>x→1</sub> 1/(x + 1) = 1/2')]],ans:['0.5, which matches the table (0.9999 → 0.500025).','0.5، ودي نفس اللي في الجدول (0.9999 ← 0.500025).']},
+  {t:'example',title:['Conjugate','المرافق'],q:[M_('lim<sub>h→0</sub> (√(9 + h) − 3)/h'),M_('lim<sub>h→0</sub> (√(9 + h) − 3)/h')],
+   steps:[['Multiply top and bottom by '+M_('√(9 + h) + 3')+': numerator '+M_('(9 + h) − 9 = h'),'اضرب البسط والمقام في '+M_('√(9 + h) + 3')+': البسط '+M_('(9 + h) − 9 = h')],[M_('= lim h / (h(√(9 + h) + 3)) = lim 1/(√(9 + h) + 3)'),M_('= lim h / (h(√(9 + h) + 3)) = lim 1/(√(9 + h) + 3)')]],ans:['= 1/(3 + 3) = 1/6','= 1/(3 + 3) = 1/6']},
+  {t:'h',x:['Limits at infinity and special limits','النهايات عند اللانهاية ونهايات خاصة']},
+  {t:'list',items:[
+   ['Rational function as x → ±∞: divide by the highest power of x in the denominator. Same degree → ratio of leading coefficients: '+M_('lim (5x² − 4x)/(3x² + 3) = 5/3')+'. Higher degree on top → ±∞; lower → 0.','الدالة الكسرية لما x ← ±∞: اقسم على أعلى أُس لـ x في المقام. نفس الدرجة ← نسبة المعاملات الرئيسية: '+M_('lim (5x² − 4x)/(3x² + 3) = 5/3')+'. درجة البسط أعلى ← ±∞؛ أقل ← 0.'],
+   ['If lim f(x) = L as x → ∞, then y = L is a <b>horizontal asymptote</b>.','لو lim f(x) = L لما x ← ∞، يبقى y = L <b>خط تقارب أفقي</b>.'],
+   [M_('lim<sub>x→0</sub> (sin x)/x = 1')+' and '+M_('lim<sub>x→0</sub> (cos x − 1)/x = 0')+' (x in radians).',M_('lim<sub>x→0</sub> (sin x)/x = 1')+' و '+M_('lim<sub>x→0</sub> (cos x − 1)/x = 0')+' (x بالراديان).'],
+   [M_('lim<sub>x→∞</sub> (1 + 1/x)ˣ = e')+', so '+M_('lim (1 + 2/x)ˣ = e²')+'; and '+M_('lim<sub>h→0</sub> (eʰ − 1)/h = 1')+'.',M_('lim<sub>x→∞</sub> (1 + 1/x)ˣ = e')+'، يبقى '+M_('lim (1 + 2/x)ˣ = e²')+'؛ و '+M_('lim<sub>h→0</sub> (eʰ − 1)/h = 1')+'.'],
+   ['<b>Squeeze theorem</b>: if g ≤ f ≤ h near a and lim g = lim h = L, then lim f = L.','<b>نظرية الحصر (الساندويتش)</b>: لو g ≤ f ≤ h قرب a و lim g = lim h = L، يبقى lim f = L.']]}
+ ]},
+/* 04 */
+{id:'cont',num:'04',short:['Continuity','الاتصال'],title:['Continuity','الاتصال'],
+ intro:['f is <b>continuous at a</b> if three things hold:','f <b>متصلة عند a</b> لو تلات حاجات اتحققت:'],
+ blocks:[
+  {t:'flow',steps:[['f(a) is defined','f(a) معرفة'],['lim<sub>x→a</sub> f(x) exists','lim<sub>x→a</sub> f(x) موجودة'],['lim<sub>x→a</sub> f(x) = f(a)','lim<sub>x→a</sub> f(x) = f(a)']]},
+  {t:'example',title:['Where is it discontinuous?','فين مش متصلة؟'],q:['(a) '+M_('f(x) = (x² − x − 2)/(x − 2)')+' (b) '+M_('f(x) = 1/x² for x ≠ 0, f(0) = 1')+' (c) '+M_('f(x) = (x² − x − 2)/(x − 2) for x ≠ 2, f(2) = 1')+' (d) '+M_('f(x) = ⟦x⟧')+' (greatest integer)','(أ) '+M_('f(x) = (x² − x − 2)/(x − 2)')+' (ب) '+M_('f(x) = 1/x² لـ x ≠ 0، و f(0) = 1')+' (ج) '+M_('f(x) = (x² − x − 2)/(x − 2) لـ x ≠ 2، و f(2) = 1')+' (د) '+M_('f(x) = ⟦x⟧')+' (أكبر عدد صحيح)'],
+   steps:[['(a) f(2) is not defined → discontinuous at 2 (a removable hole).','(أ) f(2) مش معرفة ← مش متصلة عند 2 (فجوة يمكن إزالتها).'],['(b) f(0) = 1 but lim 1/x² = ∞ does not exist → discontinuous at 0 (infinite).','(ب) f(0) = 1 لكن lim 1/x² = ∞ مش موجودة ← مش متصلة عند 0 (لانهائية).'],['(c) '+M_('lim = lim (x − 2)(x + 1)/(x − 2) = 3 ≠ f(2) = 1')+' → discontinuous at 2.','(ج) '+M_('lim = lim (x − 2)(x + 1)/(x − 2) = 3 ≠ f(2) = 1')+' ← مش متصلة عند 2.'],['(d) At every integer n: left limit n − 1, right limit n → jump discontinuity.','(د) عند كل عدد صحيح n: النهاية اليسرى n − 1 واليمنى n ← قفزة.']]},
+  {t:'list',items:[
+   ['Continuous <b>from the right</b> at a: lim<sub>x→a⁺</sub> f(x) = f(a); from the left: lim<sub>x→a⁻</sub> f(x) = f(a). Continuous on [a, b]: continuous on (a, b), from the right at a, from the left at b. Example: 1 − √(1 − x²) is continuous on [−1, 1].','متصلة <b>من اليمين</b> عند a: lim<sub>x→a⁺</sub> f(x) = f(a)؛ ومن الشمال: lim<sub>x→a⁻</sub> f(x) = f(a). ومتصلة على [a, b]: متصلة على (a, b)، ومن اليمين عند a، ومن الشمال عند b. مثال: 1 − √(1 − x²) متصلة على [−1, 1].'],
+   ['If f and g are continuous at a, so are f + g, f − g, cf, fg and f/g (g(a) ≠ 0).','لو f و g متصلين عند a، يبقى f + g و f − g و cf و fg و f/g (g(a) ≠ 0) متصلين.'],
+   ['Continuous everywhere on their domains: polynomials, rational, root, trigonometric, inverse trigonometric, exponential and logarithmic functions. Example: '+M_('lim<sub>x→−2</sub> (x³ + 2x² − 1)/(5 − 3x) = −1/11')+' by substitution.','متصلة في كل مجالها: كثيرات الحدود، والكسرية، والجذرية، والمثلثية، والمثلثية العكسية، والأسية، واللوغاريتمية. مثال: '+M_('lim<sub>x→−2</sub> (x³ + 2x² − 1)/(5 − 3x) = −1/11')+' بالتعويض.'],
+   ['If g is continuous at a and f at g(a), then f ∘ g is continuous at a: lim f(g(x)) = f(lim g(x)).','لو g متصلة عند a و f متصلة عند g(a)، يبقى f ∘ g متصلة عند a: lim f(g(x)) = f(lim g(x)).']]},
+  {t:'h',x:['Intermediate value theorem','نظرية القيمة الوسطى']},
+  {t:'note',kind:'key',x:['If f is continuous on [a, b], f(a) ≠ f(b), and N is between f(a) and f(b), then there is c in (a, b) with f(c) = N. In particular, if f(a) and f(b) have opposite signs, f has a root in (a, b).','لو f متصلة على [a, b] و f(a) ≠ f(b)، و N بين f(a) و f(b)، يبقى فيه c في (a, b) بحيث f(c) = N. وبالذات لو f(a) و f(b) إشارتهم مختلفة، يبقى f ليها جذر في (a, b).']},
+  {t:'widget',w:'ivt'}
+ ]},
+/* 05 */
+{id:'deriv',num:'05',short:['Derivatives','المشتقات'],title:['The derivative','المشتقة'],
+ intro:['The slope of the tangent to y = f(x) at (a, f(a)) is the limit of the slopes of secant lines. That limit is the <b>derivative</b> f′(a).','ميل المماس لـ y = f(x) عند (a, f(a)) هو نهاية ميول الخطوط القاطعة. والنهاية دي هي <b>المشتقة</b> f′(a).'],
+ blocks:[
+  {t:'formula',eq:'<i>f</i>′(<i>a</i>) = lim<sub><i>h</i>→0</sub> [<i>f</i>(<i>a</i> + <i>h</i>) − <i>f</i>(<i>a</i>)] / <i>h</i> = lim<sub><i>x</i>→<i>a</i></sub> [<i>f</i>(<i>x</i>) − <i>f</i>(<i>a</i>)] / (<i>x</i> − <i>a</i>)',x:['Also written dy/dx. The tangent line is y − f(a) = f′(a)(x − a).','وبتتكتب كمان dy/dx. ومعادلة المماس y − f(a) = f′(a)(x − a).']},
+  {t:'widget',w:'tangent'},
+  {t:'example',title:['Tangent to y = 3/x at (3, 1)','المماس لـ y = 3/x عند (3, 1)'],q:['Find the equation of the tangent to '+M_('f(x) = 3/x')+' at (3, 1).','أوجد معادلة المماس لـ '+M_('f(x) = 3/x')+' عند (3, 1).'],
+   steps:[[M_('m = lim<sub>h→0</sub> [3/(3 + h) − 1]/h = lim [(3 − 3 − h)/(3 + h)]/h'),M_('m = lim<sub>h→0</sub> [3/(3 + h) − 1]/h = lim [(3 − 3 − h)/(3 + h)]/h')],[M_('= lim −h/(h(3 + h)) = lim −1/(3 + h) = −1/3'),M_('= lim −h/(h(3 + h)) = lim −1/(3 + h) = −1/3')],[M_('y − 1 = −(1/3)(x − 3)'),M_('y − 1 = −(1/3)(x − 3)')]],ans:['x + 3y − 6 = 0','x + 3y − 6 = 0']},
+  {t:'example',title:['Derivatives from the definition','المشتقة من التعريف'],q:['(1) '+M_('f(x) = x³ − x')+' (2) '+M_('f(x) = √x')+' (3) '+M_('f(x) = (1 − x)/(2 + x)'),'(1) '+M_('f(x) = x³ − x')+' (2) '+M_('f(x) = √x')+' (3) '+M_('f(x) = (1 − x)/(2 + x)')],
+   steps:[['(1) '+M_('[(x+h)³ − (x+h) − x³ + x]/h = 3x² + 3xh + h² − 1 → 3x² − 1'),'(1) '+M_('[(x+h)³ − (x+h) − x³ + x]/h = 3x² + 3xh + h² − 1 → 3x² − 1')],['(2) Multiply by the conjugate: '+M_('(√(x+h) − √x)/h = 1/(√(x+h) + √x) → 1/(2√x)')+'; domain of f′ is (0, ∞).','(2) اضرب في المرافق: '+M_('(√(x+h) − √x)/h = 1/(√(x+h) + √x) → 1/(2√x)')+'؛ ومجال f′ هو (0, ∞).'],['(3) Common denominator, then cancel h: '+M_('−3h / (h(2 + x + h)(2 + x)) → −3/(2 + x)²'),'(3) مقام مشترك وبعدين اختصر h: '+M_('−3h / (h(2 + x + h)(2 + x)) → −3/(2 + x)²')]],ans:['3x² − 1 · 1/(2√x) · −3/(2 + x)²','3x² − 1 · 1/(2√x) · −3/(2 + x)²']},
+  {t:'note',kind:'key',x:['If f is differentiable at a, it is continuous at a. The converse is false: |x| is continuous at 0 but not differentiable there (left slope −1, right slope +1). A function also fails to be differentiable at a corner, a jump, or a vertical tangent.','لو f قابلة للاشتقاق عند a، تبقى متصلة عند a. والعكس غلط: |x| متصلة عند 0 لكن مش قابلة للاشتقاق (الميل من الشمال −1 ومن اليمين +1). وكمان الدالة مش قابلة للاشتقاق عند زاوية حادة، أو قفزة، أو مماس رأسي.']},
+  {t:'h',x:['Differentiation rules','قواعد الاشتقاق']},
+  {t:'table',head:[['Rule','القاعدة'],['Formula','الصيغة']],rows:[
+   [['Constant','الثابت'],{m:'(c)′ = 0'}],[['Power','القوة'],{m:'(xⁿ)′ = n xⁿ⁻¹'}],[['Constant multiple','مضاعف ثابت'],{m:'(c f)′ = c f′'}],[['Sum / difference','المجموع / الفرق'],{m:'(f ± g)′ = f′ ± g′'}],
+   [['Product','حاصل الضرب'],{m:'(f g)′ = f g′ + g f′'}],[['Quotient','خارج القسمة'],{m:'(f/g)′ = (g f′ − f g′) / g²'}],[['Chain','السلسلة'],{m:'[f(g(x))]′ = f′(g(x)) · g′(x)'}],
+   [['Exponential','الأسية'],{m:'(eˣ)′ = eˣ,  (aˣ)′ = aˣ ln a'}],[['Logarithm','اللوغاريتم'],{m:'(ln x)′ = 1/x'}],
+   [['Trigonometric','المثلثية'],{m:'(sin x)′ = cos x,  (cos x)′ = −sin x,  (tan x)′ = sec²x'}],[['','',],{m:'(csc x)′ = −csc x cot x,  (sec x)′ = sec x tan x,  (cot x)′ = −csc²x'}]]},
+  {t:'example',title:['Product and quotient','الضرب والقسمة'],q:['(a) '+M_('f(x) = x eˣ')+': find f′ and the n-th derivative. (b) '+M_('y = (x² + x − 2)/(x³ + 6)'),'(أ) '+M_('f(x) = x eˣ')+': أوجد f′ والمشتقة النونية. (ب) '+M_('y = (x² + x − 2)/(x³ + 6)')],
+   steps:[['(a) '+M_('f′ = x eˣ + eˣ = (x + 1)eˣ')+', '+M_('f″ = (x + 2)eˣ')+' … so '+M_('f⁽ⁿ⁾ = (x + n)eˣ'),'(أ) '+M_('f′ = x eˣ + eˣ = (x + 1)eˣ')+'، '+M_('f″ = (x + 2)eˣ')+' … يبقى '+M_('f⁽ⁿ⁾ = (x + n)eˣ')],
+          ['(b) '+M_('y′ = [(x³ + 6)(2x + 1) − (x² + x − 2)(3x²)] / (x³ + 6)²'),'(ب) '+M_('y′ = [(x³ + 6)(2x + 1) − (x² + x − 2)(3x²)] / (x³ + 6)²')],
+          [M_('= (2x⁴ + x³ + 12x + 6 − 3x⁴ − 3x³ + 6x²)/(x³ + 6)²'),M_('= (2x⁴ + x³ + 12x + 6 − 3x⁴ − 3x³ + 6x²)/(x³ + 6)²')]],ans:['(b) y′ = (−x⁴ − 2x³ + 6x² + 12x + 6)/(x³ + 6)²','(ب) y′ = (−x⁴ − 2x³ + 6x² + 12x + 6)/(x³ + 6)²']},
+  {t:'example',title:['Chain rule','قاعدة السلسلة'],q:['Differentiate '+M_('y = (x³ − 1)¹⁰⁰')+' and '+M_('y = sin(x²)'),'اشتق '+M_('y = (x³ − 1)¹⁰⁰')+' و '+M_('y = sin(x²)')],
+   steps:[['Outer power, inner x³ − 1: '+M_('y′ = 100(x³ − 1)⁹⁹ · 3x² = 300x²(x³ − 1)⁹⁹'),'الأُس برا، و x³ − 1 جوه: '+M_('y′ = 100(x³ − 1)⁹⁹ · 3x² = 300x²(x³ − 1)⁹⁹')],['Outer sin, inner x²: '+M_('y′ = cos(x²) · 2x'),'sin برا، و x² جوه: '+M_('y′ = cos(x²) · 2x')]]},
+  {t:'p',x:['<b>Higher derivatives</b>: f″ = (f′)′, f‴, f⁽⁴⁾… For f(x) = x³ − x: f′ = 3x² − 1, f″ = 6x, f‴ = 6, f⁽⁴⁾ = 0.','<b>المشتقات العليا</b>: f″ = (f′)′، و f‴، و f⁽⁴⁾… لـ f(x) = x³ − x: f′ = 3x² − 1، f″ = 6x، f‴ = 6، f⁽⁴⁾ = 0.']}
+ ]},
+/* 06 */
+{id:'app',num:'06',short:['Applications','التطبيقات'],title:['Applications of the derivative','تطبيقات المشتقة'],
+ intro:['The derivative finds highest and lowest values, tells where a function rises or falls, and connects average and instantaneous rates of change.','المشتقة بتجيب أعلى وأقل قيم، وبتقول الدالة طالعة ولا نازلة فين، وبتربط متوسط معدل التغير بالمعدل اللحظي.'],
+ blocks:[
+  {t:'defs',items:[
+   {term:['Absolute max / min','القيمة العظمى / الصغرى المطلقة'],text:['f(c) ≥ f(x) (or ≤) for <b>all</b> x in the domain.','f(c) ≥ f(x) (أو ≤) لـ<b>كل</b> x في المجال.']},
+   {term:['Local max / min','القيمة العظمى / الصغرى المحلية'],text:['f(c) ≥ f(x) (or ≤) for x <b>near</b> c, in some open interval around c.','f(c) ≥ f(x) (أو ≤) لـ x <b>القريبة</b> من c، في فترة مفتوحة حوالين c.']},
+   {term:['Extreme value theorem','نظرية القيم القصوى'],text:['A function continuous on a closed interval [a, b] has an absolute max and an absolute min there.','الدالة المتصلة على فترة مغلقة [a, b] ليها قيمة عظمى مطلقة وصغرى مطلقة هناك.']},
+   {term:['Fermat’s theorem','نظرية فيرما'],text:['If f has a local extreme at c and f′(c) exists, then f′(c) = 0. The converse is false: f(x) = x³ has f′(0) = 0 but no extreme. |x| has a minimum at 0 where f′ does not exist.','لو f ليها قيمة قصوى محلية عند c و f′(c) موجودة، يبقى f′(c) = 0. والعكس غلط: f(x) = x³ عندها f′(0) = 0 ومفيش قيمة قصوى. و |x| ليها صغرى عند 0 والمشتقة مش موجودة.']},
+   {term:['Critical number','النقطة الحرجة'],text:['c in the domain with f′(c) = 0 or f′(c) undefined. Example: f(x) = x^(3/5)(4 − x) has f′ = (12 − 8x)/(5x^(2/5)), so c = 3/2 and c = 0.','c في المجال بحيث f′(c) = 0 أو f′(c) مش موجودة. مثال: f(x) = x^(3/5)(4 − x) مشتقتها f′ = (12 − 8x)/(5x^(2/5))، يبقى c = 3/2 و c = 0.']}]},
+  {t:'note',kind:'key',x:['<b>Closed interval method</b> for f continuous on [a, b]: (1) find f at the critical numbers in (a, b); (2) find f(a) and f(b); (3) the largest value is the absolute max, the smallest is the absolute min.','<b>طريقة الفترة المغلقة</b> لـ f متصلة على [a, b]: (1) احسب f عند النقط الحرجة في (a, b)؛ (2) احسب f(a) و f(b)؛ (3) أكبر قيمة هي العظمى المطلقة، وأصغر قيمة هي الصغرى المطلقة.']},
+  {t:'widget',w:'extrema'},
+  {t:'h',x:['Rolle’s theorem and the mean value theorem','نظرية رول ونظرية القيمة المتوسطة']},
+  {t:'table',head:[['Theorem','النظرية'],['Conditions','الشروط'],['Conclusion','النتيجة']],rows:[
+   [['Rolle','رول'],['f continuous on [a, b], differentiable on (a, b), f(a) = f(b)','f متصلة على [a, b]، قابلة للاشتقاق على (a, b)، و f(a) = f(b)'],['There is c in (a, b) with f′(c) = 0','فيه c في (a, b) بحيث f′(c) = 0']],
+   [['Mean value (Lagrange)','القيمة المتوسطة (لاجرانج)'],['f continuous on [a, b], differentiable on (a, b)','f متصلة على [a, b] وقابلة للاشتقاق على (a, b)'],['There is c with f′(c) = [f(b) − f(a)]/(b − a): the tangent is parallel to the secant','فيه c بحيث f′(c) = [f(b) − f(a)]/(b − a): المماس موازي للقاطع']]]},
+  {t:'example',title:['Exactly one real root','جذر حقيقي واحد بالظبط'],q:['Prove that '+M_('x³ + x − 1 = 0')+' has exactly one real root.','أثبت إن '+M_('x³ + x − 1 = 0')+' ليها جذر حقيقي واحد بالظبط.'],
+   steps:[['Existence: f(0) = −1 < 0 and f(1) = 1 > 0; f is continuous, so by the IVT there is a root in (0, 1).','الوجود: f(0) = −1 < 0 و f(1) = 1 > 0؛ و f متصلة، فبنظرية القيمة الوسطى فيه جذر في (0, 1).'],['Uniqueness: suppose two roots a < b. Then f(a) = f(b) = 0, and Rolle gives c with f′(c) = 0.','الوحدانية: نفرض إن فيه جذرين a < b. يبقى f(a) = f(b) = 0، ورول بتدّي c بحيث f′(c) = 0.'],['But '+M_('f′(x) = 3x² + 1 ≥ 1')+' for all x, never 0. Contradiction.','لكن '+M_('f′(x) = 3x² + 1 ≥ 1')+' لكل x، عمرها ما تبقى صفر. تناقض.']],ans:['There is exactly one real root.','يبقى فيه جذر حقيقي واحد بالظبط.']},
+  {t:'example',title:['Mean value theorem','نظرية القيمة المتوسطة'],q:['Verify the MVT for '+M_('f(x) = x³ − x')+' on [0, 2].','تحقق من نظرية القيمة المتوسطة لـ '+M_('f(x) = x³ − x')+' على [0, 2].'],
+   steps:[['f is a polynomial: continuous and differentiable everywhere.','f كثيرة حدود: متصلة وقابلة للاشتقاق في كل مكان.'],[M_('f(2) − f(0) = 6 − 0 = 6 = f′(c)(2 − 0) ⇒ f′(c) = 3'),M_('f(2) − f(0) = 6 − 0 = 6 = f′(c)(2 − 0) ⇒ f′(c) = 3')],[M_('3c² − 1 = 3 ⇒ c² = 4/3 ⇒ c = ±2/√3'),M_('3c² − 1 = 3 ⇒ c² = 4/3 ⇒ c = ±2/√3')]],ans:['c = 2/√3 ≈ 1.15 lies in (0, 2); −2/√3 is rejected.','c = 2/√3 ≈ 1.15 جوه (0, 2)؛ و −2/√3 مرفوضة.']},
+  {t:'h',x:['Increasing / decreasing and the first derivative test','التزايد والتناقص واختبار المشتقة الأولى']},
+  {t:'list',items:[
+   ['f′ > 0 on an interval ⇒ f is increasing there; f′ < 0 ⇒ decreasing.','f′ > 0 على فترة ⇒ f متزايدة هناك؛ و f′ < 0 ⇒ متناقصة.'],
+   ['At a critical number c: f′ changes + → − ⇒ local <b>max</b>; − → + ⇒ local <b>min</b>; no sign change ⇒ neither.','عند نقطة حرجة c: f′ بتتغير من + لـ − ⇒ <b>عظمى</b> محلية؛ من − لـ + ⇒ <b>صغرى</b> محلية؛ مفيش تغيير ⇒ لا ده ولا ده.'],
+   ['<b>Concavity</b>: f″ > 0 ⇒ concave up (the curve lies above its tangents); f″ < 0 ⇒ concave down. A point where concavity changes is an <b>inflection point</b>.','<b>التقعر</b>: f″ > 0 ⇒ مقعر لأعلى (المنحنى فوق مماساته)؛ f″ < 0 ⇒ مقعر لأسفل. والنقطة اللي التقعر بيتغير عندها <b>نقطة انقلاب</b>.']]},
+  {t:'example',title:['Where does it rise and fall?','بتطلع وتنزل فين؟'],q:['For '+M_('f(x) = 3x⁴ − 4x³ − 12x² + 5')+', find where f increases and decreases, and its local extremes.','لـ '+M_('f(x) = 3x⁴ − 4x³ − 12x² + 5')+'، أوجد فترات التزايد والتناقص والقيم القصوى المحلية.'],
+   steps:[[M_('f′(x) = 12x³ − 12x² − 24x = 12x(x − 2)(x + 1)')+' → critical numbers −1, 0, 2.',M_('f′(x) = 12x³ − 12x² − 24x = 12x(x − 2)(x + 1)')+' ← النقط الحرجة −1 و 0 و 2.'],['Signs of f′: (−∞, −1) −; (−1, 0) +; (0, 2) −; (2, ∞) +.','إشارات f′: (−∞, −1) سالبة؛ (−1, 0) موجبة؛ (0, 2) سالبة؛ (2, ∞) موجبة.'],['Local min f(−1) = 0; local max f(0) = 5; local min f(2) = −27.','صغرى محلية f(−1) = 0؛ عظمى محلية f(0) = 5؛ صغرى محلية f(2) = −27.']],ans:['Decreasing on (−∞, −1) and (0, 2); increasing on (−1, 0) and (2, ∞).','متناقصة على (−∞, −1) و (0, 2)؛ ومتزايدة على (−1, 0) و (2, ∞).']},
+  {t:'h',x:['Taylor and Maclaurin series','مفكوك تيلور وماكلورين']},
+  {t:'formula',eq:'<i>f</i>(<i>x</i>) = Σ <i>f</i>⁽ⁿ⁾(<i>a</i>) (<i>x</i> − <i>a</i>)ⁿ / <i>n</i>!',x:['Taylor series about a. With a = 0 it is the Maclaurin series: f(0) + f′(0)x + f″(0)x²/2! + …','مفكوك تيلور حوالين a. ولما a = 0 بيبقى مفكوك ماكلورين: f(0) + f′(0)x + f″(0)x²/2! + …']},
+  {t:'table',head:[['Function','الدالة'],['Maclaurin series','مفكوك ماكلورين']],rows:[[{m:'eˣ'},{m:'1 + x + x²/2! + x³/3! + …'}],[{m:'sin x'},{m:'x − x³/3! + x⁵/5! − …'}],[{m:'cos x'},{m:'1 − x²/2! + x⁴/4! − …'}],[{m:'ln(1 + x)'},{m:'x − x²/2 + x³/3 − …,  −1 < x ≤ 1'}],[{m:'1/(1 − x)'},{m:'1 + x + x² + x³ + …,  |x| < 1'}]]}
+ ]}
+],
+quiz:[
+ {q:['Multiplying an inequality by −3:','ضرب متباينة في −3:'],o:[['Keeps its direction','بيحافظ على اتجاهها'],['Reverses it','بيعكسها'],['Makes it an equation','بيحولها لمعادلة'],['Is not allowed','مش مسموح']],a:1,w:['Multiplying by a negative number reverses the inequality.','الضرب في عدد سالب بيعكس المتباينة.']},
+ {q:['The domain of '+M_('f(x) = √(x + 2)')+' is:','مجال '+M_('f(x) = √(x + 2)')+':'],o:[['(−2, ∞)','(−2, ∞)'],['[−2, ∞)','[−2, ∞)'],['ℝ','ℝ'],['[2, ∞)','[2, ∞)']],a:1,w:['x + 2 ≥ 0.','x + 2 ≥ 0.']},
+ {q:['The domain of '+M_('ln(x − 2)')+' is:','مجال '+M_('ln(x − 2)')+':'],o:[['x > 2','x > 2'],['x ≥ 2','x ≥ 2'],['x ≠ 2','x ≠ 2'],['ℝ','ℝ']],a:0,w:['ln needs a positive argument.','ln محتاج قيمة موجبة جواه.']},
+ {q:[M_('f(x) = x⁵ + x')+' is:',M_('f(x) = x⁵ + x')+' تبقى:'],o:[['Even','زوجية'],['Odd','فردية'],['Neither','لا زوجية ولا فردية'],['Both','الاتنين']],a:1,w:['f(−x) = −f(x).','f(−x) = −f(x).']},
+ {q:['The graph of y = f(x − 3) is the graph of f shifted:','رسم y = f(x − 3) هو رسم f متزحزح:'],o:[['3 units left','3 وحدات شمال'],['3 units right','3 وحدات يمين'],['3 units up','3 وحدات لفوق'],['3 units down','3 وحدات لتحت']],a:1,w:['f(x − c) moves the graph c units to the right.','f(x − c) بيزحزح الرسم c وحدات لليمين.']},
+ {q:['Which function is one-to-one on ℝ?','أي دالة أحادية على ℝ؟'],o:[['x²','x²'],['cos x','cos x'],['x³','x³'],['|x|','|x|']],a:2,w:['x³ passes the horizontal line test.','x³ بتنجح في اختبار الخط الأفقي.']},
+ {q:['The inverse of '+M_('f(x) = x³ + 2')+' is:','معكوس '+M_('f(x) = x³ + 2')+':'],o:[['∛x − 2','∛x − 2'],['∛(x − 2)','∛(x − 2)'],['(x − 2)³','(x − 2)³'],['1/(x³ + 2)','1/(x³ + 2)']],a:1,w:['Solve y = x³ + 2 for x, then swap.','حل y = x³ + 2 في x، وبعدين بدّل.']},
+ {q:[M_('lim<sub>x→1</sub> (x − 1)/(x² − 1)')+' =',M_('lim<sub>x→1</sub> (x − 1)/(x² − 1)')+' ='],o:[['0','0'],['1/2','1/2'],['1','1'],['Does not exist','مش موجودة']],a:1,w:['Cancel (x − 1): 1/(x + 1) → 1/2.','اختصر (x − 1): 1/(x + 1) ← 1/2.']},
+ {q:['A limit exists at a when:','النهاية بتكون موجودة عند a لما:'],o:[['f(a) is defined','f(a) معرفة'],['The left and right limits are equal','النهايتين اليمنى واليسرى متساويتين'],['f is a polynomial','f كثيرة حدود'],['f(a) = 0','f(a) = 0']],a:1,w:['f(a) itself does not matter for the limit.','قيمة f(a) نفسها مالهاش دعوة بالنهاية.']},
+ {q:['The vertical asymptote of '+M_('y = 2x/(x − 3)')+' is:','خط التقارب الرأسي لـ '+M_('y = 2x/(x − 3)')+':'],o:[['x = 2','x = 2'],['x = 3','x = 3'],['y = 2','y = 2'],['x = −3','x = −3']],a:1,w:['The denominator is zero at x = 3 while the numerator is not.','المقام صفر عند x = 3 والبسط لأ.']},
+ {q:[M_('lim<sub>x→∞</sub> (5x² − 4x)/(3x² + 3)')+' =',M_('lim<sub>x→∞</sub> (5x² − 4x)/(3x² + 3)')+' ='],o:[['0','0'],['5/3','5/3'],['−4/3','−4/3'],['∞','∞']],a:1,w:['Same degree: ratio of leading coefficients.','نفس الدرجة: نسبة المعاملات الرئيسية.']},
+ {q:[M_('lim<sub>x→∞</sub> (1 + 2/x)ˣ')+' =',M_('lim<sub>x→∞</sub> (1 + 2/x)ˣ')+' ='],o:[['1','1'],['e','e'],['e²','e²'],['2','2']],a:2,w:['(1 + a/x)ˣ → eᵃ.','(1 + a/x)ˣ ← eᵃ.']},
+ {q:[M_('lim<sub>x→0</sub> (sin x)/x')+' =',M_('lim<sub>x→0</sub> (sin x)/x')+' ='],o:[['0','0'],['1','1'],['∞','∞'],['Does not exist','مش موجودة']],a:1,w:['A key special limit (x in radians).','نهاية خاصة مهمة (x بالراديان).']},
+ {q:['Which is NOT one of the three conditions for continuity at a?','أي حاجة مش من شروط الاتصال التلاتة عند a؟'],o:[['f(a) is defined','f(a) معرفة'],['lim f(x) exists','lim f(x) موجودة'],['lim f(x) = f(a)','lim f(x) = f(a)'],['f′(a) exists','f′(a) موجودة']],a:3,w:['Differentiability is stronger than continuity and not required.','قابلية الاشتقاق أقوى من الاتصال ومش مطلوبة.']},
+ {q:['To show '+M_('x⁴ + x − 3 = 0')+' has a root in (1, 2) we use:','عشان نثبت إن '+M_('x⁴ + x − 3 = 0')+' ليها جذر في (1, 2) بنستخدم:'],o:[['Rolle’s theorem','نظرية رول'],['The intermediate value theorem','نظرية القيمة الوسطى'],['Fermat’s theorem','نظرية فيرما'],['The squeeze theorem','نظرية الحصر']],a:1,w:['f(1) = −1 < 0 and f(2) = 15 > 0.','f(1) = −1 < 0 و f(2) = 15 > 0.']},
+ {q:['|x| at x = 0 is:','|x| عند x = 0:'],o:[['Continuous and differentiable','متصلة وقابلة للاشتقاق'],['Continuous but not differentiable','متصلة ومش قابلة للاشتقاق'],['Differentiable but not continuous','قابلة للاشتقاق ومش متصلة'],['Neither','لا ده ولا ده']],a:1,w:['Left slope −1, right slope +1: a corner.','الميل من الشمال −1 ومن اليمين +1: زاوية.']},
+ {q:['The derivative of '+M_('√x')+' is:','مشتقة '+M_('√x')+':'],o:[['2√x','2√x'],['1/(2√x)','1/(2√x)'],['1/√x','1/√x'],['√x/2','√x/2']],a:1,w:['Power rule with n = 1/2.','قاعدة القوة مع n = 1/2.']},
+ {q:['The slope of the tangent to y = 3/x at (3, 1) is:','ميل المماس لـ y = 3/x عند (3, 1):'],o:[['3','3'],['−3','−3'],['−1/3','−1/3'],['1/3','1/3']],a:2,w:['f′(x) = −3/x² → −3/9.','f′(x) = −3/x² ← −3/9.']},
+ {q:['(x eˣ)′ =','(x eˣ)′ ='],o:[['eˣ','eˣ'],['x eˣ','x eˣ'],['(x + 1)eˣ','(x + 1)eˣ'],['x eˣ⁻¹','x eˣ⁻¹']],a:2,w:['Product rule.','قاعدة الضرب.']},
+ {q:['A critical number is where:','النقطة الحرجة هي اللي عندها:'],o:[['f(c) = 0','f(c) = 0'],['f′(c) = 0 or f′(c) does not exist','f′(c) = 0 أو f′(c) مش موجودة'],['f″(c) = 0','f″(c) = 0'],['f is discontinuous','f مش متصلة']],a:1,w:['And c must be in the domain.','و c لازم تكون في المجال.']},
+ {q:['For f(x) = x³ − 3x² + 1 on [−1/2, 4], the absolute maximum is:','لـ f(x) = x³ − 3x² + 1 على [−1/2, 4]، العظمى المطلقة:'],o:[['1','1'],['1/8','1/8'],['17','17'],['−3','−3']],a:2,w:['Compare f(−1/2) = 1/8, f(0) = 1, f(2) = −3, f(4) = 17.','قارن f(−1/2) = 1/8، f(0) = 1، f(2) = −3، f(4) = 17.']},
+ {q:['If f′ changes from + to − at c, then f(c) is a:','لو f′ اتغيرت من + لـ − عند c، يبقى f(c):'],o:[['Local minimum','صغرى محلية'],['Local maximum','عظمى محلية'],['Inflection point','نقطة انقلاب'],['Root','جذر']],a:1,w:['Rising then falling: a peak.','طالعة وبعدين نازلة: قمة.']}
+]};
+
+/* keep math left-to-right inside Arabic text */
+(function(){const AR=/[؀-ۿ]/;
+ function fixAr(str){const tok=str.match(/<[^>]+>|[؀-ۿ،؛؟]+|[^<؀-ۿ،؛؟]+/g)||[];
+  let out='',run=[];const flush=()=>{if(!run.length)return;let a=0,b=run.length;
+   const lead=[],trail=[];
+   while(a<b&&(/^\s+$/.test(run[a])||/^<\//.test(run[a]))){lead.push(run[a]);a++}
+   while(b>a&&(/^\s+$/.test(run[b-1])||(/^<[^/]/.test(run[b-1])))){trail.unshift(run[b-1]);b--}
+   let mid=run.slice(a,b).join('');const ms=mid.match(/^\s*/)[0],me=mid.match(/\s*$/)[0];mid=mid.trim();
+   const opens=(mid.match(/<[a-z][^>]*[^/]>/g)||[]).length,closes=(mid.match(/<\//g)||[]).length;
+   if(mid&&/[A-Za-z0-9∞π]/.test(mid.replace(/<[^>]+>/g,''))&&opens===closes&&!/^[(\[]$/.test(mid))out+=lead.join('')+ms+'<span dir="ltr" class="ltr">'+mid+'</span>'+me+trail.join('');else out+=run.join('');run=[]};
+  for(const t of tok){if(AR.test(t)&&t[0]!=='<'){flush();out+=t}else run.push(t)}flush();return out}
+ const walk=o=>{if(Array.isArray(o)){if(o.length===2&&typeof o[0]==='string'&&typeof o[1]==='string'&&AR.test(o[1]))o[1]=fixAr(o[1]);else o.forEach(walk)}else if(o&&typeof o==='object')Object.values(o).forEach(walk)};
+ walk(window.COURSE.sections);walk(window.COURSE.quiz);})();
+
+/* ================= WIDGETS ================= */
+window.FIG={};window.W={};
+const K=()=>window.KIT;const E=(...a)=>svgEl(...a);
+const fx=(n,d=3)=>isFinite(n)?(+n.toFixed(d)).toString():'—';
+function plot(svg,o){/* o:{xmin,xmax,ymin,ymax,w,h,pad} returns [X,Y] with grid */
+ const W_=o.w||420,H=o.h||300,p=34;svg.setAttribute('viewBox',`0 0 ${W_} ${H}`);
+ const X=x=>p+(x-o.xmin)/(o.xmax-o.xmin)*(W_-p-10),Y=y=>H-p+-(y-o.ymin)/(o.ymax-o.ymin)*(H-p-10);
+ const st=(a,b)=>{const r=b-a;return r>16?5:r>8?2:1};
+ {const sx=st(o.xmin,o.xmax);for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax;x+=sx){E('line',{x1:X(x),y1:Y(o.ymin),x2:X(x),y2:Y(o.ymax),style:'stroke:var(--grid)'},svg);const t=E('text',{x:X(x),y:H-p+14,class:'tx','text-anchor':'middle'},svg);t.textContent=x}}
+ {const sy=st(o.ymin,o.ymax);for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax;y+=sy){E('line',{x1:X(o.xmin),y1:Y(y),x2:X(o.xmax),y2:Y(y),style:'stroke:var(--grid)'},svg);const t=E('text',{x:p-6,y:Y(y)+4,class:'tx','text-anchor':'end'},svg);t.textContent=y}}
+ if(o.ymin<0&&o.ymax>0)E('line',{x1:X(o.xmin),y1:Y(0),x2:X(o.xmax),y2:Y(0),class:'axis'},svg);
+ if(o.xmin<0&&o.xmax>0)E('line',{x1:X(0),y1:Y(o.ymin),x2:X(0),y2:Y(o.ymax),class:'axis'},svg);
+ const cid='c'+Math.random().toString(36).slice(2,7);const cp=E('clipPath',{id:cid},svg);E('rect',{x:p,y:10,width:W_-p-10,height:H-p-10},cp);svg.dataset.clip=cid;
+ return [X,Y]}
+function curve(svg,X,Y,f,a,b,o={}){let d='',pen=false;const n=400;for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x);if(!isFinite(y)||(o.ylim&&Math.abs(y)>o.ylim)){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+ return E('path',{'clip-path':`url(#${svg.dataset.clip})`,d,style:`fill:none;stroke:${o.c||'var(--curve)'};stroke-width:${o.w||2.6}`},svg)}
+W.transform=(box)=>{const {D,BI2}=K();
+ const B={'x²':x=>x*x,'x³':x=>x**3,'√x':x=>x<0?NaN:Math.sqrt(x),'|x|':Math.abs,'sin x':Math.sin,'eˣ':Math.exp};
+ box.innerHTML=`<div class="wd"><p class="h">${D(['y = a · f(x − h) + k','y = a · f(x − h) + k'])}</p><div class="seg" role="group">${Object.keys(B).map((k,i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${k}</button>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><label>a = <b id="va"></b><input id="ra" type="range" min="-2" max="2" step="0.5" value="1"></label><label>h = <b id="vh"></b><input id="rh" type="range" min="-4" max="4" step="1" value="0"></label><label>k = <b id="vk"></b><input id="rk" type="range" min="-4" max="4" step="1" value="0"></label></div>
+ <div class="grid2"><svg role="img" aria-label="Transformed graph"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ let fk='x²';const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>+box.querySelector('#'+i).value;
+ function upd(){const a=g('ra'),h=g('rh'),k=g('rk');['a','h','k'].forEach(c=>box.querySelector('#v'+c).textContent=g('r'+c));svg.innerHTML='';const [X,Y]=plot(svg,{xmin:-6,xmax:6,ymin:-5,ymax:7});
+  curve(svg,X,Y,B[fk],-6,6,{c:'var(--muted)',w:1.5,ylim:50});curve(svg,X,Y,x=>a*B[fk](x-h)+k,-6,6,{c:'var(--curve2)',w:3,ylim:50});
+  const msgs=[];if(h)msgs.push([`shift ${Math.abs(h)} ${h>0?'right':'left'}`,`زحزحة ${Math.abs(h)} ${h>0?'يمين':'شمال'}`]);if(a<0)msgs.push(['reflect in the x-axis','انعكاس في محور x']);if(Math.abs(a)!==1&&a!==0)msgs.push([Math.abs(a)>1?`stretch ×${Math.abs(a)}`:`compress ×${Math.abs(a)}`,Math.abs(a)>1?`مط ×${Math.abs(a)}`:`ضغط ×${Math.abs(a)}`]);if(k)msgs.push([`shift ${Math.abs(k)} ${k>0?'up':'down'}`,`زحزحة ${Math.abs(k)} ${k>0?'لفوق':'لتحت'}`]);
+  out.innerHTML=`<div class="big">y = ${a===1?'':a===-1?'−':a}${fk.replace('x',h?`(x ${h>0?'−':'+'} ${Math.abs(h)})`:'x')}${k?` ${k>0?'+':'−'} ${Math.abs(k)}`:''}</div>${msgs.length?BI2([msgs.map(m=>m[0]).join(', ')+'.',msgs.map(m=>m[1]).join('، ')+'.']):BI2(['The grey curve is the original; move the sliders.','المنحنى الرمادي هو الأصلي؛ حرك المؤشرات.'])}`}
+ box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fk=b.dataset.f;box.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+W.limit=(box)=>{const {D,BI2}=K();
+ const CS=[{n:'(x − 1)/(x² − 1), x → 1',f:x=>(x-1)/(x*x-1),a:1,L:0.5,r:[-1,3,-0.5,1.5]},{n:'x² − x + 2, x → 2',f:x=>x*x-x+2,a:2,L:4,r:[0,3.5,0,8]},{n:'sin x / x, x → 0',f:x=>Math.sin(x)/x,a:0,L:1,r:[-6,6,-0.5,1.5]},{n:'H(t) step, t → 0',f:x=>x<0?0:1,a:0,L:null,r:[-2,2,-0.5,1.5]}];
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Watch the values approach','شوف القيم وهي بتقرب'])}</p><div class="seg" role="group">${CS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${c.n}</button>`).join('')}</div><div class="grid2"><svg role="img" aria-label="Limit graph"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');
+ function show(i){const c=CS[i];box.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));svg.innerHTML='';const [X,Y]=plot(svg,{xmin:c.r[0],xmax:c.r[1],ymin:c.r[2],ymax:c.r[3]});
+  if(i===3){E('line',{x1:X(-2),y1:Y(0),x2:X(0),y2:Y(0),style:'stroke:var(--curve);stroke-width:3'},svg);E('line',{x1:X(0),y1:Y(1),x2:X(2),y2:Y(1),style:'stroke:var(--curve);stroke-width:3'},svg);E('circle',{cx:X(0),cy:Y(0),r:5,style:'fill:var(--surface);stroke:var(--curve);stroke-width:2'},svg);E('circle',{cx:X(0),cy:Y(1),r:5,style:'fill:var(--curve)'},svg)}
+  else{curve(svg,X,Y,c.f,c.r[0],c.r[1],{ylim:20});if(i!==1)E('circle',{cx:X(c.a),cy:Y(c.L),r:5,style:'fill:var(--surface);stroke:var(--curve2);stroke-width:2.5'},svg)}
+  const hs=[0.1,0.01,0.001,0.0001];const row=(s)=>hs.map(h=>{const x=c.a+s*h;return `<tr><td class="mono">${fx(x,4)}</td><td class="mono">${fx(c.f(x),6)}</td></tr>`}).join('');
+  out.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px"><div class="tw"><table class="t" style="min-width:0"><thead><tr><th>x &lt; ${c.a}</th><th>f(x)</th></tr></thead><tbody>${row(-1)}</tbody></table></div><div class="tw"><table class="t" style="min-width:0"><thead><tr><th>x &gt; ${c.a}</th><th>f(x)</th></tr></thead><tbody>${row(1)}</tbody></table></div></div>
+  <p style="margin-top:8px"><span class="pill ${c.L===null?'bad':'ok'}">${c.L===null?D(['left → 0, right → 1: no limit','الشمال ← 0 واليمين ← 1: مفيش نهاية']):D(['limit = '+c.L,'النهاية = '+c.L])}</span></p>${i===0?BI2(['f(1) is not even defined (the hollow dot), yet the limit is 0.5.','f(1) أصلًا مش معرفة (النقطة الفاضية)، ومع ذلك النهاية 0.5.']):''}`}
+ box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0)};
+W.ivt=(box)=>{const {D,BI2}=K();const f=x=>x**4+x-3;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Root of x⁴ + x − 3 = 0 in (1, 2): halve the interval','جذر <span dir="ltr">x⁴ + x − 3 = 0</span> في <span dir="ltr">(1, 2)</span>: نص الفترة كل مرة'])}</p><div class="row"><button class="btn" type="button" data-s>${D(['Halve the interval','نصّف الفترة'])}</button><button class="btn ghost" type="button" data-r>${D(['Reset','ابدأ تاني'])}</button></div><div class="grid2"><svg role="img" aria-label="Bisection"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out');let a=1,b=2,n=0;
+ function draw(){svg.innerHTML='';const [X,Y]=plot(svg,{xmin:0.8,xmax:2.1,ymin:-2,ymax:16});curve(svg,X,Y,f,0.8,2.1);E('rect',{x:X(a),y:Y(16),width:X(b)-X(a),height:Y(-2)-Y(16),style:'fill:var(--curve2);opacity:.12'},svg);[a,b].forEach(x=>E('circle',{cx:X(x),cy:Y(f(x)),r:5,style:'fill:var(--curve2)'},svg));
+  out.innerHTML=`<div class="big">[${fx(a,5)}, ${fx(b,5)}]</div><div style="font-family:var(--fm);direction:ltr">f(a) = ${fx(f(a),4)} · f(b) = ${fx(f(b),4)}</div>${BI2(['Opposite signs, so by the IVT a root lies inside. Steps: '+n+'. The root is ≈ 1.1640.','الإشارتين مختلفين، فبنظرية القيمة الوسطى فيه جذر جوه. الخطوات: '+n+'. والجذر ≈ 1.1640.'])}`}
+ box.querySelector('[data-s]').onclick=()=>{const m=(a+b)/2;if(f(a)*f(m)<=0)b=m;else a=m;n++;draw()};box.querySelector('[data-r]').onclick=()=>{a=1;b=2;n=0;draw()};draw()};
+W.tangent=(box)=>{const {D,BI2}=K();const f=x=>x**3-3*x*x+1,fp=x=>3*x*x-6*x;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Secant → tangent on f(x) = x³ − 3x² + 1','من القاطع للمماس على <span dir="ltr">f(x) = x³ − 3x² + 1</span>'])}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>a = <b id="ta"></b><input id="ra" type="range" min="-1" max="3.5" step="0.1" value="3"></label><label>h = <b id="th"></b><input id="rh" type="range" min="0.01" max="1.5" step="0.01" value="1"></label></div><div class="grid2"><svg role="img" aria-label="Tangent"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>+box.querySelector('#'+i).value;
+ function upd(){const a=g('ra'),h=g('rh');box.querySelector('#ta').textContent=a;box.querySelector('#th').textContent=h;svg.innerHTML='';const [X,Y]=plot(svg,{xmin:-1.5,xmax:4.5,ymin:-5,ymax:12});curve(svg,X,Y,f,-1.5,4.5,{ylim:30});
+  const ms=(f(a+h)-f(a))/h,mt=fp(a);const L=(m,c)=>E('line',{'clip-path':`url(#${svg.dataset.clip})`,x1:X(-1.5),y1:Y(f(a)+m*(-1.5-a)),x2:X(4.5),y2:Y(f(a)+m*(4.5-a)),style:`stroke:${c};stroke-width:2`},svg);
+  L(ms,'var(--muted)');L(mt,'var(--curve2)');E('circle',{cx:X(a),cy:Y(f(a)),r:5,style:'fill:var(--curve2)'},svg);E('circle',{cx:X(a+h),cy:Y(f(a+h)),r:4,style:'fill:var(--muted)'},svg);
+  out.innerHTML=`<div class="big">secant: ${fx(ms,3)}</div><div class="big" style="color:var(--acc)">f′(${a}) = 3a² − 6a = ${fx(mt,3)}</div>${BI2(['Shrink h: the grey secant turns into the orange tangent. Where f′ = 0 (a = 0 and a = 2) the tangent is horizontal.','صغّر h: القاطع الرمادي بيتحول للمماس البرتقالي. وعند <span dir="ltr">f′ = 0</span> (يعني <span dir="ltr">a = 0</span> و <span dir="ltr">a = 2</span>) المماس أفقي.'])}`}
+ box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+W.extrema=(box)=>{const {D,BI2}=K();const f=x=>x**3-3*x*x+1;
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Closed interval method: f(x) = x³ − 3x² + 1','طريقة الفترة المغلقة: <span dir="ltr">f(x) = x³ − 3x² + 1</span>'])}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>a = <b id="ea"></b><input id="xa" type="range" min="-1.5" max="1.5" step="0.5" value="-0.5"></label><label>b = <b id="eb"></b><input id="xb" type="range" min="2.5" max="4" step="0.5" value="4"></label></div><div class="grid2"><svg role="img" aria-label="Extrema"></svg><div class="out" aria-live="polite"></div></div></div>`;
+ const svg=box.querySelector('svg'),out=box.querySelector('.out'),g=i=>+box.querySelector('#'+i).value;
+ function upd(){const a=g('xa'),b=g('xb');box.querySelector('#ea').textContent=a;box.querySelector('#eb').textContent=b;svg.innerHTML='';const [X,Y]=plot(svg,{xmin:-2,xmax:4.5,ymin:-12,ymax:18});curve(svg,X,Y,f,-2,4.5,{c:'var(--muted)',w:1.5,ylim:40});curve(svg,X,Y,f,a,b,{w:3});
+  const cand=[[a,'endpoint','طرف'],[0,'critical','حرجة'],[2,'critical','حرجة'],[b,'endpoint','طرف']].filter(c=>c[0]>=a&&c[0]<=b);const vals=cand.map(c=>f(c[0]));const mx=Math.max(...vals),mn=Math.min(...vals);
+  cand.forEach((c,i)=>E('circle',{cx:X(c[0]),cy:Y(vals[i]),r:6,style:`fill:${vals[i]===mx?'var(--curve2)':vals[i]===mn?'var(--curve)':'var(--muted)'}`},svg));
+  out.innerHTML=`<div style="font-family:var(--fm);direction:ltr">f′(x) = 3x² − 6x = 3x(x − 2) → x = 0, 2</div><div class="tw" style="margin-top:8px"><table class="t" style="min-width:0"><thead><tr><th>x</th><th>f(x)</th><th></th></tr></thead><tbody>${cand.map((c,i)=>`<tr><td class="mono">${c[0]}</td><td class="mono">${fx(vals[i],3)}</td><td>${D([c[1],c[2]])}${vals[i]===mx?' <span class="pill bad">max</span>':vals[i]===mn?' <span class="pill ok">min</span>':''}</td></tr>`).join('')}</tbody></table></div>`}
+ box.querySelectorAll('input').forEach(i=>i.oninput=upd);upd()};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>

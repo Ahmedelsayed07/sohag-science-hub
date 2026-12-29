@@ -1,0 +1,771 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anion Lab Scheme</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ===== Study-kit engine (shared by all subjects). Tokens come from the subject theme. ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.62;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+:root{--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--far:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+
+/* language visibility */
+html.lang-en .ar,html.lang-ar .en{display:none !important}
+.ar{font-family:var(--far);direction:rtl;text-align:right}
+html[dir="rtl"] body{font-family:var(--far)}
+html.lang-both .bi > .ar{color:var(--muted);margin-top:.35em}
+html.lang-both .dual > .ar{display:block;font-size:.84em;color:var(--muted);font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:9px}
+.brand{font:500 12px var(--fm);letter-spacing:.08em;color:var(--acc);white-space:nowrap}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--surface2)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:none;flex-wrap:wrap;gap:2px}
+.seg button{font:600 13px var(--fb);color:var(--muted);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+.seg button .ar{font-family:var(--far)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* hero */
+.hero{padding-block:44px 26px}
+.kicker{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.kicker .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+h1{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin:.25em 0 .25em;text-wrap:balance}
+h1 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.55}
+html.lang-both h1.dual .ar{font-size:.52em;color:var(--acc);margin-top:.25em}
+.lede{max-width:64ch;font-size:1.08rem;color:var(--muted);margin:0}
+.lede.ar{margin-left:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.map a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.map a:hover{border-color:var(--acc)}
+.map .n{font:500 12px var(--fm);color:var(--acc)}
+.map b{font-weight:600;line-height:1.3;display:block}
+.map b .ar{font-family:var(--far)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+.meta span b{color:var(--ink);font-weight:600}
+
+/* sections */
+section.sec{padding-block:42px;border-top:1px solid var(--line)}
+.num{font:500 13px var(--fm);color:var(--acc)}
+h2{font-family:var(--fd);font-weight:var(--fdw,800);font-size:clamp(1.75rem,4.4vw,2.6rem);line-height:1.08;margin:.15em 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h2 .ar{font-family:var(--fda);font-weight:var(--fdaw,800);letter-spacing:0;line-height:1.6}
+html.lang-both h2.dual .ar{font-size:.56em;color:var(--acc)}
+h3{font-family:var(--fd);font-weight:var(--fdw,800);font-size:1.3rem;line-height:1.2;margin:1.7em 0 .55em}
+h3 .ar{font-family:var(--fda);font-weight:var(--fdaw,800)}
+html.lang-both h3.dual .ar{font-size:.8em}
+.bi{max-width:72ch}
+.bi p{margin:0}
+.bi + .bi,.blk + .blk{margin-top:14px}
+.blk{margin-top:16px}
+p.ar,li.ar{text-align:right}
+html.lang-both .bi > p.ar,html.lang-ar .bi > p.ar{margin-left:auto}
+b,strong{font-weight:600}
+.term{font-weight:600;color:var(--acc)}
+sub,sup{font-size:.72em;line-height:0}
+
+/* lists */
+ul.ls{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:76ch}
+ul.ls li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+ul.ls li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--acc);margin-top:.68em;margin-inline-start:4px}
+ul.ls li > div{min-width:0}
+ul.ls .ar{display:block}
+html.lang-both ul.ls .ar{color:var(--muted);font-size:.95em}
+
+/* definition cards */
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.def{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.def h4{margin:0 0 .25em;font:600 1rem var(--fb);color:var(--acc)}
+.def h4 .ar{font-family:var(--far)}
+.def p{margin:0;font-size:.94rem}
+html.lang-both .def p.ar{color:var(--muted)}
+
+/* notes */
+.note{border-inline-start:3px solid var(--acc);background:var(--surface2);border-radius:0 10px 10px 0;padding:11px 14px;max-width:78ch}
+html[dir="rtl"] .note{border-radius:10px 0 0 10px}
+.note .lab{display:block;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.note .lab .ar{font-family:var(--far);letter-spacing:0;font-size:12px}
+.note.fix{border-color:var(--warn)} .note.fix .lab{color:var(--warn)}
+.note.tip{border-color:var(--acc2)} .note.tip .lab{color:var(--acc2)}
+.note p{margin:0}
+html.lang-both .note p.ar{color:var(--muted);margin-top:.3em}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;max-width:78ch}
+.formula .eq{font:500 1.2rem var(--fm);direction:ltr;unicode-bidi:isolate;color:var(--ink);min-width:0;max-width:100%;overflow-wrap:anywhere}
+.formula .eq i{font-family:"IBM Plex Serif",Georgia,serif;font-style:italic}
+.formula .what{flex:1;min-width:200px;font-size:.93rem;color:var(--muted)}
+.formula .what .ar{display:block}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+table.t th,table.t td{padding:9px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+table.t tr:last-child td{border-bottom:0}
+table.t thead th{background:var(--surface2);font-weight:600}
+table.t td.k{font-weight:600}
+table.t .ar{display:block}
+html.lang-both table.t .ar{color:var(--muted);font-size:.93em}
+table.t .mono{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;list-style:none;padding:0;margin:0}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.93rem;line-height:1.3}
+.flow .st .ar{display:block;font-family:var(--far)}
+html.lang-both .flow .st .ar{font-weight:500;color:var(--muted);font-size:.9em}
+.flow .arw{color:var(--acc);font-weight:700}
+html[dir="rtl"] .flow .arw{transform:scaleX(-1)}
+.flow li:last-child .arw{display:none}
+
+/* figure explorer */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ex-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ex-top .cap{font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ex-top .cap .ar{font-family:var(--far);letter-spacing:0;text-transform:none;font-size:13px}
+.ex-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ex-fig{padding:14px;border-inline-end:1px solid var(--line);min-width:0;display:flex;align-items:center;justify-content:center}
+.ex-fig svg{width:100%;height:auto;display:block;max-height:520px}
+.ex-fig [data-part]{cursor:pointer;transition:opacity .2s}
+.ex-fig svg.focus [data-part]:not(.on){opacity:.2}
+.badge circle{fill:var(--ink);stroke:var(--surface);stroke-width:1.5}
+.badge text{fill:var(--surface);font:600 11px var(--fb);text-anchor:middle;pointer-events:none}
+.badge{cursor:pointer}
+.ex-side{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:5px 11px 5px 6px;font:500 13px var(--fb);cursor:pointer;text-align:start;line-height:1.3}
+.chip .ar{font-family:var(--far)}
+html.lang-both .chip .ar{font-size:.85em;color:var(--muted)}
+.chip .n{font:500 11px var(--fm);color:var(--muted);min-width:1.2em;text-align:center}
+.chip .dot,.sw{width:11px;height:11px;border-radius:50%;flex:none;border:1px solid var(--line);display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.info{background:var(--surface2);border-radius:12px;padding:13px 15px;min-height:130px}
+.info h4{margin:0 0 .3em;font:700 1.1rem var(--fb)}
+.info h4 .ar{font-family:var(--far)}
+.info p{margin:.3em 0}
+.empty{color:var(--muted)}
+
+/* worked example */
+.exm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:82ch}
+.exm .eh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exm .tag{font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--onacc);padding:2px 8px;border-radius:6px}
+.exm .eh b{font-weight:600}
+.exm .q{margin:.5em 0 .3em}
+.exm ol{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.exm ol li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start}
+.exm ol li::before{content:counter(s);font:600 11px var(--fm);width:22px;height:22px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;margin-top:2px}
+.exm .m{font-family:var(--fm);direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--surface2);padding:1px 7px;border-radius:6px;font-size:.93em}
+.exm .ans{margin-top:10px;font-weight:600;border-top:1px dashed var(--line);padding-top:10px}
+.exm .ctr{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 14px var(--fb);border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn .ar{font-family:var(--far)}
+html.lang-both .btn .ar{display:none}
+html.lang-both .exm .ar{display:block}
+html.lang-both .exm .ar:not(.m){color:var(--muted)}
+
+/* widgets */
+.wd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.wd .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wd .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wd svg{width:100%;height:auto;display:block}
+.wd .out{background:var(--surface2);border-radius:10px;padding:11px 13px;font-size:.95rem}
+.wd .out .big{font:600 1.25rem var(--fm);direction:ltr;unicode-bidi:isolate}
+.wd label{font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.wd input[type=range]{width:100%;accent-color:var(--acc)}
+.wd input[type=number],.wd select{font:500 15px var(--fm);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.wd .h{font:700 1.05rem var(--fb);margin:0}
+.wd .h .ar{font-family:var(--far)}
+.pill{display:inline-block;font:600 12px var(--fb);padding:3px 9px;border-radius:999px}
+.pill.ok{background:color-mix(in srgb, var(--ok) 16%, transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb, var(--bad) 14%, transparent);color:var(--bad)}
+.pill.mid{background:color-mix(in srgb, var(--acc2) 16%, transparent);color:var(--acc2)}
+.tx{fill:var(--muted);font:500 11px var(--fm)}
+.txi{fill:var(--ink);font:600 12px var(--fb)}
+.gridl{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+
+/* quiz */
+.score{font:500 13px var(--fm);color:var(--muted)}
+.score b{color:var(--ink);font-size:1.4em;font-family:var(--fd)}
+.qs{display:grid;gap:12px;margin-top:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q .qn{font:500 12px var(--fm);color:var(--acc);margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px 12px;text-align:start;font:500 .93rem var(--fb);cursor:pointer;line-height:1.35}
+.opt .ar{font-family:var(--far)}
+html.lang-both .opt .ar{display:block;color:var(--muted);font-size:.92em}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb, var(--ok) 14%, var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 12%, var(--surface))}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.92rem;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.tf{display:inline-block;font:600 11px var(--fm);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-inline-start:6px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;color:var(--muted);font-size:.88rem}
+footer .ar{display:block}
+
+@media (max-width:760px){
+  .ex-body,.wd .grid2{grid-template-columns:1fr}
+  .ex-fig{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .hero{padding-block:26px 18px}
+  .brand{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* ===================== PRINT MODE ===================== */
+html.print{font-size:9.3pt}
+html.print body{padding:0;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html.print .bar,html.print .noprint,html.print .ctr,html.print .ex-top .seg,html.print .map,html.print .score,html.print .lede-hint{display:none !important}
+html.print .wrap{max-width:none}
+html.print .hero{padding:0}
+html.print h1{font-size:40pt}
+html.print section.sec{break-before:page;padding:0;border:0}
+html.print h2{font-size:21pt;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:2px solid var(--ink);padding-bottom:2mm;margin-bottom:4mm}
+html.print h2.dual .ar{font-size:14pt !important;color:var(--acc)}
+html.print h3{font-size:12.5pt;margin:5mm 0 2.2mm;display:flex;justify-content:space-between;gap:5mm;align-items:baseline;break-after:avoid}
+html.print h3.dual .ar{font-size:10.5pt !important;color:var(--ink) !important}
+html.print .bi{display:grid;grid-template-columns:1fr 1fr;gap:7mm;max-width:none}
+html.print .bi > .ar{color:var(--ink) !important;margin:0}
+html.print .blk,html.print .bi + .bi,html.print .blk + .blk{margin-top:3mm}
+html.print ul.ls{max-width:none;gap:1.6mm}
+html.print ul.ls li > div{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print ul.ls .ar{color:var(--ink) !important;font-size:1em !important}
+html.print .defs{grid-template-columns:1fr 1fr;gap:2.5mm}
+html.print .def{padding:2.5mm 3mm;break-inside:avoid;border-radius:2mm}
+html.print .def p{font-size:8.8pt}
+html.print .note{max-width:none;break-inside:avoid;padding:2.4mm 3.5mm}
+html.print .note .bi2{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+html.print .note p.ar{color:var(--ink) !important;margin:0}
+html.print .formula{max-width:none;break-inside:avoid;padding:2.5mm 4mm}
+html.print .formula .eq{font-size:12pt}
+html.print .formula .what{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+html.print .tw{overflow:visible;border-radius:2mm}
+html.print table.t tr{break-inside:avoid}
+html.print table.t thead{display:table-header-group}
+html.print table.t{min-width:0;font-size:8.6pt}
+html.print table.t th,html.print table.t td{padding:1.5mm 2.2mm}
+html.print table.t .ar{color:var(--muted) !important}
+html.print .flow .st{padding:1.5mm 2.5mm;font-size:8.6pt}
+html.print .ex{border-radius:2mm;break-inside:auto;border:0}
+html.print .ex-top{border:0;padding:0 0 1mm}
+html.print .ex-body{display:block}
+html.print .ex-fig{border:0;padding:0}
+html.print .ex-fig svg{max-height:112mm;break-inside:avoid}
+html.print .ex-side{display:none}
+html.print table.leg{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:1.5mm}
+html.print table.leg td{border-top:1px solid var(--line);padding:1mm 1.6mm;vertical-align:top}
+html.print table.leg tr{break-inside:avoid}
+html.print table.leg td.k{width:8mm}
+html.print table.leg td.en{width:50%}
+html.print .kb{display:inline-flex;width:5mm;height:5mm;border-radius:50%;background:var(--ink);color:#fff;font:600 7.2pt var(--fb);align-items:center;justify-content:center}
+html.print .exm{max-width:none;break-inside:avoid;padding:3mm 4mm;border-radius:2mm}
+html.print .exm .bi2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+html.print .exm .ar{color:var(--ink) !important}
+html.print .exm ol{gap:1.5mm}
+html.print .wd{break-inside:avoid;padding:3mm;border-radius:2mm}
+html.print .wd .grid2{grid-template-columns:1fr 1fr}
+html.print .wd svg{max-height:85mm}
+html.print .q{break-inside:avoid;padding:1.8mm 0;border:0;border-top:1px solid var(--line);border-radius:0;font-size:8.7pt}
+html.print .qs{gap:0;margin-top:2mm}
+html.print .q .qt{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:0}
+html.print .q .qt .ar{display:block}
+html.print .opts{grid-template-columns:1fr 1fr;gap:.8mm 7mm;margin-top:1.2mm}
+html.print .opt{border:0;background:none;padding:0;font-size:8.6pt;display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+html.print .opt .ar{display:block !important;color:var(--ink) !important;font-size:1em !important}
+html.print .ans{columns:2;column-gap:7mm;font-size:8.6pt}
+html.print .ans div{break-inside:avoid;padding:1.6mm 0;border-top:1px solid var(--line)}
+html.print .ans .ar{display:block;margin-top:.5mm}
+html.print footer{border:0;padding:6mm 0 0}
+html.print .pbreak{break-before:page}
+.printonly{display:none}
+html.print .printonly{display:block}
+html.print .toc{border-top:1px solid var(--line);margin-top:8mm}
+html.print .toc div{display:grid;grid-template-columns:12mm 1fr 1fr;padding:1.7mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+html.print .toc .n{font:500 9pt var(--fm);color:var(--acc)}
+html.print .toc .en{font:var(--fdw,800) 11pt var(--fd)}
+html.print .toc .ar{font-family:var(--far);font-weight:600}
+html.print .lede-b{font-size:10.5pt;margin-top:2mm}
+html.print .lede-b p{color:var(--muted) !important}
+html.print .hero .meta{margin-top:5mm;font-size:8.6pt}
+html.print .hero .note{margin-top:8mm}
+html.print .intro{margin-bottom:2mm}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+ html.lang-both span.en + span.ar{margin-left:.55em;unicode-bidi:isolate}
+html.lang-both .map b .ar,html.lang-both .def h4 .ar,html.lang-both .info h4 .ar,html.lang-both .kicker .ar,html.lang-both .chip .ar,html.lang-both .wd .h .ar,html.lang-both .exm .eh b .ar,html.lang-both .opt .ar,html.lang-both .def p .ar{display:block;margin-left:0}
+html.lang-both .bar .nav .ar{display:none}
+html.lang-both .meta{flex-direction:column;gap:6px}
+html.lang-both .meta .ar{color:var(--muted)}
+html.lang-both .def h4 .ar,html.lang-both .info h4 .ar{color:var(--muted);font-weight:600}
+.seg{max-width:100%}
+.wd .seg button,.ex-top .seg button{white-space:normal;text-align:center}
+.bar .seg{flex-wrap:nowrap}
+
+/* Qualitative Analysis — a lab-manual page: slab serif, bench-grey ground, and the real colours of the precipitates you will see. */
+:root{
+ --bg:#f2f4f3; --surface:#ffffff; --surface2:#e7ebe9; --ink:#17201c; --muted:#56635d; --line:#d2dad6;
+ --acc:#0b6e69; --acc2:#b26b00; --warn:#b4530a; --ok:#1b7a45; --bad:#bf2a2a; --onacc:#ffffff;
+ --fd:"Bitter",Georgia,"Times New Roman",serif; --fdw:800; --fda:"Noto Naskh Arabic","Amiri",serif; --fdaw:700;
+ --p-white:#f7f7f2; --p-pale:#f4ea9e; --p-yellow:#f2c81f; --p-black:#1d1d1d; --p-grey:#8a8f8c; --p-blue:#2457c5; --p-brown:#5b3517; --p-orange:#e3842b; --p-sol:#dcecf2; --glass:#9fb3ad;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#0f1412; --surface:#161d1a; --surface2:#1e2723; --ink:#e6eeea; --muted:#9cada6; --line:#2a3631;
+ --acc:#3cc2b9; --acc2:#f0a43a; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7a; --onacc:#0f1412;
+ --p-sol:#1f3640; --glass:#5d6f69; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0f1412; --surface:#161d1a; --surface2:#1e2723; --ink:#e6eeea; --muted:#9cada6; --line:#2a3631;
+ --acc:#3cc2b9; --acc2:#f0a43a; --warn:#f2a14a; --ok:#4fd18b; --bad:#ff7a7a; --onacc:#0f1412;
+ --p-sol:#1f3640; --glass:#5d6f69; color-scheme:dark}
+.ppt{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line);vertical-align:-1px;margin-inline-end:5px}
+.chem{font-family:var(--fm);direction:ltr;unicode-bidi:isolate}
+
+/* ===== Site skin: hardware-panel look (warm grey ground, screwed panels, orange switch) ===== */
+:root{
+ --bg:#e4e2dd; --surface:#f3f2ee; --surface2:#e9e7e2; --ink:#141414; --muted:#5f6064; --line:#d4d1ca;
+ --acc:#c84300; --acc2:#3d6fb6; --warn:#b4530a; --ok:#1d7a4c; --bad:#b3261e; --onacc:#141414;
+ --orange:#ff5f05; --orange-ink:#141414; --tab:#616266; --tab-ink:#f3f2ee; --screw:#e9e7e2; --screw-ring:#c9c6bf; --shadow:0 1px 0 rgb(255 255 255/.7) inset,0 1px 2px rgb(0 0 0/.06);
+ --fd:"Archivo","Arial Black",system-ui,sans-serif; --fdw:800; --fda:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif; --fdaw:800;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#121212; --surface:#1c1c1c; --surface2:#252525; --ink:#f0eee9; --muted:#a2a19c; --line:#323232;
+ --acc:#ff7a2e; --acc2:#7fa8e6; --warn:#f2a14a; --ok:#5fd08e; --bad:#ff8a80; --onacc:#121212;
+ --orange:#ff5f05; --orange-ink:#121212; --tab:#3a3a3c; --tab-ink:#f0eee9; --screw:#252525; --screw-ring:#3a3a3a; --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 1px 2px rgb(0 0 0/.4); color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
+body{background:var(--bg) var(--noise);padding-block:0 0}
+.dk{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dk{display:block !important}:root:not([data-theme="light"]) .lt{display:none !important}}
+:root[data-theme="dark"] .dk{display:block !important}:root[data-theme="dark"] .lt{display:none !important}
+
+/* panels with corner screws */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.screws{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);
+  background-repeat:no-repeat}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;padding-top:12px;margin-inline:auto;max-width:1180px}
+.tb{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:0 12px 0 12px;min-height:54px;overflow:hidden}
+.me{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding-inline-end:18px;flex:none}
+.me .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--orange)}
+.me .av img{width:40px;height:auto;margin-top:6px}
+.me b{font:800 17px/1 var(--fd);letter-spacing:-.02em}
+.tabs{display:flex;align-self:stretch;flex:none}
+.tabs a,.tabs span{display:flex;align-items:center;padding:0 22px;font:800 13px/1 var(--fd);font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--tab);color:var(--tab-ink);white-space:nowrap}
+.tabs .on{background:var(--orange);color:var(--orange-ink)}
+.tabs a:hover{filter:brightness(1.1)}
+.sp{flex:1;min-width:8px}
+.tb .seg{margin-inline-end:12px}
+.switch{flex:none;width:52px;height:28px;border-radius:999px;border:0;background:var(--orange);position:relative;cursor:pointer;box-shadow:inset 0 2px 3px rgb(0 0 0/.25)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#ff7a2e;box-shadow:0 1px 3px rgb(0 0 0/.35),inset 0 1px 0 rgb(255 255 255/.35);transition:transform .2s}
+.switch.on i{transform:translateX(24px);background:#ffb37f}
+.switch:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb2{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:4px 8px}
+.tb2 .nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tb2 .nav::-webkit-scrollbar{display:none}
+.tb2 .nav a{font-size:13px}
+.bar{display:none}
+
+/* hero and sections as screwed panels */
+main.wrap{max-width:1180px}
+.hero{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:44px clamp(18px,4vw,48px) 34px}
+.hero,.sec{background-image:
+  radial-gradient(circle at 18px 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) 18px,var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at 18px calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px),
+  radial-gradient(circle at calc(100% - 18px) calc(100% - 18px),var(--screw) 0 5.5px,var(--screw-ring) 6px 7.5px,transparent 8px);background-repeat:no-repeat}
+section.sec{margin-top:18px;background-color:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:40px clamp(18px,4vw,48px)}
+.num{display:inline-block;font:800 13px/1 var(--fd);font-stretch:125%;background:var(--ink);color:var(--surface);padding:6px 9px;border-radius:4px;letter-spacing:.06em}
+h1,h2{font-stretch:112%;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,6.4vw,4.6rem)}
+.kicker{color:var(--muted)}
+.map a{background:var(--surface2)}
+.map a:hover{border-color:var(--orange)}
+.ex,.wd,.exm,.def,.tw,.q,.formula{background:var(--surface2)}
+.info,.wd .out,.note{background:var(--surface)}
+.btn{background:var(--orange);border-color:var(--orange);color:var(--orange-ink);font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.exm .tag{background:var(--orange);color:var(--orange-ink)}
+.opt{background:var(--surface)}
+.pill.mid{color:var(--acc)}
+:focus-visible{outline-color:var(--orange)}
+
+/* footer + brand motion */
+.foot{padding-block:18px 40px;border:0;color:var(--muted)}
+.foot .wrap{max-width:1180px}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:32px 40px}
+.sigwrap img{width:100%;max-width:340px;height:auto}
+.foot-txt p{margin:.2em 0}
+.foot-txt .who{color:var(--ink);font-weight:600}
+.foot-txt .src{font-size:.85rem}
+.foot-txt .cp{font:500 11px var(--fm);letter-spacing:.06em}
+.stampwrap img{width:100%;max-width:240px;height:auto;margin-inline-start:auto}
+.foot-in.play .sig{animation:sigdraw 2.4s cubic-bezier(.45,.05,.3,1) both}
+.foot-in.play .stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) 1.9s both}
+@keyframes sigdraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes stamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0;filter:blur(2px)}60%{opacity:1;filter:none}100%{transform:none;opacity:1}}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr;text-align:center;padding:30px 22px}.sigwrap img,.stampwrap img{margin-inline:auto}}
+@media (max-width:640px){
+ .me b{display:none}.me{padding-inline-end:10px}
+ .tabs a,.tabs span{padding:0 12px;font-size:11px;letter-spacing:.04em}
+ .tb{padding:0 8px}
+ .tb .seg button{padding:5px 7px;font-size:12px}
+ .tb .seg{margin-inline-end:8px}
+}
+@media (max-width:420px){.tabs span{max-width:110px;overflow:hidden;text-overflow:ellipsis}.tb .seg button[data-lang="both"]{display:none}}
+@media (prefers-reduced-motion: reduce){.foot-in .sig,.foot-in .stamp{animation:none !important}}
+html.lang-both .tb2 .nav .ar{display:none}
+.wd > *,.wd .grid2 > *{min-width:0}
+html.lang-both .exm .btn .ar,html.lang-both .exm .tag .ar{display:none}
+.srch-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px var(--fb);cursor:pointer;margin-inline-end:8px}
+.srch-btn kbd{font:500 11px var(--fm);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+html.lang-both .srch-btn .ar{display:none}
+@media (max-width:640px){.srch-btn span,.srch-btn kbd{display:none}.srch-btn{padding:8px}}
+.srch{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.srch-in{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--fb)}
+.srch-x{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:6px;font:500 11px var(--fm);padding:3px 7px;cursor:pointer}
+.srch-res{overflow:auto;padding:6px}
+.srch-h{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+html.lang-both .srch-h .ar,html.lang-both .srch-p .ar{display:none}
+.srch-r{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.srch-r:hover,.srch-r:focus{background:var(--surface2);outline:0}
+.srch-p{display:block;font:600 12px var(--fm);color:var(--acc);margin-bottom:3px}
+.srch-t{display:block;font-size:.93rem;line-height:1.55;color:var(--muted);unicode-bidi:plaintext}
+.srch-t mark,mark.hit{background:var(--orange);color:#111;border-radius:3px;padding:0 2px}
+mark.hit{animation:hitfade 3s ease 1s forwards}
+@keyframes hitfade{to{background:transparent;color:inherit}}
+/* titles: English and Arabic on two separate lines */
+html.lang-both :is(b,strong,h3,h4,h5,th,.big,.srch-p) > .en{display:block}
+html.lang-both :is(b,strong,h3,h4,h5,th,.big) > .ar{display:block;margin-left:0;margin-top:.12em;font-weight:600;color:var(--muted)}
+html.lang-both .big > .ar{font-size:.8em}
+html.lang-both td > span.en + span.ar{display:block;margin-left:0;margin-top:.15em;color:var(--muted)}
+</style></head><body><div id="app"></div>
+<script>window.SITE_BASE='../';</script>
+<script>/* ===== Shared site chrome: header, theme switch, footer with animated brand ===== */
+(function(){
+const B=window.SITE_BASE||'';
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const root=document.documentElement;
+/* theme: explicit choice wins; otherwise follow the system */
+function effective(){const t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')root.setAttribute('data-theme',t)}catch(e){}
+/* ===== search across every subject ===== */
+const NORM=t=>String(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const ESC=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let IDX=null,LOADING=null;
+function load(){if(IDX)return Promise.resolve(IDX);if(!LOADING)LOADING=fetch(B+'search.json').then(r=>r.json()).then(d=>{d.forEach(e=>{e.n=NORM(e.x);e.nt=NORM(e.s.join(' ')+' '+e.p.join(' '))});IDX=d;return d});return LOADING}
+function snip(x,q){const parts=x.split(' ¦ ');let best=parts[0];const isAr=root.classList.contains('lang-ar');if(isAr&&parts[1])best=parts[1];
+  for(const p of (isAr?[parts[1],parts[0]]:parts))if(p&&NORM(p).includes(q[0])){best=p;break}
+  const n=NORM(best),i=Math.max(0,n.indexOf(q[0]));const st=Math.max(0,i-60),en=Math.min(best.length,i+140);let t=(st?'… ':'')+best.slice(st,en)+(en<best.length?' …':'');t=ESC(t);
+  q.forEach(w=>{if(w.length<2)return;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>'<mark>'+m+'</mark>')});return t}
+function SEARCH(){
+  const btn=document.getElementById('srchBtn');if(!btn)return;
+  const ov=document.createElement('div');ov.className='srch';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Search');
+  ov.innerHTML=`<div class="srch-box"><div class="srch-in"><input type="search" placeholder="Search every subject · ابحث في كل المواد" aria-label="Search" autocomplete="off"><button type="button" class="srch-x" aria-label="Close">esc</button></div><div class="srch-res" aria-live="polite"></div></div>`;
+  document.body.appendChild(ov);const inp=ov.querySelector('input'),res=ov.querySelector('.srch-res');
+  const hint=()=>{res.innerHTML=`<p class="srch-h">${D(['Try: mitosis, xylem, limit, isotope, nitrate, vector, collenchyma…','جرّب: الانقسام، الخشب، النهاية، النظائر، النترات، المتجه، الكولنشيمي…'])}</p>`};
+  function open(){ov.hidden=false;document.body.style.overflow='hidden';inp.focus();inp.select();if(!inp.value)hint();load().catch(()=>{res.innerHTML=`<p class="srch-h">${D(['Search is unavailable offline.','البحث مش متاح من غير نت.'])}</p>`})}
+  function close(){ov.hidden=true;document.body.style.overflow=''}
+  let tm;function run(){const v=inp.value.trim();if(!v)return hint();const q=NORM(v).split(/\s+/).filter(Boolean);
+   load().then(d=>{const hits=[];for(const e of d){if(!q.every(w=>e.n.includes(w)||e.nt.includes(w)))continue;let sc=0;q.forEach(w=>{if(e.nt.includes(w))sc+=5;sc+=Math.min(5,e.n.split(w).length-1)});hits.push([sc,e])}
+    hits.sort((a,b)=>b[0]-a[0]);
+    if(!hits.length){res.innerHTML=`<p class="srch-h">${D(['Nothing found. Try one word, or the other language.','مفيش نتايج. جرّب كلمة واحدة، أو اللغة التانية.'])}</p>`;return}
+    res.innerHTML=`<p class="srch-h">${D([hits.length+' results',hits.length+' نتيجة'])}</p>`+hits.slice(0,40).map(([,e])=>`<a class="srch-r" href="${B}s/${e.f}#${e.a}" data-q="${ESC(v)}"><span class="srch-p">${D(e.p)} <b>›</b> ${D(e.s)}</span><span class="srch-t">${snip(e.x,q)}</span></a>`).join('');
+    res.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{sessionStorage.setItem('site-q',a.dataset.q)}catch(e){}close()})})}
+  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,120)};
+  inp.onkeydown=e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a)a.click()}};
+  btn.onclick=open;ov.querySelector('.srch-x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close();else if((e.key==='/'&&!/input|textarea|select/i.test(document.activeElement.tagName))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();open()}});
+  /* arriving from a result: mark the first match in that section */
+  let q0=null;try{q0=sessionStorage.getItem('site-q');sessionStorage.removeItem('site-q')}catch(e){}
+  if(q0&&location.hash)setTimeout(()=>{const sec=document.getElementById(location.hash.slice(1));if(!sec)return;const w=NORM(q0.split(/\s+/)[0]);
+   const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){const el=n.parentElement;if(!el||el.offsetParent===null)continue;const i=NORM(n.nodeValue).indexOf(w);if(i<0)continue;
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,Math.min(n.nodeValue.length,i+q0.split(/\s+/)[0].length));const m=document.createElement('mark');m.className='hit';try{r.surroundContents(m)}catch(e){break}m.scrollIntoView({block:'center'});break}},300);
+}
+window.SITE={
+ base:B,
+ header(o={}){
+  const sec=o.sections?`<nav class="nav" aria-label="Sections">${o.sections.map(s=>`<a href="#${s[0]}">${D(s[1])}</a>`).join('')}</nav>`:'';
+  return `<div class="topbar"><div class="tb">
+   <a class="me" href="${B}index.html" aria-label="Home"><span class="av"><img class="lt" src="${B}assets/emblem.png" alt=""><img class="dk" src="${B}assets/emblem-light.png" alt=""></span><b>@corporatehacks</b></a>
+   <nav class="tabs" aria-label="Site"><a href="${B}index.html" class="${o.tab||o.exams?'':'on'}">${o.tab||o.exams?'HOME':'SUBJECTS'}</a>${o.exams?'<span class="on">EXAMS</span>':`<a href="${B}exams.html">EXAMS</a>`}${o.tab?`<span class="on">${o.tab}</span>`:''}</nav>
+   <span class="sp"></span>
+   <button type="button" class="srch-btn" id="srchBtn" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="en">Search</span><span class="ar">بحث</span><kbd>/</kbd></button>
+   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar"><span style="font-family:var(--far)">عربي</span></button><button type="button" data-lang="both">EN+<span style="font-family:var(--far)">ع</span></button></div>
+   <button type="button" class="switch" id="themeSw" role="switch" aria-label="Dark mode"><i></i></button>
+  </div>${sec?`<div class="tb2">${sec}</div>`:''}</div>`;
+ },
+ footer(note){
+  return `<footer class="foot"><div class="wrap"><div class="panel screws foot-in">
+   <div class="sigwrap"><img class="sig lt" src="${B}assets/signature.png" alt="Ahmed Elsayed signature"><img class="sig dk" src="${B}assets/signature-light.png" alt="Ahmed Elsayed signature"></div>
+   <div class="foot-txt"><p class="who">${D(['Built by Dr. Ahmed Elsayed · Corporate Hacks Academy','من إعداد د. أحمد السيد · أكاديمية Corporate Hacks'])}</p>
+   ${note?`<p class="src"><span class="en">${note[0]}</span><span class="ar">${note[1]}</span></p>`:''}
+   <p class="cp">© 2026 Corporate Hacks Academy · all rights reserved</p></div>
+   <div class="stampwrap"><img class="stamp lt" src="${B}assets/logo.png" alt="Corporate Hacks Academy"><img class="stamp dk" src="${B}assets/logo-light.png" alt="Corporate Hacks Academy"></div>
+  </div></div></footer>`;
+ },
+ wire(){
+  SEARCH();
+  const sw=document.getElementById('themeSw');
+  const upd=()=>{const d=effective()==='dark';if(sw){sw.setAttribute('aria-checked',d);sw.classList.toggle('on',d)}};
+  if(sw)sw.onclick=()=>{const n=effective()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('site-theme',n)}catch(e){}upd()};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);upd();
+  /* play the brand motion when the footer scrolls into view (it is fully visible without it) */
+  const f=document.querySelector('.foot-in');
+  if(f&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){f.classList.remove('play');void f.offsetWidth;f.classList.add('play');io.disconnect()}})},{threshold:.4});io.observe(f)}
+ }
+};
+})();
+</script>
+<script>const F=s=>'<span class="chem">'+s.replace(/([A-Za-z\)\]])(\d+)/g,'$1<sub>$2</sub>').replace(/\^(\d*)([+\-−])/g,(m,d,sg)=>'<sup>'+d+(sg==='+'?'+':'−')+'</sup>').replace(/->/g,'→')+'</span>';
+const R=(a,b,c,d)=>[[a,b],c,d];
+window.COURSE={
+id:'anl',code:'CHEM LAB · Anions',
+kicker:['Chemistry lab · Experimental part · A. Qualitative analysis of anions','عملي الكيمياء · الجزء العملي · أ. التحليل الوصفي للأنيونات'],
+title:['Find the Anion','اكشف عن الأنيون'],
+lede:['Every unknown salt in the lab is tested in the same order: dilute HCl, then concentrated H₂SO₄, then BaCl₂ and AgNO₃. The first reagent that reacts tells you the group; a confirmatory test names the anion.','كل ملح مجهول في المعمل بيتكشف بنفس الترتيب: HCl مخفف، وبعدين H₂SO₄ مركز، وبعدين BaCl₂ و AgNO₃. أول كاشف يتفاعل بيقولك المجموعة؛ والكشف التأكيدي بيسمّي الأنيون.'],
+meta:[['<b>3</b> groups, <b>13</b> anions','<b>3</b> مجموعات، <b>13</b> أنيون'],['<b>1</b> step-by-step identifier','<b>1</b> أداة كشف خطوة بخطوة'],['<b>14</b> quiz questions','<b>14</b> سؤال']],
+footer:['Based on the Experimental part notes, section A: Qualitative analysis of anions (dilute HCl, concentrated H₂SO₄ and miscellaneous groups).','مبني على مذكرة الجزء العملي، القسم أ: التحليل الوصفي للأنيونات (مجموعة HCl المخفف، ومجموعة H₂SO₄ المركز، والمجموعة العامة).'],
+sections:[
+{id:'scheme',num:'01',short:['The scheme','الخطة'],title:['The scheme and the identifier','الخطة وأداة الكشف'],
+ intro:['Use a small pea-size amount of the <b>solid</b> salt for the group tests, and a solution of the salt for the confirmatory tests.','استخدم كمية صغيرة قد حبة البسلة من الملح <b>الصلب</b> في كشف المجموعة، ومحلول الملح في الكشوف التأكيدية.'],
+ blocks:[
+  {t:'flow',steps:[['Solid + dil. HCl: gas? → HCl group','صلب + HCl مخفف: غاز؟ ← مجموعة HCl'],['No: solid + conc. H₂SO₄ → H₂SO₄ group','لأ: صلب + H₂SO₄ مركز ← مجموعة H₂SO₄'],['No: solution + BaCl₂ / AgNO₃ → miscellaneous group','لأ: محلول + BaCl₂ / AgNO₃ ← المجموعة العامة']]},
+  {t:'widget',w:'id'},
+  {t:'note',kind:'remember',x:['Safety: conc. H₂SO₄ burns. Wear goggles, fan gases toward your nose, never look into or point the tube at anyone, and heat gently.','الأمان: H₂SO₄ المركز بيحرق. البس النضارة، وقرّب الغاز لمناخيرك بإيدك، وماتبصش جوه الأنبوبة ولا توجهها لحد، وسخّن بهدوء.']}
+ ]},
+{id:'hcl',num:'02',short:['Dil. HCl group','مجموعة HCl'],title:['A. Dilute HCl group','أ. مجموعة HCl المخفف'],
+ intro:['These anions give a characteristic gas with dilute HCl.','الأنيونات دي بتطلّع غاز مميز مع HCl المخفف.'],
+ blocks:[
+  {t:'table',head:[['Anion','الأنيون'],['Solid + dil. HCl','الصلب + HCl مخفف'],['Key confirmatory tests (solution)','أهم الكشوف التأكيدية (المحلول)']],rows:[
+   R('Carbonate '+F('CO3^2-'),'الكربونات '+F('CO3^2-'),['Effervescence; colourless, odourless '+F('CO2'),'فوران؛ '+F('CO2')+' عديم اللون والرائحة'],['MgSO₄: white ppt <b>in the cold</b>. BaCl₂: white ppt, soluble in HCl. AgNO₃: white Ag₂CO₃ → brown Ag₂O on heating. Phenolphthalein: red (basic).','MgSO₄: راسب أبيض <b>على البارد</b>. BaCl₂: راسب أبيض يذوب في HCl. AgNO₃: Ag₂CO₃ أبيض ← Ag₂O بني بالتسخين. الفينولفثالين: أحمر (قاعدي).']),
+   R('Bicarbonate '+F('HCO3-'),'البيكربونات '+F('HCO3-'),['Effervescence; '+F('CO2'),'فوران؛ '+F('CO2')],['MgSO₄: <b>no ppt in the cold</b> (Mg(HCO₃)₂ soluble); white MgCO₃ on boiling.','MgSO₄: <b>مفيش راسب على البارد</b> (Mg(HCO₃)₂ ذائب)؛ و MgCO₃ أبيض بالغليان.']),
+   R('Thiosulphate '+F('S2O3^2-'),'الثيوكبريتات '+F('S2O3^2-'),[F('SO2')+' (pungent; turns acidified dichromate paper green) + <b>yellow S ppt</b>',F('SO2')+' (نفاذ؛ بيخضّر ورقة الدايكرومات المحمضة) + <b>راسب كبريت أصفر</b>'],['Pb acetate: white → black PbS on boiling. I₂: colour disappears. AgNO₃: white → yellow → brown → black Ag₂S. FeCl₃ (1 drop): dark violet that fades.','أسيتات الرصاص: أبيض ← PbS أسود بالغليان. اليود: اللون بيختفي. AgNO₃: أبيض ← أصفر ← بني ← Ag₂S أسود. FeCl₃ (نقطة): بنفسجي غامق وبيختفي.']),
+   R('Nitrite '+F('NO2-'),'النيتريت '+F('NO2-'),['Brown fumes of '+F('NO2'),'أبخرة بنية من '+F('NO2')],['KI + dil. H₂SO₄: brown I₂, blue with starch. Acidified KMnO₄: decolourised. AgNO₃ (conc.): pale yellow. Brown ring with FeSO₄ + <b>dil.</b> H₂SO₄.','KI + H₂SO₄ مخفف: I₂ بني، وأزرق مع النشا. KMnO₄ المحمض: بيزول لونه. AgNO₃ (مركز): أصفر باهت. الحلقة البنية مع FeSO₄ + H₂SO₄ <b>مخفف</b>.']),
+   R('Sulphide '+F('S^2-'),'الكبريتيد '+F('S^2-'),[F('H2S')+': rotten-egg smell; blackens lead acetate paper',F('H2S')+': ريحة البيض الممشش؛ بيسوّد ورقة أسيتات الرصاص'],['Pb acetate: black PbS. AgNO₃: black Ag₂S. CdSO₄: yellow CdS. Sodium nitroprusside: purple.','أسيتات الرصاص: PbS أسود. AgNO₃: Ag₂S أسود. CdSO₄: CdS أصفر. نيتروبروسيد الصوديوم: بنفسجي.']),
+   R('Sulphite '+F('SO3^2-'),'الكبريتيت '+F('SO3^2-'),[F('SO2')+' (pungent; dichromate paper green), <b>no</b> S ppt',F('SO2')+' (نفاذ؛ الدايكرومات بتخضر)، <b>من غير</b> راسب كبريت'],['Pb acetate: white, soluble in HNO₃ (not after boiling). I₂ and KMnO₄: decolourised. BaCl₂: white, soluble in HCl; after H₂O₂ → BaSO₄ insoluble in HCl. AgNO₃: white → brown (Ag) on boiling.','أسيتات الرصاص: أبيض يذوب في HNO₃ (لكن مش بعد الغليان). اليود و KMnO₄: بيزول لونهم. BaCl₂: أبيض يذوب في HCl؛ وبعد H₂O₂ ← BaSO₄ مايدوبش في HCl. AgNO₃: أبيض ← بني (فضة) بالغليان.'])]},
+  {t:'note',kind:'key',x:['SO₂ from both sulphite and thiosulphate; only <b>thiosulphate</b> also deposits yellow sulphur. CO₂ from both carbonate and bicarbonate; MgSO₄ <b>in the cold</b> separates them.','SO₂ بيطلع من الكبريتيت والثيوكبريتات؛ لكن <b>الثيوكبريتات</b> بس هي اللي بتدّي كبريت أصفر كمان. و CO₂ بيطلع من الكربونات والبيكربونات؛ و MgSO₄ <b>على البارد</b> بيفرق بينهم.']}
+ ]},
+{id:'h2so4',num:'03',short:['Conc. H₂SO₄ group','مجموعة H₂SO₄'],title:['B. Concentrated H₂SO₄ group','ب. مجموعة H₂SO₄ المركز'],
+ intro:['No reaction with dil. HCl, but a gas with conc. H₂SO₄ (cold for halides, hot for nitrate).','مفيش تفاعل مع HCl المخفف، لكن بيطلع غاز مع H₂SO₄ المركز (على البارد للهاليدات، وبالتسخين للنترات).'],
+ blocks:[
+  {t:'table',head:[['Anion','الأنيون'],['Solid + conc. H₂SO₄','الصلب + H₂SO₄ مركز'],['AgNO₃','AgNO₃'],['Other tests','كشوف تانية']],rows:[
+   [['Chloride '+F('Cl-'),'الكلوريد '+F('Cl-')],['Colourless HCl; white fumes with an NH₄OH rod','HCl عديم اللون؛ أبخرة بيضاء مع ساق عليها NH₄OH'],['<b>White</b> AgCl: soluble in NH₄OH, not HNO₃; violet in sunlight','AgCl <b>أبيض</b>: يذوب في NH₄OH مش HNO₃؛ وبيبنفسج في الشمس'],['Pb acetate: white PbCl₂, dissolves in hot water. MnO₂ + H₂SO₄: greenish-yellow Cl₂ (starch-KI paper blue)','أسيتات الرصاص: PbCl₂ أبيض يذوب في الماء السخن. MnO₂ + H₂SO₄: Cl₂ أصفر مخضر (ورقة النشا-KI زرقا)']],
+   [['Bromide '+F('Br-'),'البروميد '+F('Br-')],['Reddish-brown Br₂ fumes; orange solution','أبخرة Br₂ بني محمر؛ ومحلول برتقالي'],['<b>Yellowish-white</b> AgBr: sparingly soluble in NH₄OH','AgBr <b>أبيض مصفر</b>: قليل الذوبان في NH₄OH'],['Cl₂ water: orange-red Br₂. MnO₂: brown Br₂ (starch paper orange)','ماء الكلور: Br₂ أحمر برتقالي. MnO₂: Br₂ بني (ورقة النشا برتقالي)']],
+   [['Iodide '+F('I-'),'اليوديد '+F('I-')],['Violet I₂ fumes + brown/black ppt','أبخرة I₂ بنفسجي + راسب بني/أسود'],['<b>Yellow</b> AgI: insoluble in NH₄OH and HNO₃','AgI <b>أصفر</b>: مايدوبش في NH₄OH ولا HNO₃'],['Pb acetate: yellow PbI₂ (golden crystals on cooling). Cl₂ water or NaNO₂ + acid: violet/brown I₂. CuSO₄: brown CuI + I₂','أسيتات الرصاص: PbI₂ أصفر (بلورات ذهبية بالتبريد). ماء الكلور أو NaNO₂ + حمض: I₂ بنفسجي/بني. CuSO₄: CuI + I₂ بني']],
+   [['Nitrate '+F('NO3-'),'النترات '+F('NO3-')],['Only on <b>heating</b>: brown NO₂ fumes','بالـ<b>تسخين</b> بس: أبخرة NO₂ بنية'],['—','—'],['Brown ring: FeSO₄, then <b>conc.</b> H₂SO₄ down the side. Zn dust + NaOH, boil: NH₃ (white fumes with HCl)','الحلقة البنية: FeSO₄ وبعدين H₂SO₄ <b>مركز</b> على الجدار. تراب زنك + NaOH وغليان: NH₃ (أبخرة بيضاء مع HCl)']]]},
+  {t:'note',kind:'tip',x:['Brown ring for <b>nitrite</b> uses <b>dilute</b> H₂SO₄; for <b>nitrate</b> it needs <b>concentrated</b> H₂SO₄. If the acid is not run down the side, the whole solution turns brown and no ring is seen.','الحلقة البنية للـ<b>نيتريت</b> بـ H₂SO₄ <b>مخفف</b>؛ وللـ<b>نترات</b> محتاجة H₂SO₄ <b>مركز</b>. ولو الحمض ماتصبش على الجدار، المحلول كله بيبني ومش هتشوف حلقة.']}
+ ]},
+{id:'misc',num:'04',short:['Miscellaneous','العامة'],title:['C. Miscellaneous (general) group','ج. المجموعة العامة'],
+ intro:['No reaction with dil. HCl or conc. H₂SO₄. Dissolve the salt in two tubes, add BaCl₂ to one and AgNO₃ to the other, then acidify with HNO₃.','مفيش تفاعل مع HCl المخفف ولا H₂SO₄ المركز. دوّب الملح في أنبوبتين، وحط BaCl₂ في واحدة و AgNO₃ في التانية، وبعدين حمّض بـ HNO₃.'],
+ blocks:[
+  {t:'table',head:[['Anion','الأنيون'],['BaCl₂','BaCl₂'],['AgNO₃','AgNO₃'],['Confirm','التأكيد']],rows:[
+   [['Sulphate '+F('SO4^2-'),'الكبريتات '+F('SO4^2-')],['White BaSO₄, <b>insoluble</b> in acid','BaSO₄ أبيض <b>مايدوبش</b> في الحمض'],['White Ag₂SO₄','Ag₂SO₄ أبيض'],['Pb acetate: white PbSO₄, insoluble in HCl','أسيتات الرصاص: PbSO₄ أبيض مايدوبش في HCl']],
+   [['Phosphate '+F('PO4^3-'),'الفوسفات '+F('PO4^3-')],['White BaHPO₄, soluble in acid','BaHPO₄ أبيض يذوب في الحمض'],['<b>Yellow</b> Ag₃PO₄, soluble in acid','Ag₃PO₄ <b>أصفر</b> يذوب في الحمض'],['Ammonium molybdate + HNO₃, heat: yellow ppt','موليبدات الأمونيوم + HNO₃ وتسخين: راسب أصفر']],
+   [['Borate '+F('B4O7^2-'),'البورات '+F('B4O7^2-')],['White, soluble in acid','أبيض يذوب في الحمض'],['White AgBO₂ → brown Ag₂O on boiling','AgBO₂ أبيض ← Ag₂O بني بالغليان'],['Conc. H₂SO₄ + ethanol: <b>green flame</b> (ethyl borate)','H₂SO₄ مركز + إيثانول: <b>لهب أخضر</b> (بورات الإيثيل)']],
+   [['Chromate '+F('CrO4^2-'),'الكرومات '+F('CrO4^2-')],['Yellow BaCrO₄, soluble in acid','BaCrO₄ أصفر يذوب في الحمض'],['<b>Red</b> Ag₂CrO₄','Ag₂CrO₄ <b>أحمر</b>'],['Coloured (yellow) salt','ملح ملوّن (أصفر)']]]},
+  {t:'note',kind:'remember',x:['Sulphites oxidise slowly in air to sulphate, so an old sulphite sample can also give a sulphate test. H₂O₂ does the same on purpose.','الكبريتيت بيتأكسد ببطء في الهوا لكبريتات، فعينة كبريتيت قديمة ممكن تدّي كشف الكبريتات. و H₂O₂ بيعمل كده بقصد.']},
+  {t:'note',kind:'fix',x:['Typos in the notes: silver phosphate is <b>Ag₃PO₄</b> (not Ag₂PO₃); silver sulphide is <b>Ag₂S</b> (not AgS); the bromide ppt with lead acetate is lead <b>bromide</b> PbBr₂; the lead thiosulphate equation should give <b>PbS₂O₃</b>, not Ag₂S₂O₃.','أخطاء مطبعية في المذكرة: فوسفات الفضة <b>Ag₃PO₄</b> (مش Ag₂PO₃)؛ وكبريتيد الفضة <b>Ag₂S</b> (مش AgS)؛ وراسب البروميد مع أسيتات الرصاص هو <b>بروميد</b> الرصاص PbBr₂؛ ومعادلة ثيوكبريتات الرصاص المفروض تدّي <b>PbS₂O₃</b> مش Ag₂S₂O₃.']}
+ ]}
+],
+quiz:[
+ {q:['A salt fizzes with dil. HCl giving a colourless, odourless gas. It is:','ملح بيفور مع HCl المخفف وبيطلع غاز عديم اللون والرائحة. يبقى:'],o:[['Sulphite','كبريتيت'],['Carbonate or bicarbonate','كربونات أو بيكربونات'],['Sulphide','كبريتيد'],['Nitrite','نيتريت']],a:1,w:['CO₂.','CO₂.']},
+ {q:['Carbonate and bicarbonate are distinguished by:','الكربونات والبيكربونات بنفرق بينهم بـ:'],o:[['BaCl₂','BaCl₂'],['MgSO₄ in the cold','MgSO₄ على البارد'],['Dil. HCl','HCl مخفف'],['Starch','النشا']],a:1,w:['Only carbonate gives a white ppt in the cold.','الكربونات بس هي اللي بتدّي راسب أبيض على البارد.']},
+ {q:['SO₂ plus a yellow precipitate with dil. HCl means:','SO₂ وراسب أصفر مع HCl المخفف معناه:'],o:[['Sulphite','كبريتيت'],['Thiosulphate','ثيوكبريتات'],['Sulphate','كبريتات'],['Sulphide','كبريتيد']],a:1,w:['The yellow ppt is sulphur.','الراسب الأصفر كبريت.']},
+ {q:['SO₂ turns acidified potassium dichromate paper:','SO₂ بيحوّل ورقة دايكرومات البوتاسيوم المحمضة لـ:'],o:[['Blue','أزرق'],['Green','أخضر'],['Red','أحمر'],['Black','أسود']],a:1,w:['Cr(VI) orange → Cr(III) green.','Cr(VI) برتقالي ← Cr(III) أخضر.']},
+ {q:['Rotten-egg smell with dil. HCl means:','ريحة بيض ممشش مع HCl المخفف معناها:'],o:[['Sulphide','كبريتيد'],['Sulphite','كبريتيت'],['Nitrite','نيتريت'],['Chloride','كلوريد']],a:0,w:['H₂S; blackens lead acetate paper.','H₂S؛ بيسوّد ورقة أسيتات الرصاص.']},
+ {q:['Brown fumes with dil. HCl (cold) indicate:','أبخرة بنية مع HCl مخفف (على البارد) بتدل على:'],o:[['Nitrate','نترات'],['Nitrite','نيتريت'],['Bromide','بروميد'],['Iodide','يوديد']],a:1,w:['Nitrate needs hot conc. H₂SO₄.','النترات محتاجة H₂SO₄ مركز وتسخين.']},
+ {q:['Violet fumes with conc. H₂SO₄ mean:','أبخرة بنفسجي مع H₂SO₄ المركز معناها:'],o:[['Chloride','كلوريد'],['Bromide','بروميد'],['Iodide','يوديد'],['Nitrate','نترات']],a:2,w:['I₂ vapour.','بخار اليود.']},
+ {q:['A white AgX ppt soluble in NH₄OH is:','راسب AgX أبيض بيدوب في NH₄OH:'],o:[['AgCl','AgCl'],['AgBr','AgBr'],['AgI','AgI'],['Ag₃PO₄','Ag₃PO₄']],a:0,w:['AgBr is sparingly soluble; AgI insoluble.','AgBr قليل الذوبان؛ و AgI مابيدوبش.']},
+ {q:['The yellow silver halide insoluble in NH₄OH is:','هاليد الفضة الأصفر اللي مابيدوبش في NH₄OH:'],o:[['AgCl','AgCl'],['AgBr','AgBr'],['AgI','AgI'],['AgNO₃','AgNO₃']],a:2,w:['Also insoluble in dil. HNO₃.','وكمان مابيدوبش في HNO₃ المخفف.']},
+ {q:['Nitrate is confirmed by the brown ring with FeSO₄ and:','النترات بتتأكد بالحلقة البنية مع FeSO₄ و:'],o:[['Dil. HCl','HCl مخفف'],['Conc. H₂SO₄','H₂SO₄ مركز'],['NaOH','NaOH'],['AgNO₃','AgNO₃']],a:1,w:['Poured down the side to form two layers.','بيتصب على الجدار عشان يعمل طبقتين.']},
+ {q:['White BaCl₂ ppt that does not dissolve in HCl:','راسب أبيض مع BaCl₂ مابيدوبش في HCl:'],o:[['Carbonate','كربونات'],['Sulphate','كبريتات'],['Phosphate','فوسفات'],['Borate','بورات']],a:1,w:['BaSO₄ is insoluble in acids.','BaSO₄ مابيدوبش في الأحماض.']},
+ {q:['Yellow ppt with AgNO₃ soluble in acid; yellow ppt with ammonium molybdate:','راسب أصفر مع AgNO₃ بيدوب في الحمض؛ وراسب أصفر مع موليبدات الأمونيوم:'],o:[['Iodide','يوديد'],['Phosphate','فوسفات'],['Chromate','كرومات'],['Sulphide','كبريتيد']],a:1,w:['Ag₃PO₄ and ammonium phosphomolybdate.','Ag₃PO₄ وفوسفوموليبدات الأمونيوم.']},
+ {q:['A green flame with conc. H₂SO₄ and ethanol confirms:','لهب أخضر مع H₂SO₄ مركز وإيثانول بيأكد:'],o:[['Borate','البورات'],['Chloride','الكلوريد'],['Copper','النحاس'],['Phosphate','الفوسفات']],a:0,w:['Ethyl borate burns green.','بورات الإيثيل بتولع أخضر.']},
+ {q:['Red ppt with AgNO₃:','راسب أحمر مع AgNO₃:'],o:[['Ag₂CrO₄ (chromate)','Ag₂CrO₄ (كرومات)'],['Ag₂S','Ag₂S'],['AgI','AgI'],['Ag₂O','Ag₂O']],a:0,w:['Chromate salts are yellow.','أملاح الكرومات صفرا.']}
+]};
+window.FIG={};window.W={};
+W.id=(box)=>{const {D,BI2}=window.KIT;
+ const S={
+  hcl:{q:['Step 1 · Solid + dilute HCl: what do you see?','خطوة 1 · الصلب + HCl مخفف: شايف إيه؟'],o:[
+   [['Colourless, odourless gas (fizz)','غاز عديم اللون والرائحة (فوران)'],'co2'],[['Pungent SO₂ + yellow ppt','SO₂ نفاذ + راسب أصفر'],{a:['Thiosulphate S₂O₃²⁻','ثيوكبريتات S₂O₃²⁻'],c:['Confirm: lead acetate white → black on boiling; I₂ decolourised.','تأكيد: أسيتات الرصاص أبيض ← أسود بالغليان؛ واليود بيزول لونه.']}],
+   [['Pungent SO₂, no ppt','SO₂ نفاذ من غير راسب'],{a:['Sulphite SO₃²⁻','كبريتيت SO₃²⁻'],c:['Confirm: BaCl₂ white, soluble in HCl; KMnO₄ decolourised.','تأكيد: BaCl₂ أبيض يذوب في HCl؛ و KMnO₄ بيزول لونه.']}],
+   [['Rotten-egg smell','ريحة بيض ممشش'],{a:['Sulphide S²⁻','كبريتيد S²⁻'],c:['Confirm: lead acetate paper turns black; CdSO₄ yellow; nitroprusside purple.','تأكيد: ورقة أسيتات الرصاص بتسوّد؛ CdSO₄ أصفر؛ والنيتروبروسيد بنفسجي.']}],
+   [['Brown fumes','أبخرة بنية'],{a:['Nitrite NO₂⁻','نيتريت NO₂⁻'],c:['Confirm: KI + acid → I₂ (blue with starch); brown ring with dil. H₂SO₄.','تأكيد: KI + حمض ← I₂ (أزرق مع النشا)؛ والحلقة البنية مع H₂SO₄ مخفف.']}],
+   [['Nothing','مفيش حاجة'],'h2so4']]},
+  co2:{q:['Step 2 · Solution + MgSO₄ in the cold:','خطوة 2 · المحلول + MgSO₄ على البارد:'],o:[[['White ppt at once','راسب أبيض على طول'],{a:['Carbonate CO₃²⁻','كربونات CO₃²⁻'],c:['Also: phenolphthalein red; AgNO₃ white → brown on heating.','كمان: الفينولفثالين أحمر؛ و AgNO₃ أبيض ← بني بالتسخين.']}],[['No ppt until boiled','مفيش راسب غير بالغليان'],{a:['Bicarbonate HCO₃⁻','بيكربونات HCO₃⁻'],c:['Mg(HCO₃)₂ is soluble; boiling makes MgCO₃.','Mg(HCO₃)₂ ذائب؛ والغليان بيعمل MgCO₃.']}]]},
+  h2so4:{q:['Step 2 · Solid + conc. H₂SO₄ (then heat):','خطوة 2 · الصلب + H₂SO₄ مركز (وبعدين تسخين):'],o:[
+   [['Colourless gas, white fumes with NH₄OH','غاز عديم اللون وأبخرة بيضاء مع NH₄OH'],{a:['Chloride Cl⁻','كلوريد Cl⁻'],c:['Confirm: AgNO₃ white, soluble in NH₄OH; MnO₂ test gives Cl₂.','تأكيد: AgNO₃ أبيض يذوب في NH₄OH؛ واختبار MnO₂ بيدّي Cl₂.']}],
+   [['Reddish-brown fumes, orange solution','أبخرة بني محمر ومحلول برتقالي'],{a:['Bromide Br⁻','بروميد Br⁻'],c:['Confirm: AgNO₃ yellowish-white; Cl₂ water orange-red.','تأكيد: AgNO₃ أبيض مصفر؛ وماء الكلور أحمر برتقالي.']}],
+   [['Violet fumes','أبخرة بنفسجي'],{a:['Iodide I⁻','يوديد I⁻'],c:['Confirm: AgNO₃ yellow, insoluble in NH₄OH; Pb acetate yellow.','تأكيد: AgNO₃ أصفر مايدوبش في NH₄OH؛ وأسيتات الرصاص أصفر.']}],
+   [['Brown fumes only on heating','أبخرة بنية بالتسخين بس'],{a:['Nitrate NO₃⁻','نترات NO₃⁻'],c:['Confirm: brown ring with FeSO₄ + conc. H₂SO₄; Zn + NaOH gives NH₃.','تأكيد: الحلقة البنية مع FeSO₄ + H₂SO₄ مركز؛ و Zn + NaOH بيدّي NH₃.']}],
+   [['Nothing','مفيش حاجة'],'misc']]},
+  misc:{q:['Step 3 · Solution + BaCl₂ and AgNO₃, then acidify:','خطوة 3 · المحلول + BaCl₂ و AgNO₃، وبعدين حمّض:'],o:[
+   [['BaCl₂ white ppt that stays in acid','BaCl₂ راسب أبيض بيفضل في الحمض'],{a:['Sulphate SO₄²⁻','كبريتات SO₄²⁻'],c:['Lead acetate also white, insoluble in HCl.','أسيتات الرصاص كمان أبيض مايدوبش في HCl.']}],
+   [['AgNO₃ yellow ppt, dissolves in acid','AgNO₃ راسب أصفر بيدوب في الحمض'],{a:['Phosphate PO₄³⁻','فوسفات PO₄³⁻'],c:['Confirm: ammonium molybdate yellow ppt.','تأكيد: موليبدات الأمونيوم راسب أصفر.']}],
+   [['AgNO₃ white → brown on boiling','AgNO₃ أبيض ← بني بالغليان'],{a:['Borate','بورات'],c:['Confirm: green flame with H₂SO₄ + ethanol.','تأكيد: لهب أخضر مع H₂SO₄ + إيثانول.']}],
+   [['AgNO₃ red ppt','AgNO₃ راسب أحمر'],{a:['Chromate CrO₄²⁻','كرومات CrO₄²⁻'],c:['The salt itself is yellow.','الملح نفسه أصفر.']}]]}};
+ box.innerHTML=`<div class="wd"><p class="h">${D(['Identify your unknown','اكشف عن المجهول بتاعك'])}</p><div class="st"></div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost" data-r>${D(['Start again','ابدأ من الأول'])}</button></div></div>`;
+ const st=box.querySelector('.st');let path=[];
+ function show(k){const s=S[k];st.innerHTML=`<div class="out">${path.map(p=>`<p style="color:var(--muted);font-size:.9em">✓ ${D(p)}</p>`).join('')}<p><b>${D(s.q)}</b></p><div class="seg" style="flex-wrap:wrap;margin-top:6px">${s.o.map((o,i)=>`<button type="button" data-i="${i}">${D(o[0])}</button>`).join('')}</div></div>`;
+  st.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const o=s.o[+b.dataset.i];path.push(o[0]);if(typeof o[1]==='string')show(o[1]);else{st.innerHTML=`<div class="out">${path.map(p=>`<p style="color:var(--muted);font-size:.9em">✓ ${D(p)}</p>`).join('')}<div class="big" style="color:var(--acc)">${D(o[1].a)}</div>${BI2(o[1].c)}</div>`}})}
+ box.querySelector('[data-r]').onclick=()=>{path=[];show('hcl')};show('hcl')};
+</script>
+<script>/* ===== Study-kit engine ===== */
+(function(){
+const C=window.COURSE, PRINT=!!window.PRINT, FIG=window.FIG||{}, W=window.W||{};
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+window.svgEl=el;
+const D=x=>Array.isArray(x)?`<span class="en">${x[0]}</span><span class="ar">${x[1]}</span>`:x;
+const BI=(x,cls='')=>`<div class="bi ${cls}"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+const BI2=(x)=>`<div class="bi2"><p class="en">${x[0]}</p><p class="ar">${x[1]}</p></div>`;
+window.KIT={D,BI,BI2,PRINT,el};
+const NOTE={remember:['Remember','تذكّر'],fix:['Correction to the handout','تصحيح لما في المذكرة'],tip:['Study tip','نصيحة للمذاكرة'],key:['Key idea','الفكرة الأساسية'],why:['Why it matters','ليه ده مهم؟']};
+const root=document.documentElement;
+
+function cell(c){if(c==null)return'';if(Array.isArray(c))return D(c);if(typeof c==='object'&&c.m)return `<span class="mono">${c.m}</span>`;return c}
+function block(b){
+  switch(b.t){
+  case 'p':return BI(b.x||[b.en,b.ar]);
+  case 'h':return `<h3 class="dual">${D(b.x)}</h3>`;
+  case 'list':return `<ul class="ls blk">${b.items.map(i=>`<li><div><span class="en">${i[0]}</span><span class="ar">${i[1]}</span></div></li>`).join('')}</ul>`;
+  case 'defs':return `<div class="defs blk">${b.items.map(i=>`<div class="def"><h4>${D(i.term)}</h4><p class="en">${i.text[0]}</p><p class="ar">${i.text[1]}</p></div>`).join('')}</div>`;
+  case 'note':{const l=b.label||NOTE[b.kind||'remember'];return `<div class="note blk ${b.kind||''}"><span class="lab">${D(l)}</span>${BI2(b.x)}</div>`}
+  case 'formula':return `<div class="formula blk"><div class="eq">${b.eq}</div>${b.x?`<div class="what"><span class="en">${b.x[0]}</span><span class="ar">${b.x[1]}</span></div>`:''}</div>`;
+  case 'table':return `<div class="tw blk"><table class="t"><thead><tr>${b.head.map(h=>`<th>${cell(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0&&b.key!==false?'k':''}">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'flow':return `<ol class="flow blk">${b.steps.map(s=>`<li><span class="st">${D(s)}</span><span class="arw">→</span></li>`).join('')}</ol>`;
+  case 'html':return `<div class="blk">${b.html}</div>`;
+  case 'explorer':return `<div class="blk" data-explorer='${JSON.stringify({figs:b.figs,labels:b.labels||null,cap:b.cap||null})}'></div>`;
+  case 'widget':return `<div class="blk" data-widget="${b.w}"></div>`;
+  case 'example':return `<div class="exm blk" data-ex>
+     <div class="eh"><span class="tag">${D(b.tag||['Example','مثال'])}</span><b>${D(b.title)}</b></div>
+     <div class="q">${BI2(b.q)}</div>
+     <ol>${b.steps.map(s=>`<li data-step>${BI2(s)}</li>`).join('')}</ol>
+     ${b.ans?`<div class="ans" data-step>${BI2(b.ans)}</div>`:''}
+     <div class="ctr"><button type="button" class="btn" data-next>${D(['Show next step','الخطوة التالية'])}</button><button type="button" class="btn ghost" data-all>${D(['Show full solution','اعرض الحل كامل'])}</button></div></div>`;
+  }
+  return '';
+}
+
+/* ---------- page ---------- */
+const app=document.getElementById('app');const QN=String(parseInt(C.sections[C.sections.length-1].num,10)+1).padStart(2,'0');
+let h='';
+if(!PRINT){
+  h+=window.SITE.header({tab:C.code,sections:C.sections.map(x=>[x.id,x.short||x.title]).concat([['quiz',['Quiz','اختبر نفسك']]])});
+}
+h+=`<main class="wrap"><header class="hero">
+ <div class="kicker">${D(C.kicker)}</div>
+ <h1 class="dual">${D(C.title)}</h1>
+ ${BI(C.lede,'lede-b')}
+ ${C.meta?`<div class="meta">${C.meta.map(m=>`<span>${D(m)}</span>`).join('')}</div>`:''}
+ <nav class="map" aria-label="Contents">${C.sections.map(s=>`<a href="#${s.id}"><span class="n">${s.num}</span><b>${D(s.title)}</b></a>`).join('')}<a href="#quiz"><span class="n">${QN}</span><b>${D(['Check yourself','اختبر نفسك'])}</b></a></nav>
+ ${C.howto?`<div class="note blk printonly"><span class="lab">${D(['How to use this booklet','طريقة استخدام المذكرة'])}</span>${BI2(C.howto)}</div>`:''}
+ <div class="printonly toc">${C.sections.map(s=>`<div><span class="n">${s.num}</span><span class="en">${s.title[0]}</span><span class="ar">${s.title[1]}</span></div>`).join('')}<div><span class="n">${QN}</span><span class="en">Check yourself + answer key</span><span class="ar">اختبر نفسك + الإجابات النموذجية</span></div></div>
+</header>`;
+C.sections.forEach(s=>{
+  h+=`<section class="sec" id="${s.id}"><div class="num">${s.num}</div><h2 class="dual">${D(s.title)}</h2>${s.intro?BI(s.intro,'intro'):''}${s.blocks.map(block).join('')}</section>`;
+});
+h+=`<section class="sec" id="quiz"><div class="num">${QN}</div><h2 class="dual">${D(['Check yourself','اختبر نفسك'])}</h2>
+ ${PRINT?'':`<div class="row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="score">${D(['Score','النتيجة'])} <b id="sc">0</b> / <span id="tot">${C.quiz.length}</span></div><button class="btn ghost" type="button" id="reset">${D(['Start again','ابدأ من جديد'])}</button></div>`}
+ <div class="qs" id="qs"></div></section>`;
+if(PRINT){
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  h+=`<section class="sec"><div class="num">${QN}</div><h2 class="dual">${D(['Answer key','الإجابات النموذجية'])}</h2><div class="ans">${C.quiz.map((x,i)=>`<div><b>Q${i+1} → ${LET[x.a]}) ${x.o[x.a][0]}.</b> ${x.w[0]}<span class="ar"><b>س${i+1}: ${LA[x.a]}) ${x.o[x.a][1]}.</b> ${x.w[1]}</span></div>`).join('')}</div></section>`;
+}
+h+=`</main>`+window.SITE.footer(C.footer);
+app.innerHTML=h;
+
+/* ---------- explorers ---------- */
+function drawFig(key){const f=FIG[key];const svg=el('svg',{viewBox:f.vb,role:'img','aria-label':f.aria||key});
+  const groups={};f.parts.forEach(p=>{groups[p.k]=el('g',{'data-part':p.k,style:`fill:${p.c}`})});
+  f.build(svg,groups);
+  // groups appended in order unless build appended them itself
+  f.parts.forEach(p=>{if(!groups[p.k].parentNode)svg.appendChild(groups[p.k])});
+  const bl=el('g',{class:'badges'},svg);
+  f.parts.forEach((p,i)=>{if(!p.at)return;const g=el('g',{class:'badge','data-b':p.k},bl);
+    if(p.from){el('line',{x1:p.from[0],y1:p.from[1],x2:p.at[0],y2:p.at[1],stroke:'var(--ink)','stroke-width':1.2},g);el('circle',{cx:p.from[0],cy:p.from[1],r:2.4,style:'fill:var(--ink);stroke:none'},g)}
+    el('circle',{cx:p.at[0],cy:p.at[1],r:f.br||10},g);const t=el('text',{x:p.at[0],y:p.at[1]+4},g);t.textContent=i+1});
+  return svg}
+document.querySelectorAll('[data-explorer]').forEach(box=>{
+  const cfg=JSON.parse(box.dataset.explorer);
+  if(PRINT){
+    cfg.figs.forEach((k,vi)=>{const f=FIG[k];const wrap=document.createElement('div');wrap.className='ex';box.appendChild(wrap);
+      wrap.innerHTML=`<div class="ex-top"><span class="cap">${D(f.cap||cfg.cap||['',''])}</span></div><div class="ex-fig"></div>`;
+      wrap.querySelector('.ex-fig').appendChild(drawFig(k));
+      wrap.insertAdjacentHTML('beforeend',`<table class="leg">${f.parts.map((p,i)=>`<tr><td class="k"><span class="kb">${i+1}</span></td><td class="en"><span class="sw" style="background:${p.c}"></span> <b>${p.en[0]}.</b> ${p.en[1]}${p.tip?` <i style="color:var(--acc)">${p.tip[0]}</i>`:''}</td><td class="ar"><span class="sw" style="background:${p.c}"></span> <b>${p.ar[0]}:</b> ${p.ar[1]}${p.tip?` <i style="color:var(--acc);font-style:normal">${p.tip[1]}</i>`:''}</td></tr>`).join('')}</table>`);
+      if(vi<cfg.figs.length-1&&f.breakAfter)wrap.insertAdjacentHTML('afterend','<div class="pbreak"></div>');
+    });return}
+  box.innerHTML=`<div class="ex"><div class="ex-top">${cfg.figs.length>1?`<div class="seg" role="group">${cfg.figs.map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}">${D(cfg.labels[i])}</button>`).join('')}</div>`:''}<span class="cap"></span></div>
+   <div class="ex-body"><div class="ex-fig"></div><div class="ex-side"><ul class="chips"></ul><div class="info" aria-live="polite"></div></div></div></div>`;
+  const fig=box.querySelector('.ex-fig'),chips=box.querySelector('.chips'),info=box.querySelector('.info'),cap=box.querySelector('.cap');
+  let cur,active,svg;
+  const empty=()=>{info.innerHTML=`<p class="empty en">Tap a numbered part, or a label, to see what it is and what it does.</p><p class="empty ar">اضغط على أي جزء مرقّم أو على اسمه لتعرف تركيبه ووظيفته.</p>`};
+  function sel(k){active=active===k?null:k;svg.classList.toggle('focus',!!active);
+    svg.querySelectorAll('[data-part]').forEach(p=>p.classList.toggle('on',p.dataset.part===active));
+    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===active));
+    const p=active&&FIG[cur].parts.find(x=>x.k===active);if(!p){active=null;svg.classList.remove('focus');return empty()}
+    info.innerHTML=`<h4><span class="sw" style="background:${p.c}"></span> ${D([p.en[0],p.ar[0]])}</h4>${BI(p.en.length?[p.en[1],p.ar[1]]:['',''])}${p.tip?`<div class="note" style="margin-top:8px"><span class="lab">${D(NOTE.remember)}</span>${BI2(p.tip)}</div>`:''}`}
+  function show(k){cur=k;active=null;fig.innerHTML='';svg=drawFig(k);fig.appendChild(svg);const f=FIG[k];cap.innerHTML=D(f.cap||cfg.cap||['','']);
+    svg.addEventListener('click',e=>{const p=e.target.closest('[data-part],[data-b]');if(p)sel(p.dataset.part||p.dataset.b)});
+    chips.innerHTML=f.parts.map((p,i)=>`<li><button type="button" class="chip" data-k="${p.k}" aria-pressed="false"><span class="n">${i+1}</span><span class="dot" style="background:${p.c}"></span><span>${D([p.en[0],p.ar[0]])}</span></button></li>`).join('');
+    chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>sel(c.dataset.k));
+    box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));empty()}
+  box.querySelectorAll('.ex-top [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+  show(cfg.figs[0]);
+});
+
+/* ---------- widgets ---------- */
+document.querySelectorAll('[data-widget]').forEach(b=>{const f=W[b.dataset.widget];if(f)f(b,PRINT);else b.textContent='Missing widget '+b.dataset.widget});
+
+/* ---------- worked examples ---------- */
+document.querySelectorAll('[data-ex]').forEach(x=>{if(PRINT)return;const st=[...x.querySelectorAll('[data-step]')];let n=0;
+  const upd=()=>{st.forEach((s,i)=>s.hidden=i>=n);const done=n>=st.length;x.querySelector('[data-next]').hidden=done;x.querySelector('[data-all]').hidden=done};
+  x.querySelector('[data-next]').onclick=()=>{n++;upd()};x.querySelector('[data-all]').onclick=()=>{n=st.length;upd()};upd()});
+
+/* ---------- quiz ---------- */
+const qs=document.getElementById('qs');
+function buildQuiz(){let score=0;const sc=document.getElementById('sc');if(sc)sc.textContent=0;
+  const LET=['a','b','c','d','e'],LA=['أ','ب','ج','د','هـ'];
+  qs.innerHTML=C.quiz.map((x,i)=>`<div class="q" data-i="${i}"><p class="qt"><span class="en"><span class="qn">Q${i+1}</span>${x.q[0]}${x.src?'<span class="tf">LECTURE</span>':''}</span><span class="ar">${PRINT?`<span class="qn">س${i+1}</span>`:''}${x.q[1]}</span></p>
+   <div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt" id="q${i}o${j}" data-j="${j}"><span class="en">${PRINT?`<span class="tx2">${LET[j]})</span> `:''}${o[0]}</span><span class="ar">${PRINT?`${LA[j]}) `:''}${o[1]}</span></button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  if(PRINT)return;
+  qs.querySelectorAll('.q').forEach(card=>{const x=C.quiz[card.dataset.i];
+    card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;
+      card.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.j===x.a)o.classList.add('right')});
+      if(j!==x.a)b.classList.add('wrong');else{score++;sc.textContent=score}
+      const w=card.querySelector('.why');w.innerHTML=BI2([(j===x.a?'<b>Correct.</b> ':'<b>Not quite.</b> ')+x.w[0],(j===x.a?'<b>إجابة صحيحة.</b> ':'<b>إجابة غير صحيحة.</b> ')+x.w[1]]);w.hidden=false})})}
+buildQuiz();
+const rs=document.getElementById('reset');if(rs)rs.onclick=buildQuiz;
+
+/* ---------- language ---------- */
+function setLang(m){root.classList.remove('lang-en','lang-ar','lang-both');root.classList.add('lang-'+m);root.dir=m==='ar'?'rtl':'ltr';root.lang=m==='ar'?'ar':'en';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===m));try{localStorage.setItem('site-lang',m)}catch(e){}
+  document.dispatchEvent(new CustomEvent('kit-lang',{detail:m}))}
+window.kitLang=()=>['en','ar','both'].find(m=>root.classList.contains('lang-'+m))||'both';
+if(PRINT){root.classList.add('print');setLang('both')}
+else{let m='both';try{m=localStorage.getItem('site-lang')||'both'}catch(e){}setLang(m);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang))}
+window.SITE.wire();window.__done=true;
+})();
+</script>
+</body></html>
